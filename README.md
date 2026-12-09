@@ -8,20 +8,21 @@ Tóm lược ngữ pháp và bài tập tương tác cho các ngôn ngữ đang 
 
 ```
 language-demos/
-├── index.html    # Trang chủ – mục lục bài học theo ngôn ngữ
+├── index.html       # Trang chủ – mục lục bài học theo ngôn ngữ
 ├── README.md
-├── german/        # Tiếng Đức
-├── greek/         # Tiếng Hy Lạp cổ
-├── italian/       # Tiếng Ý
-└── french/        # Tiếng Pháp
+├── german/           # Tiếng Đức
+├── ancient-greek/    # Tiếng Hy Lạp cổ
+├── italian/         # Tiếng Ý
+└── french/          # Tiếng Pháp
 ```
 
 ## Quy ước đặt tên file
 
-- Thư mục con = mã ngôn ngữ (`german`, `greek`, `italian`, `french`; thêm thư mục mới khi có ngôn ngữ mới).
+- Thư mục con = mã ngôn ngữ (`german`, `ancient-greek`, `italian`, `french`; thêm thư mục mới khi có ngôn ngữ mới).
 - Tên file: **kebab-case, không dấu, không khoảng trắng**, phần mở rộng `.html`.
-- Bài gắn với giáo trình thì có tiền tố số bài: `l11-…`, `l12-…`.
-- Bài theo trình độ CEFR thì ghi sau tên: `…-a2.html`, `…-c1-c2.html`.
+- Tên gọi **thuật ngữ ngữ pháp bằng ngôn ngữ đích**, ngắn gọn (ví dụ: `adjektivdeklination`, `articles-partitifs`).
+- Bài gắn với giáo trình có tiền tố số bài: `l11-substantivierung.html`.
+- Bài theo trình độ CEPR ghi sau tên: `condizionale-presente-a2.html`, `nominalisierung-c1-c2.html`.
 
 ## Cách thêm bài mới
 
@@ -42,16 +43,18 @@ Badge tùy chọn: `badge` (chung), `badge l` (Lektion), `badge lv` (trình đ�
 
 | Ngôn ngữ | Bài | File |
 | --- | --- | --- |
-| 🇩🇪 Đức | Đuôi tính từ – Adjektivdeklination | [`german/adjective-declination.html`](german/adjective-declination.html) |
+| 🇩🇪 Đức | Đuôi tính từ – Adjektivdeklination | [`german/adjektivdeklination.html`](german/adjektivdeklination.html) |
 | 🇩🇪 Đức | Adverbialsätze – mệnh đề trạng ngữ | [`german/adverbialsaetze.html`](german/adverbialsaetze.html) |
 | 🇩🇪 Đức | Nominalisierung C1–C2 | [`german/nominalisierung-c1-c2.html`](german/nominalisierung-c1-c2.html) |
-| 🏛️ Hy Lạp cổ | Biến cách thứ ba | [`greek/bien-cach-thu-ba.html`](greek/bien-cach-thu-ba.html) |
-| 🏛️ Hy Lạp cổ | Luyện dịch danh hóa (L11) | [`greek/l11-luyen-dich-danh-hoa.html`](greek/l11-luyen-dich-danh-hoa.html) |
-| 🏛️ Hy Lạp cổ | Tính từ định ngữ và vị ngữ (L12) | [`greek/l12-luyen-tap-tinh-tu-dinh-ngu-vi-ngu.html`](greek/l12-luyen-tap-tinh-tu-dinh-ngu-vi-ngu.html) |
-| 🏛️ Hy Lạp cổ | Luyện dịch phân từ liên kết (L12) | [`greek/l12-luyen-dich-phan-tu-lien-ket.html`](greek/l12-luyen-dich-phan-tu-lien-ket.html) |
-| 🏛️ Hy Lạp cổ | Prädikativ nghĩa là gì (L12) | [`greek/l12-giai-thich-praedikativ.html`](greek/l12-giai-thich-praedikativ.html) |
+| 🏛️ Hy Lạp cổ | Biến cách thứ ba | [`ancient-greek/deklination-3.html`](ancient-greek/deklination-3.html) |
+| 🏛️ Hy Lạp cổ | Luyện dịch danh hóa (L11) | [`ancient-greek/l11-substantivierung.html`](ancient-greek/l11-substantivierung.html) |
+| 🏛️ Hy Lạp cổ | Tính từ định ngữ và vị ngữ (L12) | [`ancient-greek/l12-adjektive.html`](ancient-greek/l12-adjektive.html) |
+| 🏛️ Hy Lạp cổ | Luyện dịch phân từ liên kết (L12) | [`ancient-greek/l12-participium-coniunctum.html`](ancient-greek/l12-participium-coniunctum.html) |
+| 🏛️ Hy Lạp cổ | Prädikativ nghĩa là gì (L12) | [`ancient-greek/l12-praedikativ.html`](ancient-greek/l12-praedikativ.html) |
 | 🇮🇹 Ý | Condizionale presente A2 | [`italian/condizionale-presente-a2.html`](italian/condizionale-presente-a2.html) |
 | 🇫🇷 Pháp | Accord du participe passé | [`french/accord-participe-passe.html`](french/accord-participe-passe.html) |
+| 🇫🇷 Pháp | Si, conditionnel et imparfait | [`french/si-conditionnel-imparfait.html`](french/si-conditionnel-imparfait.html) |
+| 🇫🇷 Pháp | Du, de la, de l', des et de | [`french/articles-partitifs.html`](french/articles-partitifs.html) |
 
 ## Ghi chú
 

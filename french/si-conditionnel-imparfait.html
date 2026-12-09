@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Si, conditionnel et imparfait — B1/C1</title>
+<style>
+:root{--bleu:#1f3a8a;--bleu2:#2f54c9;--rouge:#c0392b;--vert:#1e8449;--bg:#f7f5f0;--card:#fff;--ink:#22252b;--muted:#666b75;--line:#e4e0d6;--jaune:#fff6d9;--jaune-b:#e8c860;--rose:#fdecea;--rose-b:#e7a29a;--bleuclair:#eaf0ff}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+header{background:linear-gradient(135deg,var(--bleu),#14245a);color:#fff;padding:28px 18px 22px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:0;top:0;bottom:0;width:10px;background:linear-gradient(var(--bleu2) 33%,#fff 33% 66%,var(--rouge) 66%)}
+header h1{font-family:Georgia,serif;margin:0 0 6px;font-size:1.65rem;font-weight:600}
+header p{margin:0;opacity:.85;font-size:.95rem}
+nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:10px 12px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 13px;border-radius:999px;font-size:.88rem;cursor:pointer;white-space:nowrap}
+nav button.active{background:var(--bleu);color:#fff;border-color:var(--bleu)}
+main{max-width:880px;margin:0 auto;padding:18px 14px 60px}
+section{display:none}section.active{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+h2{font-family:Georgia,serif;color:var(--bleu);font-size:1.45rem;margin:6px 0 14px}
+h3{font-size:1.08rem;margin:22px 0 8px;color:#14245a}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+.rule{border-left:5px solid var(--bleu2)}
+.note{background:var(--jaune);border:1px solid var(--jaune-b);border-radius:12px;padding:12px 16px;margin:12px 0}
+.trap{background:var(--rose);border:1px solid var(--rose-b);border-radius:12px;padding:12px 16px;margin:12px 0}
+.tip{background:var(--bleuclair);border:1px solid #b9c9f5;border-radius:12px;padding:12px 16px;margin:12px 0}
+.label{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}
+.note .label{color:#8a6a00}.trap .label{color:var(--rouge)}.tip .label{color:var(--bleu)}
+.fr{font-family:Georgia,serif;font-style:italic;color:#14245a}
+b.k{color:var(--rouge);font-style:normal}
+.end{color:var(--rouge);font-weight:700}
+.stem{color:var(--bleu2);font-weight:700}
+.pairs{display:grid;gap:6px;margin-top:6px}
+.pair{display:grid;grid-template-columns:22px 1fr;gap:6px;align-items:start}
+.ok{color:var(--vert);font-weight:700}.no{color:var(--rouge);font-weight:700}
+ul{padding-left:20px;margin:6px 0}li{margin:3px 0}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:8px 0}
+th,td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:#f0ede5}
+.tablewrap{overflow-x:auto}
+.exhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:26px;padding-top:14px;border-top:2px dashed var(--line)}
+.exhead h3{margin:0}
+.score{font-weight:700;background:#14245a;color:#fff;border-radius:999px;padding:4px 12px;font-size:.85rem}
+.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:10px 0}
+.q .num{font-size:.78rem;color:var(--muted);font-weight:600}
+.q .sent{font-family:Georgia,serif;font-size:1.05rem;margin:4px 0 10px}
+.blank{display:inline-block;min-width:70px;border-bottom:2px solid var(--bleu2);text-align:center;font-style:normal;font-weight:700;color:var(--bleu2);padding:0 4px}
+.blank.good{color:var(--vert);border-color:var(--vert)}.blank.bad{color:var(--rouge);border-color:var(--rouge)}
+.hint{font-size:.85rem;color:var(--muted);font-family:inherit;font-style:normal}
+.opts{display:flex;flex-wrap:wrap;gap:7px}
+.opts button{border:1.5px solid #c9cfdd;background:#fafbff;padding:7px 13px;border-radius:8px;font-family:Georgia,serif;font-size:1rem;cursor:pointer;min-width:70px;color:var(--ink)}
+.opts button:hover:not(:disabled){border-color:var(--bleu2)}
+.opts button.right{background:#e3f5e9;border-color:var(--vert);color:var(--vert);font-weight:700}
+.opts button.wrong{background:var(--rose);border-color:var(--rouge);color:var(--rouge);text-decoration:line-through}
+.opts button:disabled{cursor:default}
+.fb{display:none;margin-top:10px;font-size:.92rem;padding:9px 11px;border-radius:8px;background:#f5f6f8}.fb.show{display:block}
+.btn{border:none;background:var(--bleu);color:#fff;padding:9px 16px;border-radius:8px;font-size:.92rem;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--bleu);border:1.5px solid var(--bleu)}
+.final-result{text-align:center;padding:18px;border-radius:12px;background:#fff;border:2px solid var(--bleu);margin:14px 0;display:none}.final-result.show{display:block}
+.final-result .big{font-size:2.2rem;font-weight:700;color:var(--bleu);font-family:Georgia,serif}
+.conj-ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+select{font-size:1rem;padding:7px 10px;border-radius:8px;border:1.5px solid #c9cfdd;background:#fff}
+.conj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.conj-box{background:#fafbff;border:1px solid #d6ddf0;border-radius:10px;padding:10px 12px}
+.conj-box h4{margin:0 0 6px;font-size:.9rem;color:var(--bleu)}
+.conj-box div{font-family:Georgia,serif;font-size:.98rem}
+.conj-note{font-size:.88rem;color:var(--muted);margin-top:8px}
+.example{font-size:.92rem;margin-top:4px}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:20px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Si, conditionnel et imparfait</h1>
+  <p>Mệnh đề điều kiện · Cách chia imparfait & conditionnel · Thì kép · Quy tắc, ngoại lệ, bẫy · Bài tập tương tác</p>
+</header>
+
+<nav>
+  <button data-s="intro" class="active">0 · Tổng quan</button>
+  <button data-s="imp">1 · Imparfait</button>
+  <button data-s="cond">2 · Conditionnel présent</button>
+  <button data-s="passe">3 · Thì kép</button>
+  <button data-s="si">4 · Câu với si</button>
+  <button data-s="conj">⚙ Bảng chia tương tác</button>
+  <button data-s="final">★ Kiểm tra tổng hợp</button>
+</nav>
+
+<main>
+
+<!-- ================= INTRO ================= -->
+<section id="intro" class="active">
+  <h2>Tổng quan: hai thì hay bị nhầm</h2>
+  <div class="card rule">
+    <p class="fr" style="font-size:1.1rem">Cela nous <b class="k">ferait</b> plaisir si vous <b class="k">réalisiez</b> nos suggestions.</p>
+    <p>« Chúng tôi sẽ rất vui nếu ông/bà thực hiện các đề xuất của chúng tôi. »</p>
+    <ul>
+      <li><span class="fr">ferait</span> = <strong>conditionnel présent</strong> (gốc futur <span class="stem">fer-</span> + đuôi <span class="end">-ait</span>) → nằm ở <strong>vế kết quả</strong>.</li>
+      <li><span class="fr">réalisiez</span> = <strong>imparfait</strong> (gốc <span class="stem">réalis-</span> + đuôi <span class="end">-iez</span>) → nằm ở <strong>vế si</strong>.</li>
+    </ul>
+    <p>Hai thì này <strong>dùng chung một bộ đuôi</strong> (-ais, -ais, -ait, -ions, -iez, -aient). Khác nhau nằm ở <strong>gốc</strong>: imparfait lấy gốc từ <span class="fr">nous</span> ở présent, còn conditionnel lấy gốc của futur simple (thường có chữ <strong>-r-</strong>).</p>
+  </div>
+
+  <div class="tip">
+    <span class="label">Mẹo của giáo viên: chữ R</span><br>
+    Conditionnel présent <strong>luôn có âm /r/ ngay trước đuôi</strong>: <span class="fr">parle<b class="k">r</b>ais, fini<b class="k">r</b>ais, se<b class="k">r</b>ais, au<b class="k">r</b>ais, i<b class="k">r</b>ais, pou<b class="k">rr</b>ais</span>. Imparfait thì không bắt buộc: <span class="fr">parlais, finissais, étais, avais, allais, pouvais</span>.<br>
+    (Động từ có r trong gốc như <span class="fr">courir</span> → imparfait <span class="fr">je courais</span> vẫn có r, còn conditionnel là <span class="fr">je cou<b class="k">rr</b>ais</span> với <strong>hai</strong> chữ r.)
+  </div>
+
+  <h3>Bảng chọn thì cho câu điều kiện với si</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Ý muốn nói</th><th>Vế si</th><th>Vế kết quả</th><th>Ví dụ</th></tr>
+    <tr><td><strong>Loại 1:</strong> khả năng có thật (hiện tại/tương lai)</td><td>présent</td><td>futur simple · présent · impératif</td><td class="fr">Si vous venez, nous parlerons.<br>Si tu as faim, mange !</td></tr>
+    <tr><td><strong>Loại 2:</strong> giả định ở hiện tại/tương lai (không có thật hoặc khó xảy ra)</td><td>imparfait</td><td>conditionnel présent</td><td class="fr">Si vous veniez, nous parlerions.</td></tr>
+    <tr><td><strong>Loại 3:</strong> trái với một sự việc đã xảy ra trong quá khứ</td><td>plus-que-parfait</td><td>conditionnel passé</td><td class="fr">Si vous étiez venu(e), nous aurions parlé.</td></tr>
+    <tr><td><strong>Hỗn hợp A:</strong> quá khứ khác thì hiện tại đã khác</td><td>plus-que-parfait</td><td>conditionnel présent</td><td class="fr">Si j'avais mieux préparé l'examen, je serais plus tranquille aujourd'hui.</td></tr>
+    <tr><td><strong>Hỗn hợp B:</strong> tình trạng hiện tại khác thì quá khứ đã khác</td><td>imparfait</td><td>conditionnel passé</td><td class="fr">Si je parlais mieux français, j'aurais compris la réunion d'hier.</td></tr>
+  </table></div>
+
+  <div class="trap">
+    <span class="label">Quy tắc vàng</span><br>
+    Khi <span class="fr">si</span> nghĩa là « <strong>nếu</strong> », <strong>không bao giờ</strong> đặt futur hay conditionnel ngay sau <span class="fr">si</span>.
+    <div class="pairs">
+      <div class="pair"><span class="no">✗</span><span class="fr">Si vous viendriez… · Si j'aurais su… · Si tu viendras…</span></div>
+      <div class="pair"><span class="ok">✓</span><span class="fr">Si vous veniez… · Si j'avais su… · Si tu viens…</span></div>
+    </div>
+    <p style="margin:8px 0 0">Mẹo nhớ của người Pháp: <span class="fr">« Les <b class="k">si</b> n'aiment pas les <b class="k">-rai</b>. »</span> (Si không ưa những đuôi -rai/-rais.)</p>
+  </div>
+  <p class="hint">Riêng « si » nghĩa là « liệu, có… không » (câu hỏi gián tiếp) thì được dùng mọi thì, xem phần 4.</p>
+</section>
+
+<!-- ================= IMPARFAIT ================= -->
+<section id="imp">
+  <h2>1 · Imparfait: cách chia và cách dùng</h2>
+  <div class="card rule">
+    <p><strong>Công thức:</strong> lấy dạng <span class="fr">nous</span> ở présent, <strong>bỏ -ons</strong>, rồi thêm đuôi:</p>
+    <div class="tablewrap"><table>
+      <tr><th>je</th><th>tu</th><th>il/elle/on</th><th>nous</th><th>vous</th><th>ils/elles</th></tr>
+      <tr><td class="end">-ais</td><td class="end">-ais</td><td class="end">-ait</td><td class="end">-ions</td><td class="end">-iez</td><td class="end">-aient</td></tr>
+    </table></div>
+    <p>Ba dạng <span class="fr">-ais, -ait, -aient</span> có <strong>cùng cách đọc</strong> /ɛ/, nên khi viết phải chú ý chủ ngữ.</p>
+  </div>
+
+  <h3>Bảng chia mẫu</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Động từ</th><th>Présent (nous)</th><th>Gốc</th><th>je</th><th>nous</th><th>ils</th></tr>
+    <tr><td>parler</td><td>nous parl<i>ons</i></td><td class="stem">parl-</td><td>parlais</td><td>parlions</td><td>parlaient</td></tr>
+    <tr><td>finir</td><td>nous finiss<i>ons</i></td><td class="stem">finiss-</td><td>finissais</td><td>finissions</td><td>finissaient</td></tr>
+    <tr><td>prendre</td><td>nous pren<i>ons</i></td><td class="stem">pren-</td><td>prenais</td><td>prenions</td><td>prenaient</td></tr>
+    <tr><td>faire</td><td>nous fais<i>ons</i></td><td class="stem">fais-</td><td>faisais</td><td>faisions</td><td>faisaient</td></tr>
+    <tr><td>avoir</td><td>nous av<i>ons</i></td><td class="stem">av-</td><td>j'avais</td><td>avions</td><td>avaient</td></tr>
+    <tr><td>boire</td><td>nous buv<i>ons</i></td><td class="stem">buv-</td><td>buvais</td><td>buvions</td><td>buvaient</td></tr>
+    <tr><td>voir</td><td>nous voy<i>ons</i></td><td class="stem">voy-</td><td>voyais</td><td>voyions</td><td>voyaient</td></tr>
+    <tr><td>dire</td><td>nous dis<i>ons</i></td><td class="stem">dis-</td><td>disais</td><td>disions</td><td>disaient</td></tr>
+    <tr><td><strong>être</strong></td><td>nous sommes ⚠</td><td class="stem">ét-</td><td>j'étais</td><td>étions</td><td>étaient</td></tr>
+  </table></div>
+
+  <div class="note">
+    <span class="label">Ngoại lệ & biến đổi chính tả</span>
+    <ul>
+      <li><strong>Être là ngoại lệ duy nhất về gốc:</strong> <span class="fr">ét-</span> → j'étais, tu étais, il était, nous étions, vous étiez, ils étaient.</li>
+      <li><strong>Động từ -ger:</strong> giữ <span class="fr">e</span> trước <span class="fr">a</span> để đọc là /ʒ/: <span class="fr">je mang<b class="k">e</b>ais, ils mang<b class="k">e</b>aient</span>, nhưng <span class="fr">nous mangions, vous mangiez</span> (trước i thì không cần e).</li>
+      <li><strong>Động từ -cer:</strong> dùng <span class="fr">ç</span> trước <span class="fr">a</span>: <span class="fr">je commen<b class="k">ç</b>ais</span>, nhưng <span class="fr">nous commen<b class="k">c</b>ions</span>.</li>
+      <li><strong>Gốc kết thúc bằng -i (étudier, rire, oublier, crier…):</strong> nous/vous có <strong>hai chữ i</strong>: <span class="fr">nous étud<b class="k">ii</b>ons, vous r<b class="k">ii</b>ez</span>.</li>
+      <li><strong>Gốc kết thúc bằng -y (voir, croire, envoyer, payer…):</strong> nous/vous có <strong>y + i</strong>: <span class="fr">nous vo<b class="k">yi</b>ons, vous cro<b class="k">yi</b>ez</span>.</li>
+      <li>Động từ vô nhân xưng: <span class="fr">il faut → il fallait · il pleut → il pleuvait</span>.</li>
+    </ul>
+  </div>
+
+  <h3>Imparfait dùng khi nào?</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Cách dùng</th><th>Ví dụ</th></tr>
+    <tr><td>Bối cảnh, mô tả trong quá khứ (thời tiết, cảm xúc, ngoại hình…)</td><td class="fr">Il faisait beau, j'étais heureux.</td></tr>
+    <tr><td>Thói quen trong quá khứ</td><td class="fr">Quand j'étais étudiant, je lisais beaucoup.</td></tr>
+    <tr><td>Hành động đang diễn ra thì bị cắt ngang (passé composé)</td><td class="fr">Je dormais quand le téléphone a sonné.</td></tr>
+    <tr><td><strong>Sau si: giả định hiện tại/tương lai</strong></td><td class="fr">Si j'avais le temps demain, je viendrais.</td></tr>
+    <tr><td>Gợi ý hoặc đề nghị (si + imparfait đứng một mình)</td><td class="fr">Et si on allait au cinéma ?</td></tr>
+    <tr><td>Lời nói gián tiếp ở quá khứ (présent → imparfait)</td><td class="fr">Il a dit qu'il était fatigué.</td></tr>
+  </table></div>
+
+  <div class="trap">
+    <span class="label">Dễ nhầm lẫn</span>
+    <div class="pairs">
+      <div class="pair"><span class="no">✗</span><span class="fr">je sommais · nous étudions (khi muốn nói imparfait)</span></div>
+      <div class="pair"><span class="ok">✓</span><span class="fr">j'étais · nous étudiions</span></div>
+      <div class="pair"><span class="no">✗</span><span class="fr">il fesait</span> <span class="hint">(viết theo cách đọc)</span></div>
+      <div class="pair"><span class="ok">✓</span><span class="fr">il faisait</span> <span class="hint">(đọc là /fəzɛ/ nhưng viết với ai)</span></div>
+      <div class="pair"><span class="no">✗</span><span class="fr">je mangais · je commencais</span></div>
+      <div class="pair"><span class="ok">✓</span><span class="fr">je mangeais · je commençais</span></div>
+    </div>
+  </div>
+  <div class="exhead"><h3>Bài tập 1</h3><span class="score" id="sc-imp"></span></div>
+  <div id="ex-imp"></div>
+</section>
+
+<!-- ================= CONDITIONNEL ================= -->
+<section id="cond">
+  <h2>2 · Conditionnel présent</h2>
+  <div class="card rule">
+    <p><strong>Công thức:</strong> <span class="stem">gốc futur simple</span> + <span class="end">đuôi imparfait</span>.</p>
+    <ul>
+      <li>Động từ -er và -ir: dùng nguyên động từ nguyên mẫu: <span class="fr"><span class="stem">parler</span>ais, <span class="stem">finir</span>ais</span>.</li>
+      <li>Động từ -re: bỏ <span class="fr">e</span> cuối: <span class="fr">prendre → <span class="stem">prendr</span>ions · dire → <span class="stem">dir</span>ais</span>.</li>
+    </ul>
+    <div class="tablewrap"><table>
+      <tr><th>Đại từ</th><th>Đuôi</th><th>parler</th><th>faire (fer-)</th><th>être (ser-)</th><th>avoir (aur-)</th></tr>
+      <tr><td>je</td><td class="end">-ais</td><td>parlerais</td><td>ferais</td><td>serais</td><td>j'aurais</td></tr>
+      <tr><td>tu</td><td class="end">-ais</td><td>parlerais</td><td>ferais</td><td>serais</td><td>aurais</td></tr>
+      <tr><td>il/elle/on</td><td class="end">-ait</td><td>parlerait</td><td>ferait</td><td>serait</td><td>aurait</td></tr>
+      <tr><td>nous</td><td class="end">-ions</td><td>parlerions</td><td>ferions</td><td>serions</td><td>aurions</td></tr>
+      <tr><td>vous</td><td class="end">-iez</td><td>parleriez</td><td>feriez</td><td>seriez</td><td>auriez</td></tr>
+      <tr><td>ils/elles</td><td class="end">-aient</td><td>parleraient</td><td>feraient</td><td>seraient</td><td>auraient</td></tr>
+    </table></div>
+  </div>
+
+  <h3>Gốc bất quy tắc phải thuộc (giống hệt futur simple)</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Động từ</th><th>Gốc</th><th>je…</th><th>Động từ</th><th>Gốc</th><th>je…</th></tr>
+    <tr><td>être</td><td class="stem">ser-</td><td>serais</td><td>avoir</td><td class="stem">aur-</td><td>aurais</td></tr>
+    <tr><td>aller</td><td class="stem">ir-</td><td>irais</td><td>faire</td><td class="stem">fer-</td><td>ferais</td></tr>
+    <tr><td>venir</td><td class="stem">viendr-</td><td>viendrais</td><td>tenir</td><td class="stem">tiendr-</td><td>tiendrais</td></tr>
+    <tr><td>vouloir</td><td class="stem">voudr-</td><td>voudrais</td><td>pouvoir</td><td class="stem">pourr-</td><td>pourrais</td></tr>
+    <tr><td>devoir</td><td class="stem">devr-</td><td>devrais</td><td>savoir</td><td class="stem">saur-</td><td>saurais</td></tr>
+    <tr><td>voir</td><td class="stem">verr-</td><td>verrais</td><td>envoyer</td><td class="stem">enverr-</td><td>enverrais</td></tr>
+    <tr><td>courir</td><td class="stem">courr-</td><td>courrais</td><td>mourir</td><td class="stem">mourr-</td><td>mourrais</td></tr>
+    <tr><td>recevoir</td><td class="stem">recevr-</td><td>recevrais</td><td>s'asseoir</td><td class="stem">assiér- / assoir-</td><td>m'assiérais</td></tr>
+    <tr><td>falloir</td><td class="stem">faudr-</td><td>il faudrait</td><td>valoir</td><td class="stem">vaudr-</td><td>il vaudrait</td></tr>
+    <tr><td>pleuvoir</td><td class="stem">pleuvr-</td><td>il pleuvrait</td><td>cueillir</td><td class="stem">cueiller-</td><td>cueillerais</td></tr>
+  </table></div>
+
+  <div class="note">
+    <span class="label">Biến đổi chính tả của động từ -er</span>
+    <ul>
+      <li><strong>acheter, lever, mener, peser…</strong> → è: <span class="fr">j'ach<b class="k">è</b>terais, je l<b class="k">è</b>verais</span></li>
+      <li><strong>appeler, jeter</strong> → gấp đôi phụ âm: <span class="fr">j'appe<b class="k">ll</b>erais, je je<b class="k">tt</b>erais</span></li>
+      <li><strong>-oyer, -uyer</strong> → y thành i: <span class="fr">je netto<b class="k">i</b>erais, j'essu<b class="k">i</b>erais</span> (ngoại lệ: <span class="fr">envoyer → enverrais</span>)</li>
+      <li><strong>-ayer</strong> → hai cách đều đúng: <span class="fr">je pa<b class="k">i</b>erais / je pa<b class="k">y</b>erais</span></li>
+      <li><strong>céder, préférer, espérer…</strong> → từ cải cách 1990 viết với è: <span class="fr">je préf<b class="k">è</b>rerais</span> (cách viết cũ <span class="fr">préférerais</span> vẫn được chấp nhận).</li>
+    </ul>
+  </div>
+
+  <h3>Conditionnel présent dùng khi nào?</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Cách dùng</th><th>Ví dụ</th></tr>
+    <tr><td>Kết quả của giả định (vế chính trong câu si + imparfait)</td><td class="fr">Si j'étais riche, je voyagerais.</td></tr>
+    <tr><td>Lịch sự: yêu cầu, xin phép</td><td class="fr">Pourriez-vous nous répondre ? · Je voudrais un café.</td></tr>
+    <tr><td>Mong muốn, ước</td><td class="fr">J'aimerais vivre à Paris.</td></tr>
+    <tr><td>Khuyên (devoir, falloir, valoir mieux)</td><td class="fr">Tu devrais dormir. · Il vaudrait mieux partir.</td></tr>
+    <tr><td>Thông tin chưa được xác nhận (báo chí)</td><td class="fr">Le ministre serait sur le point de démissionner.</td></tr>
+    <tr><td><strong>Tương lai trong quá khứ</strong> (lời nói gián tiếp)</td><td class="fr">Il a dit qu'il viendrait.</td></tr>
+    <tr><td>Tưởng tượng, đóng vai (trẻ em)</td><td class="fr">On serait des pirates, et toi tu serais le capitaine.</td></tr>
+  </table></div>
+
+  <div class="trap">
+    <span class="label">Dễ nhầm lẫn</span>
+    <p><strong>① Futur và conditionnel ở ngôi je:</strong> <span class="fr">je parler<b class="k">ai</b></span> (sẽ nói) và <span class="fr">je parler<b class="k">ais</b></span> (sẽ nói nếu…) đọc gần giống nhau. Hãy thử đổi sang ngôi <span class="fr">tu</span> hoặc <span class="fr">il</span>: <span class="fr">il parlera</span> (futur) và <span class="fr">il parlerait</span> (cond).</p>
+    <p><strong>② Imparfait và conditionnel ở ngôi nous/vous:</strong></p>
+    <div class="tablewrap"><table>
+      <tr><th>Imparfait</th><th>Conditionnel</th></tr>
+      <tr><td class="fr">vous réalis<b class="k">iez</b></td><td class="fr">vous réalise<b class="k">r</b>iez</td></tr>
+      <tr><td class="fr">nous parl<b class="k">ions</b></td><td class="fr">nous parle<b class="k">r</b>ions</td></tr>
+      <tr><td class="fr">je cou<b class="k">r</b>ais</td><td class="fr">je cou<b class="k">rr</b>ais</td></tr>
+      <tr><td class="fr">je mou<b class="k">r</b>ais</td><td class="fr">je mou<b class="k">rr</b>ais</td></tr>
+    </table></div>
+    <p><strong>③ Hai chữ r:</strong> chỉ có <span class="fr">pouvoir, voir, envoyer, courir, mourir</span> (và các từ phái sinh như <span class="fr">revoir, parcourir</span>). <span class="fr">Je pourais</span> ✗ → <span class="fr">je pourrais</span> ✓.</p>
+  </div>
+  <div class="exhead"><h3>Bài tập 2</h3><span class="score" id="sc-cond"></span></div>
+  <div id="ex-cond"></div>
+</section>
+
+<!-- ================= PASSÉ ================= -->
+<section id="passe">
+  <h2>3 · Plus-que-parfait & conditionnel passé</h2>
+  <div class="card rule">
+    <p>Cả hai đều là <strong>thì kép</strong>: trợ động từ (<em>avoir</em> hoặc <em>être</em>) + participe passé. Khác nhau ở thì của trợ động từ:</p>
+    <div class="tablewrap"><table>
+      <tr><th>Thì</th><th>Công thức</th><th>avoir + parler</th><th>être + venir</th></tr>
+      <tr><td><strong>Plus-que-parfait</strong></td><td>avoir/être ở <strong>imparfait</strong> + PP</td><td class="fr">j'avais parlé<br>nous avions parlé</td><td class="fr">elle était venue<br>ils étaient venus</td></tr>
+      <tr><td><strong>Conditionnel passé</strong></td><td>avoir/être ở <strong>conditionnel présent</strong> + PP</td><td class="fr">j'aurais parlé<br>nous aurions parlé</td><td class="fr">elle serait venue<br>ils seraient venus</td></tr>
+    </table></div>
+  </div>
+  <div class="note">
+    <span class="label">Chọn trợ động từ & hòa hợp PP</span>
+    <ul>
+      <li><strong>Être</strong>: động từ chuyển động/trạng thái (aller, venir, partir, arriver, naître, mourir, rester, tomber…) và <strong>mọi động từ đại từ</strong> (se lever, s'excuser…). PP hòa hợp với chủ ngữ: <span class="fr">elle serait venue · nous nous étions levés</span>.</li>
+      <li><strong>Avoir</strong>: các động từ còn lại. PP chỉ hòa hợp với COD đứng trước: <span class="fr">les lettres qu'il aurait écrites</span>.</li>
+    </ul>
+  </div>
+  <h3>Dùng khi nào?</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Thì</th><th>Cách dùng</th><th>Ví dụ</th></tr>
+    <tr><td rowspan="3">Plus-que-parfait</td><td>Hành động xảy ra <strong>trước</strong> một hành động quá khứ khác</td><td class="fr">Quand je suis arrivé, le film avait déjà commencé.</td></tr>
+    <tr><td>Vế si của giả định trái với quá khứ</td><td class="fr">Si j'avais su…</td></tr>
+    <tr><td>Hối tiếc (si đứng một mình)</td><td class="fr">Ah, si j'avais écouté mes parents !</td></tr>
+    <tr><td rowspan="4">Conditionnel passé</td><td>Kết quả không xảy ra trong quá khứ</td><td class="fr">…je serais venu.</td></tr>
+    <tr><td>Hối tiếc</td><td class="fr">J'aurais aimé te voir.</td></tr>
+    <tr><td>Trách móc (devoir, pouvoir)</td><td class="fr">Tu aurais dû me prévenir ! · Tu aurais pu m'appeler.</td></tr>
+    <tr><td>Thông tin quá khứ chưa xác nhận</td><td class="fr">L'accident aurait fait trois victimes.</td></tr>
+  </table></div>
+  <div class="card">
+    <strong>So sánh trực tiếp với câu trong bài gốc:</strong>
+    <div class="tablewrap"><table>
+      <tr><th>Si + …</th><th>… kết quả</th><th>Nghĩa</th></tr>
+      <tr><td class="fr">Si vous <b class="k">réalisiez</b> nos suggestions…</td><td class="fr">…cela nous <b class="k">ferait</b> plaisir.</td><td>Vẫn còn có thể (giả định hiện tại/tương lai)</td></tr>
+      <tr><td class="fr">Si vous <b class="k">aviez réalisé</b> nos suggestions…</td><td class="fr">…cela nous <b class="k">aurait fait</b> plaisir.</td><td>Đã muộn, ông/bà đã không làm</td></tr>
+    </table></div>
+  </div>
+  <div class="trap">
+    <span class="label">Dễ nhầm lẫn</span>
+    <div class="pairs">
+      <div class="pair"><span class="no">✗</span><span class="fr">Si tu m'aurais prévenu, je serais venu.</span></div>
+      <div class="pair"><span class="ok">✓</span><span class="fr">Si tu m'avais prévenu, je serais venu.</span></div>
+      <div class="pair"><span class="no">✗</span><span class="fr">Elle aurait venue.</span></div>
+      <div class="pair"><span class="ok">✓</span><span class="fr">Elle serait venue.</span></div>
+      <div class="pair"><span class="no">✗</span><span class="fr">Tu devrais me prévenir hier.</span> <span class="hint">(devrais là lời khuyên cho hiện tại)</span></div>
+      <div class="pair"><span class="ok">✓</span><span class="fr">Tu aurais dû me prévenir hier.</span></div>
+    </div>
+  </div>
+  <div class="exhead"><h3>Bài tập 3</h3><span class="score" id="sc-passe"></span></div>
+  <div id="ex-passe"></div>
+</section>
+
+<!-- ================= SI ================= -->
+<section id="si">
+  <h2>4 · Câu với si và các cấu trúc lân cận</h2>
+  <div class="card rule">
+    <h3 style="margin-top:0">A. Ba loại cơ bản và hai loại hỗn hợp</h3>
+    <p>Xem bảng ở tab Tổng quan. Bí quyết: <strong>xác định thời gian thật</strong> của từng vế một cách riêng biệt.</p>
+    <ul>
+      <li>Vế si nói về <em>bây giờ / nói chung</em> → imparfait. Nói về <em>chuyện đã qua</em> → plus-que-parfait.</li>
+      <li>Vế kết quả nói về <em>bây giờ / sau này</em> → conditionnel présent. Nói về <em>chuyện đã qua</em> → conditionnel passé.</li>
+    </ul>
+    <p>Thứ tự hai vế có thể đổi chỗ: <span class="fr">Nous parlerions si vous veniez.</span> (Khi vế si đứng sau thì không cần dấu phẩy.)</p>
+  </div>
+  <div class="card rule">
+    <h3 style="margin-top:0">B. « Si » = « liệu » (câu hỏi gián tiếp): dùng được mọi thì</h3>
+    <p>Sau <span class="fr">se demander, savoir, ignorer, demander…</span>, <span class="fr">si</span> giới thiệu một câu hỏi chứ không phải một điều kiện. Khi đó được dùng futur và conditionnel:</p>
+    <ul>
+      <li><span class="fr">Je ne sais pas s'il <b class="k">viendra</b>.</span> (Tôi không biết liệu anh ấy có đến không.)</li>
+      <li><span class="fr">Il m'a demandé si je <b class="k">viendrais</b>.</span> (tương lai trong quá khứ)</li>
+    </ul>
+    <p class="hint">Phép thử: thay « si » bằng « nếu ». Nếu câu mất nghĩa, đó là « liệu ».</p>
+  </div>
+  <div class="tablewrap"><table>
+    <tr><th>Cấu trúc</th><th>Thì đi kèm</th><th>Ví dụ</th></tr>
+    <tr><td><span class="fr">même si</span> (ngay cả khi)</td><td>như si</td><td class="fr">Même si tu insistais, je refuserais.</td></tr>
+    <tr><td><span class="fr">comme si</span> (như thể)</td><td>imparfait / plus-que-parfait</td><td class="fr">Il parle comme s'il savait tout.<br>Elle agit comme si rien ne s'était passé.</td></tr>
+    <tr><td><span class="fr">sauf si</span> (trừ khi)</td><td>indicatif (như si)</td><td class="fr">Je viendrai, sauf s'il pleut.</td></tr>
+    <tr><td><span class="fr">au cas où</span> (phòng khi)</td><td><strong>conditionnel</strong> ⚠</td><td class="fr">Au cas où tu aurais besoin d'aide, appelle-moi.</td></tr>
+    <tr><td><span class="fr">quand (bien) même</span> (C1, cho dù)</td><td><strong>conditionnel</strong> ở cả hai vế</td><td class="fr">Quand bien même il s'excuserait, je ne lui pardonnerais pas.</td></tr>
+    <tr><td><span class="fr">à condition que, pourvu que</span></td><td>subjonctif</td><td class="fr">Je viendrai à condition que tu sois là.</td></tr>
+    <tr><td><span class="fr">à condition de</span> + infinitif</td><td>nguyên mẫu (cùng chủ ngữ)</td><td class="fr">Tu réussiras à condition de travailler.</td></tr>
+    <tr><td><span class="fr">avec, sans, en cas de</span> + danh từ</td><td>conditionnel ở vế chính</td><td class="fr">Sans ton aide, j'aurais échoué.</td></tr>
+  </table></div>
+  <div class="note">
+    <span class="label">Chính tả</span>
+    <ul>
+      <li><span class="fr">si</span> chỉ rút gọn thành <span class="fr">s'</span> trước <strong>il / ils</strong>: <span class="fr">s'il, s'ils</span>. Không rút gọn: <span class="fr">si elle, si on, si un jour</span>.</li>
+      <li>Văn viết trang trọng (C1): có thể bỏ si và đảo ngữ với conditionnel passé 2e forme hoặc subjonctif plus-que-parfait: <span class="fr">Eussé-je su, je serais venu</span> (= Si j'avais su). Chỉ cần nhận ra khi đọc, không bắt buộc dùng.</li>
+      <li>Hai mệnh đề si nối nhau: mệnh đề thứ hai dùng <span class="fr">que + subjonctif</span> (văn trang trọng): <span class="fr">Si tu viens et <b class="k">que</b> tu <b class="k">aies</b> le temps…</span> (văn nói thường dùng indicatif).</li>
+    </ul>
+  </div>
+  <div class="trap">
+    <span class="label">Dễ nhầm lẫn</span>
+    <div class="pairs">
+      <div class="pair"><span class="no">✗</span><span class="fr">Au cas où tu as besoin…</span></div>
+      <div class="pair"><span class="ok">✓</span><span class="fr">Au cas où tu aurais besoin…</span></div>
+      <div class="pair"><span class="no">✗</span><span class="fr">S'elle vient…</span></div>
+      <div class="pair"><span class="ok">✓</span><span class="fr">Si elle vient…</span></div>
+      <div class="pair"><span class="no">✗</span><span class="fr">Il fait comme s'il saurait tout.</span></div>
+      <div class="pair"><span class="ok">✓</span><span class="fr">Il fait comme s'il savait tout.</span></div>
+    </div>
+  </div>
+  <div class="exhead"><h3>Bài tập 4</h3><span class="score" id="sc-si"></span></div>
+  <div id="ex-si"></div>
+</section>
+
+<!-- ================= CONJUGATEUR ================= -->
+<section id="conj">
+  <h2>⚙ Bảng chia tương tác</h2>
+  <p>Chọn động từ để xem đầy đủ 4 thì cạnh nhau: <strong>gốc màu xanh</strong>, <strong>đuôi màu đỏ</strong>. Hãy so sánh từng cặp imparfait ↔ conditionnel.</p>
+  <div class="conj-ctrl">
+    <select id="verb"></select>
+    <button class="btn ghost" id="quizToggle">Ẩn / hiện để tự kiểm tra</button>
+  </div>
+  <div class="conj-grid" id="conjOut"></div>
+  <div class="conj-note" id="conjNote"></div>
+</section>
+
+<!-- ================= FINAL ================= -->
+<section id="final">
+  <h2>★ Kiểm tra tổng hợp</h2>
+  <div class="card">
+    <p>15 câu ngẫu nhiên từ tất cả các phần. Hãy tự xác định thời gian thật của từng vế trước khi chọn.</p>
+    <button class="btn" id="newtest">Tạo đề mới</button>
+  </div>
+  <div class="exhead"><h3>Bài kiểm tra</h3><span class="score" id="sc-final"></span></div>
+  <div id="ex-final"></div>
+  <div class="final-result" id="finalres"></div>
+</section>
+
+</main>
+<footer>Bon courage ! · Si, conditionnel et imparfait</footer>
+
+<script>
+const DATA={
+imp:[
+ {s:"Quand j'___ petit, je jouais au foot tous les jours.",h:"être",o:["étais","serais","été","sommais"],a:"étais",e:"Être có gốc bất quy tắc ét- ở imparfait. Đây là bối cảnh quá khứ."},
+ {s:"Nous ___ toujours les cours à 8 heures.",h:"commencer",o:["commencions","commençions","commencerions","commençons"],a:"commencions",e:"Trước i không cần ç: nous commencions (nhưng je commençais)."},
+ {s:"Enfant, je ___ beaucoup de légumes.",h:"manger",o:["mangeais","mangais","mangerais","mangeai"],a:"mangeais",e:"Động từ -ger giữ e trước a: je mangeais."},
+ {s:"À l'université, vous ___ ensemble ?",h:"étudier",o:["étudiiez","étudiez","étudieriez","étudiyez"],a:"étudiiez",e:"Gốc étudi- cộng đuôi -iez thành hai chữ i: vous étudiiez. « étudiez » là présent."},
+ {s:"Ils ___ leurs devoirs pendant que je cuisinais.",h:"faire",o:["faisaient","fesaient","feraient","firent"],a:"faisaient",e:"Gốc fais- (nous faisons). Chính tả là « ai » dù đọc như « e »."},
+ {s:"Nous ___ aux éclats en regardant ce film.",h:"rire",o:["riions","rions","ririons","riyons"],a:"riions",e:"Gốc ri- cộng -ions thành riions (hai chữ i). « rions » là présent."},
+ {s:"Il ___ beau, alors nous sommes sortis.",h:"faire",o:["faisait","ferait","fit","faisais"],a:"faisait",e:"Mô tả thời tiết trong quá khứ thì dùng imparfait. Il → đuôi -ait."},
+ {s:"Avant, nous ___ le bus chaque matin.",h:"prendre",o:["prenions","prendrions","prenons","prenaient"],a:"prenions",e:"Thói quen quá khứ. Gốc pren- (nous prenons)."},
+ {s:"Tous les étés, nous ___ nos grands-parents.",h:"voir",o:["voyions","voyons","verrions","voions"],a:"voyions",e:"Gốc voy- cộng -ions thành voyions (y + i)."},
+ {s:"Je ___ quand le téléphone a sonné.",h:"dormir",o:["dormais","dormirais","dormis","dorme"],a:"dormais",e:"Hành động đang diễn ra bị một hành động khác (passé composé) cắt ngang."}
+],
+cond:[
+ {s:"Si j'avais le temps, j'___ au cinéma.",h:"aller",o:["irais","allerais","irai","allais"],a:"irais",e:"Aller có gốc ir-. Si + imparfait thì vế kết quả dùng conditionnel présent."},
+ {s:"___-vous m'aider, s'il vous plaît ?",h:"pouvoir",o:["Pourriez","Pouriez","Pourrez","Pouviez"],a:"Pourriez",e:"Lịch sự thì dùng conditionnel. Pouvoir có gốc pourr- với hai chữ r."},
+ {s:"Tu as l'air épuisé : tu ___ te reposer.",h:"devoir",o:["devrais","devrai","devais","devrerais"],a:"devrais",e:"Lời khuyên dùng devoir ở conditionnel."},
+ {s:"À ta place, je ne ___ rien.",h:"dire",o:["dirais","dirai","disais","direrais"],a:"dirais",e:"« À ta place » là một giả định nên dùng conditionnel. Dire bỏ e thành dir-."},
+ {s:"Selon la presse, le ministre ___ sur le point de démissionner.",h:"être",o:["serait","sera","était","étrait"],a:"serait",e:"Thông tin chưa xác nhận (văn báo chí) thì dùng conditionnel."},
+ {s:"Il m'a promis qu'il ___ le lendemain.",h:"venir",o:["viendrait","viendra","venirait","venait"],a:"viendrait",e:"Tương lai trong quá khứ (lời nói gián tiếp sau động từ ở quá khứ)."},
+ {s:"Bonjour, je ___ un croissant, s'il vous plaît.",h:"vouloir",o:["voudrais","voudrai","voulais","vouloirais"],a:"voudrais",e:"Yêu cầu lịch sự. Vouloir có gốc voudr-."},
+ {s:"Si tu voulais, on ___ ce film ensemble.",h:"voir",o:["verrait","voirait","verra","voyait"],a:"verrait",e:"Voir có gốc verr- (hai chữ r)."},
+ {s:"Nous ___ le colis si nous avions l'adresse.",h:"envoyer",o:["enverrions","envoierions","envoyerions","enverions"],a:"enverrions",e:"Envoyer là ngoại lệ của nhóm -oyer: gốc enverr-."},
+ {s:"Il ___ partir plus tôt pour éviter les bouchons.",h:"falloir",o:["faudrait","fallrait","faudra","fallait"],a:"faudrait",e:"Falloir có gốc faudr-. Đây là lời khuyên/gợi ý."},
+ {s:"Si j'avais de l'argent, j'___ une maison au bord de la mer.",h:"acheter",o:["achèterais","acheterais","achèterai","achetrais"],a:"achèterais",e:"Acheter thành achèter- (có è) ở futur và conditionnel."},
+ {s:"Vous ___ le médecin si c'était grave ?",h:"appeler",o:["appelleriez","appeleriez","appelliez","appellerez"],a:"appelleriez",e:"Appeler gấp đôi l: appeller-."},
+ {s:"Si j'étais toi, je ___ jusqu'à la gare.",h:"courir",o:["courrais","courais","courirais","courrai"],a:"courrais",e:"Conditionnel courrais (rr), khác imparfait courais (r)."}
+],
+passe:[
+ {s:"Si tu m'avais prévenu, je ___ venu.",h:"aux.",o:["serais","aurais","étais","serai"],a:"serais",e:"Venir dùng être. Si + plus-que-parfait thì vế kết quả dùng conditionnel passé: je serais venu."},
+ {s:"Elle ___ dû me le dire plus tôt !",h:"aux.",o:["aurait","serait","avait","aura"],a:"aurait",e:"Trách móc về quá khứ: avoir ở conditionnel + dû."},
+ {s:"Si nous ___ plus tôt, nous n'aurions pas raté le train.",h:"partir",o:["étions partis","serions partis","avions parti","sommes partis"],a:"étions partis",e:"Vế si dùng plus-que-parfait. Partir dùng être, PP hòa hợp: partis."},
+ {s:"Si vous aviez réalisé nos suggestions, cela nous ___ plaisir.",h:"faire",o:["aurait fait","avait fait","aura fait","serait fait"],a:"aurait fait",e:"Loại 3: giả định trái với quá khứ thì dùng conditionnel passé."},
+ {s:"D'après des sources non confirmées, les suspects ___ hier soir.",h:"arriver",o:["seraient arrivés","auraient arrivé","sont arrivés","seront arrivés"],a:"seraient arrivés",e:"Thông tin quá khứ chưa xác nhận thì dùng conditionnel passé. Arriver dùng être."},
+ {s:"Quand je suis arrivé, le film ___ déjà.",h:"commencer",o:["avait commencé","aurait commencé","était commencé","a commencé"],a:"avait commencé",e:"Hành động xảy ra trước một hành động quá khứ khác thì dùng plus-que-parfait."},
+ {s:"J'___ te voir hier, mais j'étais malade.",h:"aimer",o:["aurais aimé","aimerais","avais aimé","serais aimé"],a:"aurais aimé",e:"Hối tiếc về quá khứ thì dùng conditionnel passé."},
+ {s:"Ah, si j'___ mes parents !",h:"écouter",o:["avais écouté","aurais écouté","écoutais","ai écouté"],a:"avais écouté",e:"Si + plus-que-parfait đứng một mình diễn tả hối tiếc."},
+ {s:"Sans ton aide, je n'___ jamais ___.",h:"réussir",o:["aurais … réussi","avais … réussi","serais … réussi","aurai … réussi"],a:"aurais … réussi",e:"« Sans + danh từ » thay cho mệnh đề si (= si tu ne m'avais pas aidé) thì dùng conditionnel passé."},
+ {s:"Elles se ___ plus tôt si le réveil avait sonné.",h:"lever",o:["seraient levées","auraient levé","étaient levées","seraient levés"],a:"seraient levées",e:"Động từ đại từ dùng être. PP hòa hợp với elles: levées."}
+],
+si:[
+ {s:"Si tu ___ demain, on ira au marché ensemble.",h:"venir",o:["viens","viendras","venais","viendrais"],a:"viens",e:"Loại 1: si + présent thì vế kết quả dùng futur. Sau si không dùng futur."},
+ {s:"Si j'___ plus de temps, je lirais davantage.",h:"avoir",o:["avais","aurais","ai","aurai"],a:"avais",e:"Loại 2: si + imparfait thì vế kết quả dùng conditionnel présent."},
+ {s:"S'il ___ hier, nous serions restés à la maison.",h:"pleuvoir",o:["avait plu","aurait plu","pleuvait","a plu"],a:"avait plu",e:"Loại 3: giả định về hôm qua thì dùng plus-que-parfait."},
+ {s:"Si j'avais mieux préparé l'examen, je ___ plus tranquille aujourd'hui.",h:"être",o:["serais","aurais été","étais","serai"],a:"serais",e:"Hỗn hợp: quá khứ (pqp) dẫn đến kết quả hiện tại (« aujourd'hui ») nên dùng conditionnel présent."},
+ {s:"Si je parlais mieux français, j'___ la réunion d'hier.",h:"comprendre",o:["aurais compris","comprendrais","avais compris","comprenais"],a:"aurais compris",e:"Hỗn hợp: tình trạng chung (imparfait) dẫn đến kết quả quá khứ (« hier ») nên dùng conditionnel passé."},
+ {s:"Je ne sais pas s'il ___ demain.",h:"venir",o:["viendra","vienne","venait","viendrais"],a:"viendra",e:"Ở đây si = « liệu » (câu hỏi gián tiếp) nên được dùng futur."},
+ {s:"Il m'a demandé si je ___ le lendemain.",h:"venir",o:["viendrais","viendrai","viens","vienne"],a:"viendrais",e:"Si = « liệu », lời nói gián tiếp ở quá khứ: futur chuyển thành conditionnel."},
+ {s:"Au cas où tu ___ besoin d'aide, appelle-moi.",h:"avoir",o:["aurais","avais","as","aies"],a:"aurais",e:"« Au cas où » luôn đi với conditionnel."},
+ {s:"Il parle comme s'il ___ tout.",h:"savoir",o:["savait","saurait","sait","sache"],a:"savait",e:"« Comme si » đi với imparfait hoặc plus-que-parfait, không dùng conditionnel."},
+ {s:"Même si tu ___, je ne changerais pas d'avis.",h:"insister",o:["insistais","insisterais","insistes","insistas"],a:"insistais",e:"« Même si » theo cùng luật với si: imparfait thì vế kết quả dùng conditionnel."},
+ {s:"___ elle vient, dis-lui bonjour de ma part.",h:"",o:["Si","S'"],a:"Si",e:"Si chỉ rút gọn thành s' trước il/ils. Viết « si elle »."},
+ {s:"Si vous ___ avant 18 h, vous pouvez partir.",h:"finir",o:["finissez","finirez","finissiez","finiriez"],a:"finissez",e:"Loại 1 với présent ở vế kết quả (sự thật, cho phép)."},
+ {s:"Quand bien même il ___, je ne lui pardonnerais pas.",h:"s'excuser",o:["s'excuserait","s'excusait","s'excuse","s'excusât"],a:"s'excuserait",e:"C1: « quand bien même » đi với conditionnel ở cả hai vế."},
+ {s:"Je viendrai, sauf s'il ___.",h:"pleuvoir",o:["pleut","pleuvra","pleuvrait","pleuve"],a:"pleut",e:"« Sauf si » theo luật của si: présent thì vế kết quả dùng futur."}
+]
+};
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const scores={};
+function updScore(k){const s=scores[k];document.getElementById("sc-"+k).textContent=s.ok+" đúng / "+s.done+" đã làm · tổng "+s.total;}
+function renderEx(key,items,onDone){
+  const box=document.getElementById("ex-"+key);box.innerHTML="";
+  scores[key]={ok:0,done:0,total:items.length};updScore(key);
+  items.forEach((it,i)=>{
+    const q=document.createElement("div");q.className="q";
+    const p=it.s.split("___");
+    let sent=p[0]+'<span class="blank">…</span>';
+    if(p.length>2) sent+=p[1]+'<span class="blank b2">…</span>'+p[2]; else sent+=(p[1]||"");
+    q.innerHTML='<div class="num">Câu '+(i+1)+(it.h?' · <span class="hint">('+it.h+')</span>':'')+'</div><div class="sent">'+sent+'</div><div class="opts"></div><div class="fb"></div>';
+    const opts=q.querySelector(".opts"),fb=q.querySelector(".fb"),bls=q.querySelectorAll(".blank");
+    shuffle(it.o).forEach(f=>{
+      const b=document.createElement("button");b.textContent=f;
+      b.onclick=()=>{
+        const good=f===it.a;
+        opts.querySelectorAll("button").forEach(x=>{x.disabled=true;if(x.textContent===it.a)x.classList.add("right");});
+        if(!good)b.classList.add("wrong");
+        const parts=it.a.split(" … ");
+        bls.forEach((bl,j)=>{bl.textContent=parts[j]||parts[0];bl.classList.add(good?"good":"bad");});
+        fb.innerHTML=(good?'<span class="ok">✓ Chính xác!</span> ':'<span class="no">✗ Chưa đúng.</span> Đáp án: <b>'+it.a+'</b>. ')+it.e;
+        fb.classList.add("show");
+        scores[key].done++;if(good)scores[key].ok++;updScore(key);
+        if(onDone&&scores[key].done===scores[key].total)onDone(scores[key]);
+      };
+      opts.appendChild(b);
+    });
+    box.appendChild(q);
+  });
+  const r=document.createElement("button");r.className="btn ghost";r.textContent="↻ Làm lại phần này";r.style.marginTop="8px";
+  r.onclick=()=>{key==="final"?newTest():renderEx(key,shuffle(DATA[key]));};
+  box.appendChild(r);
+}
+Object.keys(DATA).forEach(k=>renderEx(k,DATA[k]));
+function newTest(){
+  const all=[];Object.values(DATA).forEach(a=>all.push(...a));
+  const fr=document.getElementById("finalres");fr.classList.remove("show");
+  renderEx("final",shuffle(all).slice(0,15),s=>{
+    const p=s.ok/s.total;
+    const msg=p>=.9?"Excellent ! Bạn đã nắm vững.":p>=.7?"Très bien ! Ôn lại vài điểm là ổn.":p>=.5?"Assez bien. Xem lại các phần bạn sai.":"Courage ! Quay lại từng phần và dùng bảng chia tương tác.";
+    fr.innerHTML='<div class="big">'+s.ok+' / '+s.total+'</div><p>'+msg+'</p>';fr.classList.add("show");fr.scrollIntoView({behavior:"smooth",block:"center"});
+  });
+}
+document.getElementById("newtest").onclick=newTest;newTest();
+
+/* nav */
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll("section").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");document.getElementById(b.dataset.s).classList.add("active");
+  b.scrollIntoView({inline:"center",block:"nearest"});window.scrollTo({top:0,behavior:"smooth"});
+});
+
+/* conjugator: [imp stem (je/tu/il/ils), imp stem (nous/vous), cond stem, aux, pp, note] */
+const V={
+ parler:["parl","parl","parler","avoir","parlé","Động từ nhóm 1 chuẩn."],
+ finir:["finiss","finiss","finir","avoir","fini","Nhóm 2: gốc imparfait có -iss-."],
+ prendre:["pren","pren","prendr","avoir","pris","-re: bỏ e cuối ở conditionnel."],
+ faire:["fais","fais","fer","avoir","fait","Imparfait viết « fais- » nhưng đọc /fəz/. Conditionnel: fer-."],
+ être:["ét","ét","ser","avoir","été","Ngoại lệ duy nhất về gốc imparfait (ét-)."],
+ avoir:["av","av","aur","avoir","eu","Conditionnel: aur-."],
+ aller:["all","all","ir","être","allé","Conditionnel: ir- (hoàn toàn khác gốc)."],
+ venir:["ven","ven","viendr","être","venu","Conditionnel: viendr-."],
+ partir:["part","part","partir","être","parti","Dùng être ở thì kép."],
+ pouvoir:["pouv","pouv","pourr","avoir","pu","Conditionnel có hai chữ r: pourr-."],
+ vouloir:["voul","voul","voudr","avoir","voulu","Conditionnel: voudr-."],
+ devoir:["dev","dev","devr","avoir","dû","PP « dû » có dấu mũ (chỉ ở giống đực số ít)."],
+ savoir:["sav","sav","saur","avoir","su","Conditionnel: saur-."],
+ voir:["voy","voy","verr","avoir","vu","Imparfait: nous voyions (y+i). Conditionnel: verr-."],
+ envoyer:["envoy","envoy","enverr","avoir","envoyé","Ngoại lệ của nhóm -oyer: enverr-."],
+ courir:["cour","cour","courr","avoir","couru","Imparfait courais (1 r) ≠ conditionnel courrais (2 r)."],
+ mourir:["mour","mour","mourr","être","mort","Imparfait mourais ≠ conditionnel mourrais."],
+ tenir:["ten","ten","tiendr","avoir","tenu","Conditionnel: tiendr- (giống venir)."],
+ recevoir:["recev","recev","recevr","avoir","reçu","Conditionnel: recevr-."],
+ dire:["dis","dis","dir","avoir","dit","Imparfait: dis-."],
+ manger:["mange","mang","manger","avoir","mangé","-ger: thêm e trước a (je mangeais), không thêm trước i (nous mangions)."],
+ commencer:["commenç","commenc","commencer","avoir","commencé","-cer: ç trước a (je commençais), c trước i (nous commencions)."],
+ étudier:["étudi","étudi","étudier","avoir","étudié","Imparfait nous étudiions / vous étudiiez (hai chữ i)."],
+ acheter:["achet","achet","achèter","avoir","acheté","Conditionnel có è: achèter-."],
+ appeler:["appel","appel","appeller","avoir","appelé","Conditionnel gấp đôi l: appeller-."],
+ nettoyer:["nettoy","nettoy","nettoier","avoir","nettoyé","-oyer: y thành i ở conditionnel."]
+};
+const PR=["je","tu","il/elle","nous","vous","ils/elles"];
+const END=["ais","ais","ait","ions","iez","aient"];
+const vowel=w=>/^[aeéèêiouhy]/i.test(w);
+function pr(i,w){return i===0&&vowel(w)?"j'":PR[i]+" ";}
+const IMP_AUX={avoir:["av","av"],être:["ét","ét"]},COND_AUX={avoir:"aur",être:"ser"};
+let hidden=false;
+function renderConj(){
+  const v=document.getElementById("verb").value,[s1,s2,c,aux,pp,note]=V[v];
+  const ppf=(i)=>aux==="être"?(i<3?pp+"(e)":pp+"(e)s"):pp;
+  const cell=(stem,i)=>'<span class="stem">'+stem+'</span><span class="end">'+END[i]+'</span>';
+  const imp=PR.map((_,i)=>{const st=(i===3||i===4)?s2:s1;return pr(i,st)+cell(st,i);});
+  const cond=PR.map((_,i)=>pr(i,c)+cell(c,i));
+  const auxImp=IMP_AUX[aux],auxC=COND_AUX[aux];
+  const pqp=PR.map((_,i)=>pr(i,auxImp[0])+auxImp[0]+END[i]+" "+ppf(i));
+  const cp=PR.map((_,i)=>pr(i,auxC)+auxC+END[i]+" "+ppf(i));
+  const box=(t,arr,ex)=>'<div class="conj-box"><h4>'+t+'</h4>'+arr.map(x=>'<div class="cl">'+(hidden?x.replace(/<span class="end">[^<]*<\/span>/,'<span class="end">___</span>'):x)+'</div>').join("")+'<div class="example hint">'+ex+'</div></div>';
+  document.getElementById("conjOut").innerHTML=
+    box("Imparfait",imp,"si + imparfait …")+
+    box("Conditionnel présent",cond,"… → conditionnel présent")+
+    box("Plus-que-parfait",pqp,"si + plus-que-parfait …")+
+    box("Conditionnel passé",cp,"… → conditionnel passé");
+  document.getElementById("conjNote").innerHTML="💡 "+note+" · Trợ động từ ở thì kép: <b>"+aux+"</b>.";
+}
+const sel=document.getElementById("verb");
+Object.keys(V).forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=k;sel.appendChild(o);});
+sel.onchange=renderConj;
+document.getElementById("quizToggle").onclick=()=>{hidden=!hidden;renderConj();};
+renderConj();
+</script>
+</body>
+</html>

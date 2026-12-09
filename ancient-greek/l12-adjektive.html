@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tính từ định ngữ và vị ngữ</title>
+<meta name="claude:search" content="Trang luyện tập tiếng Hy Lạp cổ bằng tiếng Việt về ba chức năng của tính từ trong Lektion 12: định ngữ, biểu ngữ (Prädikatsnomen) và vị ngữ phụ (prädikativ). Người học dùng máy xếp vị trí để đổi chỗ tính từ quanh mạo từ và xem nghĩa thay đổi, đọc cây quyết định ba bước, phân loại 24 câu và tự dịch sang tiếng Đức, rồi làm bài chọn trật tự từ đúng.">
+<link href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Noto+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cô giáo kèm luyện, hỏi trước rồi giải thích.
+   IDEA: một bàn xếp chữ: mạo từ là cái kẹp, tính từ là con chữ được đặt vào trong hay ngoài kẹp.
+   PICTURE: máy xếp vị trí ở đầu trang, cụm Hy Lạp lớn, mạo từ xanh, tính từ đất nung, nghĩa đổi theo.
+   COLOUR and TYPE: xanh biển sẫm + đất nung + vàng đánh dấu, đồng bộ với bài giảng Lektion 12; Gentium cho Hy Lạp.
+   LAYOUT: máy xếp → cây quyết định → bảng từ đặc biệt → phiếu phân loại → bài chọn trật tự. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1519);--ink:light-dark(#18232b,#e7eef1);--mute:light-dark(#55636d,#9fb0ba);--sea:light-dark(#0f4c5c,#5fb3c7);--seaBg:light-dark(#e6f1f3,#132a31);--clay:light-dark(#b24a2f,#ef8f71);--clayBg:light-dark(#fbece7,#33201b);--mark:light-dark(#fff1b8,#4a3f12);--ok:light-dark(#e3f4e6,#173322);--okb:#3a8f50;--line:light-dark(#d6dfe3,#2a3940);--card:light-dark(#f6f9fa,#151f24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+.gr,[lang=grc]{font-family:"Gentium Book Plus","Gentium Plus","Noto Serif","Times New Roman",serif}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 .5em;text-wrap:balance}
+h3{font-size:18px;margin:1.2em 0 .4em}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}.wrap{max-width:940px;margin:0 auto}
+.scroll{overflow-x:auto}
+button{font:inherit;cursor:pointer;color:inherit}:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}th{background:var(--seaBg)}
+.note{font-size:14px;color:var(--mute)}
+.de,.vi{display:inline-block;font-size:12px;font-weight:800;padding:1px 7px;border-radius:5px;margin-right:6px;vertical-align:1px}.de{background:var(--seaBg);color:var(--sea)}.vi{background:var(--clayBg);color:var(--clay)}
+.art{color:var(--sea);font-weight:700}.adj{color:var(--clay);font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 14px;min-height:44px}
+.opts button[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
+.opts button.g2{background:var(--ok);border-color:var(--okb)}.opts button.g1{background:var(--mark)}.opts button.g0{background:var(--clayBg);border-color:var(--clay)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hero{background:var(--sea);color:#fff}
+:root[data-theme=dark] .hero{background:#0b3540}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{background:#0b3540}}
+.hero p{max-width:64ch;opacity:.93;margin:.3em 0}
+.mach{background:var(--bg);color:var(--ink);border-radius:16px;padding:clamp(14px,3vw,24px);margin-top:18px}
+.mrow{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px;align-items:center;margin:8px 0}
+@media(max-width:600px){.mrow{grid-template-columns:1fr}}
+.mrow>span{font-size:14px;color:var(--mute)}
+.phrase{font-size:clamp(30px,5vw,48px);line-height:1.25;margin:14px 0 4px;text-align:center}
+.phrase .slot{display:inline-block;padding:0 .15em;border-radius:8px}
+.phrase .adjw{background:var(--clayBg)}
+.label{text-align:center;font-weight:800;font-size:15px;margin:2px 0 10px}
+.label.A{color:var(--sea)}.label.V,.label.P{color:var(--clay)}.label.N{color:var(--mute)}
+.trs{display:grid;gap:6px;max-width:640px;margin:0 auto}
+.trs p{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.mexp{max-width:640px;margin:10px auto 0;font-size:14.5px;color:var(--mute)}
+</style>
+<header class="band hero"><div class="wrap">
+ <h1>Tính từ làm định ngữ, làm biểu ngữ và làm vị ngữ phụ</h1>
+ <p>Cùng một tính từ, cùng một danh từ, cùng một dạng KNG. Chỉ có <b>chỗ đứng so với mạo từ</b> và <b>động từ trong câu</b> quyết định nghĩa. Thử đổi vị trí bên dưới và xem nghĩa thay đổi.</p>
+ <div class="mach" id="mach">
+  <div class="mrow"><span>Danh từ</span><div class="opts" id="mN"></div></div>
+  <div class="mrow"><span>Tính từ</span><div class="opts" id="mA"></div></div>
+  <div class="mrow"><span>Vị trí (MT = mạo từ, TT = tính từ, DT = danh từ)</span><div class="opts" id="mP"></div></div>
+  <div class="mrow"><span>Động từ</span><div class="opts" id="mV"></div></div>
+  <p class="phrase gr" lang="grc" id="mOut" aria-live="polite"></p>
+  <p class="label" id="mLab"></p>
+  <div class="trs" id="mTr"></div>
+  <p class="mexp" id="mExp"></p>
+ </div>
+</div></header>
+
+<style>
+.tree{display:grid;gap:10px;margin:14px 0}
+.node{border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:var(--card)}
+.node .q{font-weight:800}
+.node .q b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--sea);color:#fff;font-size:13px;margin-right:8px}
+.branches{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:8px}
+.br{border-radius:10px;padding:10px 12px;background:var(--bg);border:1px solid var(--line)}
+.br .gr{font-size:20px}
+.br.a{border-top:4px solid var(--sea)}.br.v{border-top:4px solid var(--clay)}.br.p{border-top:4px solid #c48a12}.br.n{border-top:4px solid var(--mute)}
+</style>
+<section class="band" id="cay"><div class="wrap">
+ <h2>Cây quyết định ba bước</h2>
+ <p>Cô hay hỏi: “Mạo từ đứng ở đâu?”. Đây là thứ tự câu hỏi khi gặp một tính từ đi với danh từ (đã hợp KNG):</p>
+ <div class="tree">
+  <div class="node"><p class="q"><b>1</b>Mạo từ của danh từ có đứng <i>ngay trước</i> tính từ không?</p>
+   <div class="branches">
+    <div class="br a"><b>Có → định ngữ</b> (attributiv; glossary v2: <i>thuộc ngữ</i>)<br><span class="gr"><span class="art">ὁ</span> <span class="adj">σοφὸς</span> διδάσκαλος</span><br><span class="gr"><span class="art">ὁ</span> διδάσκαλος <span class="art">ὁ</span> <span class="adj">σοφός</span></span><br><i>der weise Lehrer</i>, người thầy thông thái</div>
+    <div class="br v"><b>Không, nhưng danh từ có mạo từ → vị trí ngoài định ngữ</b><br><span class="gr"><span class="adj">σοφὸς</span> <span class="art">ὁ</span> διδάσκαλος</span><br><span class="gr"><span class="art">ὁ</span> διδάσκαλος <span class="adj">σοφός</span></span><br>→ sang bước 2</div>
+    <div class="br n"><b>Không có mạo từ nào</b><br><span class="gr"><span class="adj">σοφὸς</span> διδάσκαλος</span><br>cả hai cách hiểu đều có thể → <b>ngữ cảnh</b> quyết định (thường là định ngữ: <i>ein weiser Lehrer</i>)</div>
+   </div></div>
+  <div class="node"><p class="q"><b>2</b>Ở vị trí ngoài định ngữ: câu có động từ nào?</p>
+   <div class="branches">
+    <div class="br v"><b>Không có động từ, hoặc εἰμί / γίγνομαι → biểu ngữ</b> (<i>Prädikatsnomen</i>, giáo trình 2.6)<br><span class="gr">σοφὸς ὁ διδάσκαλος.</span> <span class="gr">ὁ διδάσκαλος σοφός ἐστιν.</span><br><i>Der Lehrer ist weise.</i> Thầy giáo thông thái. Không có động từ là <i>câu danh ngữ</i>, ἐστί bị tỉnh lược.</div>
+    <div class="br p"><b>Có động từ khác → vị ngữ phụ</b> (<i>prädikativ gebraucht, Prädikativum</i>; Lektion 12)<br><span class="gr">οἱ φίλοι ἑκόντες ἦκον.</span><br><i>Die Freunde kamen freiwillig.</i> Dịch bằng <b>trạng từ</b> hoặc thêm <b>„als“</b>.</div>
+   </div></div>
+  <div class="node"><p class="q"><b>3</b>Ngoại lệ: một số từ <i>luôn</i> đứng ngoài định ngữ nhưng dịch như định ngữ</p>
+   <p style="margin:.4em 0 0">Đại từ chỉ định <span class="gr">οὗτος, ὅδε, ἐκεῖνος</span>: <span class="gr">ἐκεῖνος ὁ ποιητής</span> = <i>jener Dichter</i>, nhà thơ kia, không phải “kia là nhà thơ” (giáo trình 9.4). Xem bảng từ đặc biệt bên dưới.</p></div>
+ </div>
+ <div class="node" style="background:var(--clayBg)"><p class="q" style="color:var(--clay)">Vì sao không gọi Prädikatsnomen là “danh từ vị ngữ”?</p>
+ <p style="margin:.3em 0">Dịch từng chữ thì <i>Prädikats-nomen</i> là “danh từ của vị ngữ”, nhưng trong ngữ pháp Đức chữ <i>Nomen</i> ở đây là từ bao trùm cho <b>cả danh từ lẫn tính từ</b> (cô cũng dùng <i>Nomen</i> theo nghĩa rộng này khi giảng phân từ). Sách Latin định nghĩa: Prädikatsnomen là danh từ <i>hoặc</i> tính từ đi với trợ động từ để tạo vị ngữ. Vì vậy:</p>
+ <ul style="margin:.3em 0">
+  <li><span class="gr">ὁ Ἥλιος <b>θεός</b> ἐστιν</span>: biểu ngữ là danh từ (“là một vị thần”).</li>
+  <li><span class="gr">ὁ διδάσκαλος <b>σοφός</b> ἐστιν</span>: biểu ngữ là tính từ (“thông thái”). Gọi σοφός là “danh từ vị ngữ” thì sai từ loại.</li>
+ </ul>
+ <p style="margin:.3em 0">Giáo trình của lớp (mục 2.6) đã có tên chung cho cả hai: <b>biểu ngữ</b> (<i>predicate nominative</i>, PN), thành phần trả lời “chủ ngữ là gì / thế nào”, nối với chủ ngữ bằng <b>động từ nối</b> εἶναι. Trong giáo trình, “vị ngữ” là chính động từ (ἐστιν), giống <i>Prädikat</i> của tiếng Đức. Bảng thuật ngữ v2 có “vị ngữ tính từ”: đó chỉ là trường hợp biểu ngữ là tính từ.</p></div>
+ <p class="note">Bộ tên dùng trong trang này: <b>định ngữ</b> (vị trí định ngữ) · <b>biểu ngữ</b> (vị trí ngoài định ngữ + εἰμί / γίγνομαι, hoặc câu danh ngữ) · <b>vị ngữ phụ</b> (vị trí ngoài định ngữ + động từ khác). Trước đây mình gọi loại thứ ba là “tính từ vị ngữ”; tên đó dễ lẫn nên đã bỏ. “Vị ngữ phụ” là tên mình đề xuất, chưa có trong glossary.</p>
+</div></section>
+
+<style>
+.sec3{background:var(--card)}
+</style>
+<section class="band sec3" id="dac-biet"><div class="wrap">
+ <h2>Những từ đổi nghĩa theo vị trí</h2>
+ <div class="scroll"><table class="stack"><thead><tr><th>Từ</th><th>Vị trí định ngữ</th><th>Vị trí ngoài định ngữ</th><th>Ghi chú</th></tr></thead><tbody>
+  <tr><td class="gr">μόνος</td><td><span class="gr">ἡ μόνη ἀδελφή</span><br><i>die einzige Schwester</i>, người em gái duy nhất</td><td><span class="gr">μόνη ἡ ἀδελφή / ἡ ἀδελφὴ μόνη</span><br><i>die Schwester allein / als einzige</i>, chỉ mình cô em gái</td><td>Lektion 12 (slide của cô)</td></tr>
+  <tr><td class="gr">πᾶς</td><td>(hiếm, chưa cần học)</td><td><span class="gr">πᾶσα ἡ πόλις</span>, <i>die ganze Stadt</i>, cả thành phố<br><span class="gr">πάντες οἱ πολῖται</span>, <i>alle Bürger</i>, tất cả công dân</td><td>số ít không mạo từ: <span class="gr">πᾶσα πόλις</span>, <i>jede Stadt</i>, mỗi thành phố</td></tr>
+  <tr><td class="gr">αὐτός</td><td><span class="gr">ὁ αὐτὸς βασιλεύς</span><br><i>derselbe König</i>, cùng một vị vua</td><td><span class="gr">αὐτὸς ὁ βασιλεύς / ὁ βασιλεὺς αὐτός</span><br><i>der König selbst</i>, chính nhà vua</td><td>giáo trình 12.7: vị trí ngoài định ngữ = “chính” (1a); vị trí định ngữ (1b) học sau</td></tr>
+  <tr><td class="gr">οὗτος, ὅδε, ἐκεῖνος</td><td>không bao giờ</td><td><span class="gr">ἐκεῖνος ὁ ποιητής / ὁ ποιητὴς ἐκεῖνος</span><br><i>jener Dichter</i>, nhà thơ kia</td><td>luôn đứng ngoài định ngữ nhưng dịch như định ngữ (9.4)</td></tr>
+  <tr><td class="gr">πρῶτος</td><td><span class="gr">ὁ πρῶτος στρατηγός</span><br><i>der erste Feldherr</i>, vị tướng thứ nhất</td><td><span class="gr">ὁ στρατηγὸς πρῶτος ἔρχεται</span><br><i>kommt als erster</i>, đến đầu tiên</td><td>vị trí ngoài định ngữ + động từ khác → „als“</td></tr>
+ </tbody></table></div>
+</div></section>
+
+<style>
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 16px}
+.dots button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:13px;padding:0}
+.dots button.cur{outline:3px solid var(--clay);outline-offset:1px}
+.dots button.done{background:var(--ok);border-color:var(--okb)}
+.sheet{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:clamp(14px,3vw,26px)}
+.sent{font-size:clamp(25px,3.6vw,34px);line-height:1.6;margin:8px 0}
+.sent .hl{background:var(--mark);border-radius:6px;padding:0 3px}
+.vocab{font-size:14.5px}.vocab span{display:inline-block;margin:2px 10px 2px 0}
+.step{border-top:1px solid var(--line);padding:12px 0 4px;margin-top:10px}
+.step h3{margin:0 0 6px;font-size:16px}
+.fb{min-height:1.5em;font-size:15px;margin:6px 0}
+textarea{width:100%;min-height:72px;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);color:var(--ink)}
+.ans{display:grid;gap:8px;margin-top:8px}.ans div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.why{background:var(--seaBg);border-radius:10px;padding:10px 14px;font-size:15px;margin-top:8px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.nav button{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 18px;min-height:44px}
+.nav .pri{background:var(--clay);color:#fff;border-color:var(--clay)}
+.sc{font-weight:700;color:var(--sea)}
+</style>
+<section class="band" id="phieu"><div class="wrap">
+ <h2>Phân loại và dịch: 24 câu</h2>
+ <p>Chữ tô vàng là từ cần xét. Chọn chức năng của nó, tự dịch sang tiếng Đức, rồi so với đáp án. <span class="sc" id="sc"></span></p>
+ <div class="dots" id="dots" aria-label="Chọn câu"></div>
+ <article class="sheet" id="sheet" aria-live="polite"></article>
+ <p class="note">Câu luyện do mình soạn theo từ vựng đến Lektion 12; từ mới có chú nghĩa. Bản dịch em gõ được lưu trong trình duyệt này nếu trình duyệt cho phép.</p>
+</div></section>
+
+<style>
+.ord{display:grid;gap:10px}
+.oq{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:var(--bg)}
+.oq .opts button{font-size:20px}
+</style>
+<section class="band sec3" id="dao"><div class="wrap">
+ <h2>Dịch ngược: chọn trật tự từ đúng</h2>
+ <p>Từ câu tiếng Đức, chọn cụm Hy Lạp có vị trí đúng. <span class="sc" id="osc"></span></p>
+ <div class="ord" id="ord"></div>
+</div></section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- máy xếp vị trí ---------- */
+const NOUNS=[{g:0,art:"ὁ",n:"φίλος",de:["der Freund","Der Freund","ein Freund","Ein Freund"],vi:"người bạn",lbl:"ὁ φίλος"},{g:1,art:"ἡ",n:"ἀδελφή",de:["die Schwester","Die Schwester","eine Schwester","Eine Schwester"],vi:"cô em gái",lbl:"ἡ ἀδελφή"}];
+const ADJ=[
+ {f:["ἀγαθός","ἀγαθή"],verbs:[0,1],de:{a:["gute","gute"],pn:"gut",pr:null},vi:{a:"tốt",pn:"tốt",pr:null}},
+ {f:["μόνος","μόνη"],verbs:[0,1,2],de:{a:["einzige","einzige"],pn:"allein",pr:["allein / als einziger","allein / als einzige"]},vi:{a:"duy nhất",pn:"một mình",pr:"một mình / là người duy nhất"}},
+ {f:["ἑκών","ἑκοῦσα"],verbs:[0,2],de:{a:["willige","willige"],pn:"willig",pr:["freiwillig","freiwillig"]},vi:{a:"sẵn lòng",pn:"sẵn lòng",pr:"một cách tự nguyện"}}
+];
+const VERBS=["không có động từ","ἐστίν (là)","ἔρχεται (đến)"];
+const POS=["MT + TT + DT","MT + DT + MT + TT","TT + MT + DT","MT + DT + TT","TT + DT (không mạo từ)"];
+let m={n:0,a:0,p:0,v:0};
+const grave=w=>w.replace(/ός$/,'ὸς').replace(/ή$/,'ὴ').replace(/ών$/,'ὼν');
+const renderM=()=>{
+ const N=NOUNS[m.n],A=ADJ[m.a];if(!A.verbs.includes(m.v))m.v=A.verbs[0];
+ $('#mN').innerHTML=NOUNS.map((x,i)=>`<button type="button" class="gr" data-k="n" data-i="${i}" aria-pressed="${i===m.n}" style="font-size:19px">${x.lbl}</button>`).join('');
+ $('#mA').innerHTML=ADJ.map((x,i)=>`<button type="button" class="gr" data-k="a" data-i="${i}" aria-pressed="${i===m.a}" style="font-size:19px">${x.f[0]}</button>`).join('');
+ $('#mP').innerHTML=POS.map((x,i)=>`<button type="button" data-k="p" data-i="${i}" aria-pressed="${i===m.p}">${x}</button>`).join('');
+ $('#mV').innerHTML=VERBS.map((x,i)=>A.verbs.includes(i)?`<button type="button" data-k="v" data-i="${i}" aria-pressed="${i===m.v}">${x}</button>`:'').join('');
+ const adj=A.f[N.g],art=N.art,noun=N.n;
+ const seq={0:[['a',art],['j',adj],['n',noun]],1:[['a',art],['n',noun],['a',art],['j',adj]],2:[['j',adj],['a',art],['n',noun]],3:[['a',art],['n',noun],['j',adj]],4:[['j',adj],['n',noun]]}[m.p].slice();
+ if(m.v===2)seq.push(['v','ἔρχεται']);
+ const out=seq.map((t,i)=>{const last=i===seq.length-1;let w=t[1];
+  if(m.v===1&&last){return `<span class="slot${t[0]==='j'?' adjw':''}">${w}</span> `+(/(ός|ή|ών)$/.test(w)?'ἐστιν':'ἐστίν');}
+  if(!last)w=grave(w);
+  return `<span class="slot${t[0]==='j'?' adjw':''}${t[0]==='a'?' art':''}">${w}</span>`}).join(' ');
+ $('#mOut').innerHTML=out+(m.v?'.':'');
+ // phân loại
+ const cls=m.p<2?'A':m.p<4?(m.v===2?'P':'V'):'N';
+ const g=N.g,de=A.de,vi=A.vi;let L,T=[],X;
+ if(cls==='A'){L='Định ngữ (attributiv)';
+  if(m.v===1){T=[["","Câu chưa trọn: “"+N.de[1].split(' ')[0]+" "+de.a[g]+" "+N.de[0].split(' ')[1]+" ist …”: thiếu vị ngữ."]];X='Ở vị trí định ngữ, tính từ nằm trong cụm danh từ, nên ἐστίν còn thiếu vị ngữ. Thử chuyển sang vị trí ngoài định ngữ.';}
+  else{const ph=N.de[0].split(' ')[0]+' '+de.a[g]+' '+N.de[0].split(' ')[1];T=[["DE",m.v===2?cap(ph)+" kommt.":ph],["VI",N.vi+" "+vi.a+(m.v===2?" đến.":"")]];X='Mạo từ đứng ngay trước tính từ: tính từ nằm trong cụm danh từ và bổ nghĩa cho danh từ.'+(m.p===1?' Mạo từ lặp lại: cùng nghĩa với cách xếp thứ nhất.':'');}}
+ else if(cls==='V'){L='Biểu ngữ (Prädikatsnomen)';T=[["DE",N.de[1]+" ist "+de.pn+"."],["VI",cap(N.vi)+" thì "+vi.pn+"."]];X=m.v===0?'Không có động từ: đây là câu danh ngữ, ἐστί bị tỉnh lược. Tính từ ngoài định ngữ là biểu ngữ: “… là …”.':'Có ἐστίν (động từ nối): tính từ ngoài định ngữ là biểu ngữ.';}
+ else if(cls==='P'){L='Vị ngữ phụ (prädikativ)';T=[["DE",N.de[1]+" kommt "+de.pr[g]+"."],["VI",cap(N.vi)+" đến "+vi.pr+"."]];X='Ngoài định ngữ + động từ khác εἰμί: tính từ vừa bám vào danh từ vừa nói về hành động → dịch bằng trạng từ hoặc „als“.';}
+ else {L='Không có mạo từ: phải xem ngữ cảnh';
+  if(m.v===2){T=[["DE",cap(N.de[2].split(' ')[0])+" "+(de.a[g].replace(/e$/,g?'e':'er'))+" "+N.de[2].split(' ')[1]+" kommt."],["DE",N.de[3]+" kommt "+de.pr[g]+"."]];X='Hai cách hiểu đều được về ngữ pháp: định ngữ (một người … đến) hoặc vị ngữ phụ (… đến một cách …). Văn cảnh quyết định.';}
+  else if(m.v===1){T=[["DE",N.de[3]+" ist "+de.pn+"."]];X='Có ἐστίν nên tính từ là vị ngữ tính từ.';}
+  else{T=[["DE",N.de[2].split(' ')[0]+" "+(de.a[g].replace(/e$/,g?'e':'er'))+" "+N.de[2].split(' ')[1]],["DE",N.de[3]+" ist "+de.pn+"."]];X='Không mạo từ, không động từ: có thể là cụm “một … ” (định ngữ) hoặc câu danh ngữ “… là …”. Văn cảnh quyết định.';}}
+ $('#mLab').className='label '+cls;$('#mLab').textContent=L;
+ $('#mTr').innerHTML=T.map(t=>`<p>${t[0]?`<span class="${t[0]==='DE'?'de':'vi'}">${t[0]}</span>`:''}${esc(t[1])}</p>`).join('');
+ $('#mExp').textContent=X;
+};
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+$('#mach').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;m[b.dataset.k]=+b.dataset.i;renderM()});
+renderM();
+
+/* ---------- phiếu phân loại ---------- */
+const C=["định ngữ","biểu ngữ (… là …)","vị ngữ phụ (trạng từ / als)","ngoài định ngữ, dịch như định ngữ"];
+/* t: tokens, h: chỉ số từ cần xét, s: điểm từng lựa chọn */
+const Q=[
+{t:["ὁ","σοφὸς","διδάσκαλος","τοὺς","μαθητὰς","παιδεύει."],h:1,s:[2,0,0,0],v:[["σοφός","weise","thông thái"],["παιδεύω","erziehen","dạy dỗ"]],de:"Der weise Lehrer erzieht die Schüler.",vi:"Người thầy thông thái dạy dỗ học trò.",why:"Mạo từ ὁ đứng ngay trước σοφός → vị trí định ngữ."},
+{t:["σοφὸς","ὁ","διδάσκαλος."],h:0,s:[0,2,0,0],v:[],de:"Der Lehrer ist weise.",vi:"Thầy giáo thông thái (là người thông thái).",why:"Ngoài định ngữ và không có động từ → câu danh ngữ, ἐστί bị tỉnh lược. Lỗi hay gặp: dịch thành “người thầy thông thái” rồi đi tìm động từ."},
+{t:["ὁ","διδάσκαλος","σοφός","ἐστιν."],h:2,s:[0,2,0,0],v:[],de:"Der Lehrer ist weise.",vi:"Thầy giáo thông thái.",why:"σοφός sau danh từ, không mạo từ riêng, có ἐστιν → biểu ngữ."},
+{t:["οἱ","φίλοι","ἑκόντες","ἦκον."],h:2,s:[0,0,2,0],v:[["ἑκών, -όντος","freiwillig","tự nguyện"],["ἦκον","sie kamen","họ đã đến"]],de:"Die Freunde kamen freiwillig.",vi:"Những người bạn đã tự nguyện đến.",why:"Ví dụ trên slide của cô. Ngoài định ngữ + động từ khác εἰμί → dịch bằng trạng từ."},
+{t:["ἡ","μόνη","ἀδελφὴ","ἐν","τῇ","οἰκίᾳ","μένει."],h:1,s:[2,0,0,0],v:[["μένω","bleiben","ở lại"],["ἡ οἰκία","Haus","nhà"]],de:"Die einzige Schwester bleibt im Haus.",vi:"Người em gái duy nhất ở lại trong nhà.",why:"Mạo từ ngay trước μόνη → định ngữ → “duy nhất”."},
+{t:["ἡ","ἀδελφὴ","μόνη","ἐν","τῇ","οἰκίᾳ","μένει."],h:2,s:[0,0,2,0],v:[["μένω","bleiben","ở lại"]],de:"Die Schwester bleibt allein im Haus.",vi:"Cô em gái ở lại nhà một mình.",why:"Chỉ khác câu trước một chỗ: μόνη đứng sau danh từ. Ngoài định ngữ + μένει → “allein”."},
+{t:["ἡ","ὁδὸς","ἡ","μακρὰ","εἰς","τὴν","κώμην","φέρει."],h:3,s:[2,0,0,0],v:[["μακρός","lang","dài"],["φέρω","führen, tragen","dẫn tới"]],de:"Der lange Weg führt ins Dorf.",vi:"Con đường dài dẫn vào làng.",why:"Mạo từ lặp lại (ἡ … ἡ μακρά) → vị trí định ngữ thứ hai, cùng nghĩa với ἡ μακρὰ ὁδός."},
+{t:["μακρὰ","ἡ","ὁδός."],h:0,s:[0,2,0,0],v:[["μακρός","lang","dài"]],de:"Der Weg ist lang.",vi:"Con đường thì dài.",why:"Ngoài định ngữ, không động từ → câu danh ngữ."},
+{t:["πᾶσα","ἡ","πόλις","τοὺς","θεοὺς","τιμᾷ."],h:0,s:[0,0,1,2],v:[["τιμάω","ehren","tôn kính"]],de:"Die ganze Stadt ehrt die Götter.",vi:"Cả thành phố tôn kính các vị thần.",why:"πᾶς + mạo từ ở số ít luôn đứng ngoài định ngữ và nghĩa là “cả, toàn bộ”. Dịch như định ngữ: die ganze Stadt."},
+{t:["αὕτη","ἡ","νῆσος","καλή","ἐστιν."],h:0,s:[0,0,0,2],v:[["αὕτη","diese (fem.)","này"],["καλός","schön","đẹp"]],de:"Diese Insel ist schön.",vi:"Hòn đảo này đẹp.",why:"Đại từ chỉ định luôn ngoài định ngữ nhưng dịch như định ngữ: “hòn đảo này”. Còn καλή + ἐστιν mới là biểu ngữ."},
+{t:["αὕτη","ἡ","νῆσος","καλή","ἐστιν."],h:3,s:[0,2,0,0],v:[["καλός","schön","đẹp"]],de:"Diese Insel ist schön.",vi:"Hòn đảo này đẹp.",why:"Cùng câu, xét καλή: sau danh từ, có ἐστιν → biểu ngữ."},
+{t:["ὁ","στρατηγὸς","πρῶτος","εἰς","τὴν","πόλιν","ἔρχεται."],h:2,s:[0,0,2,0],v:[["πρῶτος","erster","thứ nhất"],["ὁ στρατηγός","Feldherr","tướng"]],de:"Der Feldherr kommt als erster in die Stadt.",vi:"Vị tướng là người đầu tiên vào thành.",why:"Ngoài định ngữ + ἔρχεται → vị ngữ phụ, thêm „als“."},
+{t:["ὁ","πρῶτος","στρατηγὸς","εἰς","τὴν","πόλιν","ἔρχεται."],h:1,s:[2,0,0,0],v:[["πρῶτος","erster","thứ nhất"]],de:"Der erste Feldherr kommt in die Stadt.",vi:"Vị tướng thứ nhất vào thành.",why:"Mạo từ ngay trước πρῶτος → định ngữ: vị tướng thứ nhất (trong nhiều vị tướng)."},
+{t:["ὁ","δοῦλος","ἄκων","πείθεται","τῷ","δεσπότῃ."],h:2,s:[0,0,2,0],v:[["ἄκων, -οντος","unfreiwillig, widerwillig","miễn cưỡng (trái nghĩa ἑκών)"],["πείθομαι + Dat.","gehorchen","vâng lời"]],de:"Der Sklave gehorcht dem Herrn widerwillig.",vi:"Người nô lệ miễn cưỡng vâng lời chủ.",why:"ἄκων là cặp đôi của ἑκών, cũng thân -ντ. Ngoài định ngữ + πείθεται → trạng từ."},
+{t:["αὐτὸς","ὁ","βασιλεὺς","ἔρχεται."],h:0,s:[0,0,1,2],v:[["ὁ βασιλεύς","König","vua"]],de:"Der König selbst kommt.",vi:"Chính nhà vua đến.",why:"Giáo trình 12.7: αὐτός ngoài định ngữ = “chính”, dịch gộp vào cụm danh từ."},
+{t:["ὁ","αὐτὸς","βασιλεὺς","ἔρχεται."],h:1,s:[2,0,0,0],v:[["ὁ βασιλεύς","König","vua"]],de:"Derselbe König kommt.",vi:"Cũng chính vị vua ấy (cùng một vị vua) đến.",why:"Đọc trước: αὐτός ở vị trí định ngữ = “cùng, giống nhau” (dụng pháp 1b, giáo trình hứa dạy sau)."},
+{t:["ἀνδρεῖοι","στρατιῶται","τὴν","χώραν","σῴζουσιν."],h:0,s:[2,0,1,0],v:[["ἀνδρεῖος","tapfer","dũng cảm"],["ἡ χώρα","Land","đất nước"]],de:"Tapfere Soldaten retten das Land.",vi:"Những người lính dũng cảm cứu đất nước.",why:"Không mạo từ: thường hiểu là định ngữ. Cách hiểu vị ngữ phụ (“Soldaten retten das Land tapfer”) không sai ngữ pháp nhưng kém tự nhiên."},
+{t:["ὁ","ἀνὴρ","ἀγαθὸς","γίγνεται."],h:2,s:[0,2,0,0],v:[["ὁ ἀνήρ, ἀνδρός","Mann","người đàn ông"],["γίγνομαι","werden","trở nên"]],de:"Der Mann wird gut.",vi:"Người đàn ông trở nên tốt.",why:"γίγνομαι cũng là động từ nối như εἰμί → biểu ngữ."},
+{t:["τὸν","φίλον","ἀγαθὸν","νομίζομεν."],h:2,s:[0,2,1,0],v:[["νομίζω","halten für, glauben","cho rằng, coi là"]],de:"Wir halten den Freund für gut.",vi:"Chúng tôi coi người bạn là người tốt.",why:"Biểu ngữ của tân ngữ (<i>Objektsprädikativ</i>): “coi ai là thế nào”. Có thể hiểu như AcI rút gọn (τὸν φίλον ἀγαθὸν εἶναι) với εἶναι bị lược. Vì động từ cần nó, nó thuộc nhóm biểu ngữ, không phải vị ngữ phụ."},
+{t:["τοὺς","ξένους","φίλους","δεχόμεθα."],h:2,s:[0,1,2,0],v:[["ὁ ξένος","Fremder","người lạ"],["φίλος","Freund / freundlich","bạn / thân thiện"],["δέχομαι","empfangen","đón tiếp"]],de:"Wir empfangen die Fremden als Freunde.",vi:"Chúng tôi đón tiếp những người lạ như bạn bè.",why:"Danh từ làm vị ngữ phụ: thêm „als“, đúng như cô ghi trên slide (“oder man ergänzt ein als”)."},
+{t:["ἐκεῖνος","ὁ","ποιητὴς","σοφὸς","ἦν."],h:0,s:[0,0,0,2],v:[["ὁ ποιητής","Dichter","nhà thơ"],["ἦν","er war","đã là"]],de:"Jener Dichter war weise.",vi:"Nhà thơ kia thông thái.",why:"ἐκεῖνος ngoài định ngữ nhưng dịch như định ngữ. Lỗi kinh điển (giáo trình 9.4): dịch thành “kia là nhà thơ”."},
+{t:["οἱ","πολῖται","ἐν","τῇ","ἀγορᾷ","πάντες","συλλέγονται."],h:5,s:[0,0,2,1],v:[["συλλέγομαι","sich versammeln","tụ họp"],["ἡ ἀγορά","Markt","quảng trường"]],de:"Die Bürger versammeln sich alle auf dem Markt.",vi:"Các công dân đều tụ họp ở quảng trường.",why:"πάντες đứng xa danh từ, bên động từ → đọc như vị ngữ phụ: “alle (miteinander)”. Dịch “Alle Bürger versammeln sich …” cũng được."},
+{t:["ἡ","γυνὴ","ἡ","σοφὴ","τὴν","ἀδελφὴν","τὴν","νέαν","παιδεύει."],h:7,s:[2,0,0,0],v:[["ἡ γυνή, γυναικός","Frau","người phụ nữ"],["νέος","jung","trẻ"]],de:"Die weise Frau erzieht die junge Schwester.",vi:"Người phụ nữ thông thái dạy dỗ cô em gái trẻ.",why:"Hai cụm, cả hai đều lặp mạo từ → hai định ngữ. Khoanh từng cụm: ἡ γυνὴ ἡ σοφή | τὴν ἀδελφὴν τὴν νέαν."},
+{t:["ἐσθίομεν","τὸν","ἄρτον","θερμόν."],h:3,s:[0,0,2,0],v:[["ἐσθίω","essen","ăn"],["ὁ ἄρτος","Brot","bánh mì"],["θερμός","warm","nóng"]],de:"Wir essen das Brot warm.",vi:"Chúng tôi ăn bánh mì lúc còn nóng.",why:"Y như ví dụ của cô: <i>Ich trinke meinen Kaffee schwarz</i>. Trạng thái của bánh mì trong lúc ăn."},
+{t:["ἐσθίομεν","τὸν","θερμὸν","ἄρτον."],h:2,s:[2,0,0,0],v:[["θερμός","warm","nóng"]],de:"Wir essen das warme Brot.",vi:"Chúng tôi ăn chiếc bánh mì nóng.",why:"Mạo từ ngay trước θερμόν → định ngữ: <i>schwarzen Kaffee</i>, không phải <i>Kaffee schwarz</i>."}
+];
+let qi=0,st={},score=0,done=new Set();
+let saved={};try{saved=JSON.parse(localStorage.getItem('ttDich')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('ttDich',JSON.stringify(saved))}catch(e){}};
+const sc=g=>g===2?'g2':g===1?'g1':'g0';
+const renderQ=()=>{
+ const q=Q[qi],s=st[qi]||(st[qi]={});
+ $('#dots').innerHTML=Q.map((x,i)=>`<button type="button" data-i="${i}" class="${i===qi?'cur':''} ${done.has(i)?'done':''}" aria-label="Câu ${i+1}">${i+1}</button>`).join('');
+ $('#sheet').innerHTML=`<p class="note">Câu ${qi+1}/${Q.length}</p>
+ <p class="sent gr" lang="grc">${q.t.map((w,i)=>i===q.h?`<span class="hl">${esc(w)}</span>`:esc(w)).join(' ')}</p>
+ ${q.v.length?`<p class="vocab">${q.v.map(v=>`<span><b class="gr">${esc(v[0])}</b> ${esc(v[1])} · ${esc(v[2])}</span>`).join('')}</p>`:''}
+ <div class="step"><h3>1. <span class="gr">${esc(q.t[q.h])}</span> có chức năng gì?</h3><div class="opts">${C.map((c,j)=>`<button type="button" data-c="${j}" class="${s.pick&&s.pick.includes(j)?sc(q.s[j]):''}">${c}</button>`).join('')}</div>
+ <p class="fb">${s.pick?(q.s[s.pick[s.pick.length-1]]===2?'Đúng.':q.s[s.pick[s.pick.length-1]]===1?'Cũng có thể, nhưng chưa phải cách hiểu hay nhất.':'Chưa đúng. Nhìn lại mạo từ và động từ.'):''}</p></div>
+ <div class="step"><h3>2. Tự dịch sang tiếng Đức</h3><textarea id="ta" placeholder="…">${esc(saved['q'+qi]||'')}</textarea>
+ <div class="opts" style="margin-top:8px"><button type="button" id="show">So với đáp án</button></div></div>
+ ${s.show?`<div class="ans"><div><span class="de">DE</span>${esc(q.de)}</div><div><span class="vi">VI</span>${esc(q.vi)}</div></div><div class="why"><b>Chức năng:</b> ${C.filter((c,j)=>q.s[j]===2).join(', ')}. ${q.why}</div>`:''}
+ <div class="nav"><button type="button" id="prev" ${qi===0?'disabled':''}>← Câu trước</button><button type="button" class="pri" id="next" ${qi===Q.length-1?'disabled':''}>Câu sau →</button></div>`;
+ $('#sc').textContent=done.size?`Đúng ngay lần đầu: ${score}/${done.size}`:'';
+};
+$('#sheet').addEventListener('click',e=>{const q=Q[qi],s=st[qi];
+ const c=e.target.closest('[data-c]');if(c){const j=+c.dataset.c;s.pick=(s.pick||[]).concat(j);if(!done.has(qi)){done.add(qi);if(q.s[j]===2)score++}renderQ();return}
+ if(e.target.id==='show'){saved['q'+qi]=$('#ta').value;save();s.show=true;renderQ();return}
+ if(e.target.id==='prev'&&qi>0){qi--;renderQ()} if(e.target.id==='next'&&qi<Q.length-1){qi++;renderQ()}});
+$('#sheet').addEventListener('input',e=>{if(e.target.id==='ta'){saved['q'+qi]=e.target.value;save()}});
+$('#dots').addEventListener('click',e=>{const b=e.target.closest('button');if(b){qi=+b.dataset.i;renderQ()}});
+renderQ();
+
+/* ---------- dịch ngược ---------- */
+const O=[
+ ["der weise Lehrer",["ὁ σοφὸς διδάσκαλος","σοφὸς ὁ διδάσκαλος","ὁ διδάσκαλος σοφός"],0,"Cần mạo từ ngay trước tính từ. Hai cách kia là câu “thầy giáo thông thái (là …)”."],
+ ["Der Lehrer ist weise.",["ὁ διδάσκαλος ὁ σοφός","ὁ διδάσκαλος σοφός","ὁ σοφὸς διδάσκαλος"],1,"Biểu ngữ: tính từ ra ngoài cụm mạo từ + danh từ. σοφὸς ὁ διδάσκαλος cũng đúng."],
+ ["Die Schwester bleibt allein zu Hause.",["ἡ μόνη ἀδελφὴ οἴκοι μένει","ἡ ἀδελφὴ ἡ μόνη οἴκοι μένει","ἡ ἀδελφὴ μόνη οἴκοι μένει"],2,"“allein” → vị trí ngoài định ngữ. Hai cách kia nghĩa là “người em gái duy nhất”. (οἴκοι = zu Hause, ở nhà)"],
+ ["dieser Weg",["αὕτη ἡ ὁδός","ἡ αὕτη ὁδός","ἡ ὁδὸς ἡ αὕτη"],0,"Đại từ chỉ định không bao giờ đứng ở vị trí định ngữ. ἡ ὁδὸς αὕτη cũng đúng."],
+ ["der König selbst",["ὁ αὐτὸς βασιλεύς","αὐτὸς ὁ βασιλεύς","ὁ βασιλεὺς ὁ αὐτός"],1,"“selbst” → αὐτός ngoài định ngữ. ὁ αὐτὸς βασιλεύς = derselbe König."],
+ ["Wir essen das Brot warm.",["τὸν θερμὸν ἄρτον ἐσθίομεν","τὸν ἄρτον τὸν θερμὸν ἐσθίομεν","τὸν ἄρτον θερμὸν ἐσθίομεν"],2,"Trạng thái trong lúc ăn → prädikativ, ngoài định ngữ."],
+ ["die ganze Stadt",["πᾶσα πόλις","πᾶσα ἡ πόλις","πάσας τὰς πόλεις"],1,"Số ít + mạo từ = ganz. πᾶσα πόλις = jede Stadt; πάσας τὰς πόλεις = alle Städte (đối cách)."],
+ ["Die Freunde kamen als erste.",["οἱ πρῶτοι φίλοι ἦκον","οἱ φίλοι πρῶτοι ἦκον","οἱ φίλοι οἱ πρῶτοι ἦκον"],1,"„als erste“ → vị ngữ phụ. Hai cách kia: “những người bạn đầu tiên (thứ nhất) đã đến”."]
+];
+let os=0,od=new Set();
+$('#ord').innerHTML=O.map((o,i)=>`<div class="oq" data-q="${i}"><p><span class="de">DE</span><b>${esc(o[0])}</b></p><div class="opts">${o[1].map((x,j)=>`<button type="button" class="gr" data-j="${j}">${esc(x)}</button>`).join('')}</div><p class="fb" aria-live="polite"></p></div>`).join('');
+$('#ord').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=b.closest('.oq'),i=+q.dataset.q,o=O[i],ok=+b.dataset.j===o[2];q.querySelectorAll('button').forEach(x=>x.classList.remove('g2','g0'));b.classList.add(ok?'g2':'g0');if(!od.has(i)){od.add(i);if(ok)os++}q.querySelector('.fb').textContent=(ok?'Đúng. ':'Chưa đúng. ')+o[3];$('#osc').textContent=`Điểm: ${os}/${od.size}`});
+}
+</script>
+</body>
+</html>

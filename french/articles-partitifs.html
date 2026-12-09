@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Du, de la, de l', des et de — B1/C1</title>
+<style>
+:root{--bleu:#1f3a8a;--bleu2:#2f54c9;--rouge:#c0392b;--vert:#1e8449;--bg:#f7f5f0;--card:#fff;--ink:#22252b;--muted:#666b75;--line:#e4e0d6;--jaune:#fff6d9;--jaune-b:#e8c860;--rose:#fdecea;--rose-b:#e7a29a;--bleuclair:#eaf0ff}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+header{background:linear-gradient(135deg,var(--bleu),#14245a);color:#fff;padding:28px 18px 22px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:0;top:0;bottom:0;width:10px;background:linear-gradient(var(--bleu2) 33%,#fff 33% 66%,var(--rouge) 66%)}
+header h1{font-family:Georgia,serif;margin:0 0 6px;font-size:1.65rem;font-weight:600}
+header p{margin:0;opacity:.85;font-size:.95rem}
+nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:10px 12px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 13px;border-radius:999px;font-size:.88rem;cursor:pointer;white-space:nowrap}
+nav button.active{background:var(--bleu);color:#fff;border-color:var(--bleu)}
+main{max-width:880px;margin:0 auto;padding:18px 14px 60px}
+section{display:none}section.active{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+h2{font-family:Georgia,serif;color:var(--bleu);font-size:1.45rem;margin:6px 0 14px}
+h3{font-size:1.08rem;margin:22px 0 8px;color:#14245a}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+.rule{border-left:5px solid var(--bleu2)}
+.note{background:var(--jaune);border:1px solid var(--jaune-b);border-radius:12px;padding:12px 16px;margin:12px 0}
+.trap{background:var(--rose);border:1px solid var(--rose-b);border-radius:12px;padding:12px 16px;margin:12px 0}
+.tip{background:var(--bleuclair);border:1px solid #b9c9f5;border-radius:12px;padding:12px 16px;margin:12px 0}
+.label{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}
+.note .label{color:#8a6a00}.trap .label{color:var(--rouge)}.tip .label{color:var(--bleu)}
+.fr{font-family:Georgia,serif;font-style:italic;color:#14245a}
+b.k{color:var(--rouge);font-style:normal}
+.end{color:var(--rouge);font-weight:700}
+.stem{color:var(--bleu2);font-weight:700}
+.pairs{display:grid;gap:6px;margin-top:6px}
+.pair{display:grid;grid-template-columns:22px 1fr;gap:6px;align-items:start}
+.ok{color:var(--vert);font-weight:700}.no{color:var(--rouge);font-weight:700}
+ul{padding-left:20px;margin:6px 0}li{margin:3px 0}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:8px 0}
+th,td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:#f0ede5}
+.tablewrap{overflow-x:auto}
+.exhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:26px;padding-top:14px;border-top:2px dashed var(--line)}
+.exhead h3{margin:0}
+.score{font-weight:700;background:#14245a;color:#fff;border-radius:999px;padding:4px 12px;font-size:.85rem}
+.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:10px 0}
+.q .num{font-size:.78rem;color:var(--muted);font-weight:600}
+.q .sent{font-family:Georgia,serif;font-size:1.05rem;margin:4px 0 10px}
+.blank{display:inline-block;min-width:70px;border-bottom:2px solid var(--bleu2);text-align:center;font-style:normal;font-weight:700;color:var(--bleu2);padding:0 4px}
+.blank.good{color:var(--vert);border-color:var(--vert)}.blank.bad{color:var(--rouge);border-color:var(--rouge)}
+.hint{font-size:.85rem;color:var(--muted);font-family:inherit;font-style:normal}
+.opts{display:flex;flex-wrap:wrap;gap:7px}
+.opts button{border:1.5px solid #c9cfdd;background:#fafbff;padding:7px 13px;border-radius:8px;font-family:Georgia,serif;font-size:1rem;cursor:pointer;min-width:70px;color:var(--ink)}
+.opts button:hover:not(:disabled){border-color:var(--bleu2)}
+.opts button.right{background:#e3f5e9;border-color:var(--vert);color:var(--vert);font-weight:700}
+.opts button.wrong{background:var(--rose);border-color:var(--rouge);color:var(--rouge);text-decoration:line-through}
+.opts button:disabled{cursor:default}
+.fb{display:none;margin-top:10px;font-size:.92rem;padding:9px 11px;border-radius:8px;background:#f5f6f8}.fb.show{display:block}
+.btn{border:none;background:var(--bleu);color:#fff;padding:9px 16px;border-radius:8px;font-size:.92rem;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--bleu);border:1.5px solid var(--bleu)}
+.final-result{text-align:center;padding:18px;border-radius:12px;background:#fff;border:2px solid var(--bleu);margin:14px 0;display:none}.final-result.show{display:block}
+.final-result .big{font-size:2.2rem;font-weight:700;color:var(--bleu);font-family:Georgia,serif}
+.conj-ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+select{font-size:1rem;padding:7px 10px;border-radius:8px;border:1.5px solid #c9cfdd;background:#fff}
+.conj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.conj-box{background:#fafbff;border:1px solid #d6ddf0;border-radius:10px;padding:10px 12px}
+.conj-box h4{margin:0 0 6px;font-size:.9rem;color:var(--bleu)}
+.conj-box div{font-family:Georgia,serif;font-size:.98rem}
+.conj-note{font-size:.88rem;color:var(--muted);margin-top:8px}
+.example{font-size:.92rem;margin-top:4px}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:20px}
+
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}
+.map div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.map h4{margin:0 0 4px;color:var(--bleu);font-size:.95rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>Du, de la, de l', des… et de</h1>
+  <p>Mạo từ bộ phận, mạo từ bất định, « de » sau số lượng, phủ định và tính từ · Quy tắc, ngoại lệ, bẫy · Bài tập tương tác</p>
+</header>
+
+<nav>
+  <button data-s="intro" class="active">0 · Tổng quan</button>
+  <button data-s="part">1 · Du / de la / des</button>
+  <button data-s="qte">2 · Số lượng</button>
+  <button data-s="neg">3 · Phủ định</button>
+  <button data-s="adj">4 · Des → de + tính từ</button>
+  <button data-s="prep">5 · Các chữ « de » khác</button>
+  <button data-s="final">★ Kiểm tra tổng hợp</button>
+</nav>
+
+<main>
+
+<!-- ================= INTRO ================= -->
+<section id="intro" class="active">
+  <h2>Tổng quan: bản đồ mạo từ tiếng Pháp</h2>
+  <div class="card rule">
+    <p><strong>Ba câu để nhớ:</strong></p>
+    <ul>
+      <li><span class="fr">Je mange <b class="k">du</b> beurre.</span> → Tôi ăn (một ít) bơ. <em>Lượng không xác định.</em></li>
+      <li><span class="fr">J'achète 100 grammes <b class="k">de</b> beurre.</span> → Tôi mua 100 g bơ. <em>Có đơn vị đo.</em></li>
+      <li><span class="fr">J'ai <b class="k">de</b> grandes difficultés.</span> → Tôi gặp khó khăn lớn. <em>Tính từ đứng trước danh từ số nhiều.</em></li>
+    </ul>
+    <p>Tiếng Việt thường không cần mạo từ (« tôi ăn bơ »), còn tiếng Pháp <strong>gần như luôn cần một từ đứng trước danh từ</strong>. Vì vậy câu hỏi không phải là « có dùng mạo từ không » mà là « dùng mạo từ nào ».</p>
+  </div>
+
+  <div class="map">
+    <div><h4>Mạo từ xác định</h4><span class="fr">le, la, l', les</span><br><span class="hint">Cái đã biết, cụ thể, hoặc nói chung về cả loại</span><br><span class="fr">J'aime <b class="k">le</b> café.</span></div>
+    <div><h4>Mạo từ bất định</h4><span class="fr">un, une, des</span><br><span class="hint">Một (vài) cái đếm được, chưa xác định</span><br><span class="fr">J'ai <b class="k">des</b> idées.</span></div>
+    <div><h4>Mạo từ bộ phận</h4><span class="fr">du, de la, de l'</span><br><span class="hint">Một phần của thứ không đếm được</span><br><span class="fr">Je bois <b class="k">du</b> café.</span></div>
+    <div><h4>« de / d' » đơn độc</h4><span class="fr">de, d'</span><br><span class="hint">Sau số lượng, phủ định, tính từ đứng trước</span><br><span class="fr">Pas <b class="k">de</b> café.</span></div>
+  </div>
+
+  <div class="tip">
+    <span class="label">Quy trình 4 bước của giáo viên</span>
+    <ol style="margin:6px 0;padding-left:20px">
+      <li>Có <strong>số lượng / đơn vị đo</strong> đứng trước không? (beaucoup, un kilo, un verre…) → <span class="fr">de</span>.</li>
+      <li>Có <strong>phủ định</strong> phủ lên mạo từ bất định/bộ phận không? → <span class="fr">de</span> (trừ sau <em>être</em>).</li>
+      <li>Có <strong>tính từ đứng trước</strong> danh từ số nhiều không? → <span class="fr">de</span> (văn viết).</li>
+      <li>Không có trường hợp nào ở trên → xét danh từ: đếm được hay không, giống, số, nguyên âm → <span class="fr">du / de la / de l' / des / un / une</span>, hoặc <span class="fr">le/la/les</span> nếu xác định.</li>
+    </ol>
+  </div>
+
+  <h3>Bảng tóm tắt</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Tình huống</th><th>Dạng</th><th>Ví dụ</th></tr>
+    <tr><td>Không đếm được, giống đực</td><td>du</td><td class="fr">du pain, du courage</td></tr>
+    <tr><td>Không đếm được, giống cái</td><td>de la</td><td class="fr">de la soupe, de la patience</td></tr>
+    <tr><td>Trước nguyên âm / h câm</td><td>de l'</td><td class="fr">de l'eau, de l'huile</td></tr>
+    <tr><td>Đếm được, số nhiều</td><td>des</td><td class="fr">des livres, des idées</td></tr>
+    <tr><td>Sau số lượng / đơn vị đo</td><td>de / d'</td><td class="fr">un kilo de riz, beaucoup d'amis</td></tr>
+    <tr><td>Sau phủ định</td><td>de / d'</td><td class="fr">pas de pain, jamais d'alcool</td></tr>
+    <tr><td>Tính từ trước danh từ số nhiều</td><td>de / d'</td><td class="fr">de beaux jours, d'autres idées</td></tr>
+    <tr><td>Sau giới từ « de » (avoir besoin de, couvert de…)</td><td>de / d' (mạo từ biến mất)</td><td class="fr">besoin d'argent, couvert de neige</td></tr>
+  </table></div>
+</section>
+
+<!-- ================= PARTITIF ================= -->
+<section id="part">
+  <h2>1 · Khi chưa xác định lượng: du, de la, de l', des</h2>
+  <div class="card rule">
+    <div class="tablewrap"><table>
+      <tr><th>Loại danh từ</th><th>Dạng</th><th>Ví dụ</th></tr>
+      <tr><td>Không đếm được, giống đực</td><td><b class="k">du</b></td><td class="fr">Il mange du beurre.</td></tr>
+      <tr><td>Không đếm được, giống cái</td><td><b class="k">de la</b></td><td class="fr">Elle boit de la soupe.</td></tr>
+      <tr><td>Bắt đầu bằng nguyên âm / h câm (cả hai giống)</td><td><b class="k">de l'</b></td><td class="fr">Nous buvons de l'eau. · Il met de l'huile.</td></tr>
+      <tr><td>Đếm được, số nhiều</td><td><b class="k">des</b></td><td class="fr">Ils ont des idées.</td></tr>
+    </table></div>
+    <p class="hint">Về thuật ngữ: <span class="fr">du/de la/de l'</span> là <strong>mạo từ bộ phận</strong> (article partitif); <span class="fr">des</span> trong « des idées » là <strong>mạo từ bất định số nhiều</strong> (số nhiều của un/une). Cả hai biến đổi theo cùng một luật, nên học chung.</p>
+  </div>
+  <div class="card rule">
+    <h3 style="margin-top:0">Cùng một danh từ, nghĩa thay đổi theo mạo từ</h3>
+    <div class="tablewrap"><table>
+      <tr><th>Mạo từ</th><th>Ví dụ</th><th>Nghĩa</th></tr>
+      <tr><td>du (bộ phận)</td><td class="fr">Je bois du café.</td><td>Tôi uống cà phê (một lượng nào đó).</td></tr>
+      <tr><td>un (bất định)</td><td class="fr">Un café, s'il vous plaît !</td><td>Một tách cà phê.</td></tr>
+      <tr><td>le (xác định)</td><td class="fr">J'aime le café. · Le café est froid.</td><td>Cà phê nói chung / tách cà phê cụ thể này.</td></tr>
+      <tr><td>du / un</td><td class="fr">Je mange du poulet. · J'achète un poulet.</td><td>Ăn thịt gà / mua nguyên một con gà.</td></tr>
+    </table></div>
+  </div>
+  <div class="note">
+    <span class="label">Điểm cần lưu ý</span>
+    <ul>
+      <li><strong>Động từ chỉ sở thích</strong> (aimer, adorer, préférer, détester, apprécier) → <strong>mạo từ xác định</strong> vì nói về cả loại: <span class="fr">J'adore <b class="k">le</b> chocolat</span> (không nói <span class="fr">du chocolat</span>). Nhưng: <span class="fr">Je mange <b class="k">du</b> chocolat.</span></li>
+      <li><strong>Danh từ trừu tượng</strong> cũng dùng bộ phận: <span class="fr">avoir du courage, de la chance, de la patience, du talent</span>.</li>
+      <li><strong>faire + hoạt động:</strong> <span class="fr">faire du sport, de la natation, du piano, de l'escalade</span>.</li>
+      <li><strong>Thời tiết:</strong> <span class="fr">Il y a du vent, du soleil, de la neige, du brouillard.</span></li>
+      <li><strong>h câm và h bật hơi:</strong> <span class="fr">de l'huile, de l'humour</span> nhưng <span class="fr">du homard, de la haine</span> (h bật hơi, không elision).</li>
+    </ul>
+  </div>
+  <div class="trap">
+    <span class="label">Dễ nhầm lẫn</span>
+    <div class="pairs">
+      <div class="pair"><span class="no">✗</span><span class="fr">J'aime du thé vert.</span></div>
+      <div class="pair"><span class="ok">✓</span><span class="fr">J'aime le thé vert.</span></div>
+      <div class="pair"><span class="no">✗</span><span class="fr">Je mange pain le matin.</span> <span class="hint">(bỏ mạo từ theo thói quen tiếng Việt)</span></div>
+      <div class="pair"><span class="ok">✓</span><span class="fr">Je mange du pain le matin.</span></div>
+      <div class="pair"><span class="no">✗</span><span class="fr">de la eau · du argent</span></div>
+      <div class="pair"><span class="ok">✓</span><span class="fr">de l'eau · de l'argent</span></div>
+    </div>
+  </div>
+  <div class="exhead"><h3>Bài tập 1</h3><span class="score" id="sc-part"></span></div>
+  <div id="ex-part"></div>
+</section>
+
+<!-- ================= QUANTITÉ ================= -->
+<section id="qte">
+  <h2>2 · Sau số lượng và đơn vị đo: de / d'</h2>
+  <div class="card rule">
+    <p><strong>Luật:</strong> từ chỉ lượng hoặc đơn vị đo trả lời câu hỏi « bao nhiêu? ». Nó kéo theo <strong>de</strong> (hoặc <strong>d'</strong> trước nguyên âm), <strong>bất kể danh từ giống gì, số gì</strong>.</p>
+    <div class="tablewrap"><table>
+      <tr><th>Nhóm</th><th>Ví dụ</th></tr>
+      <tr><td>Trạng từ chỉ lượng</td><td class="fr">beaucoup de, peu de, un peu de, trop de, assez de, autant de, tant de, plus de, moins de, combien de</td></tr>
+      <tr><td>Đơn vị đo</td><td class="fr">un kilo de pommes, 100 grammes de beurre, un litre de lait, un mètre de tissu</td></tr>
+      <tr><td>Vật chứa</td><td class="fr">un verre d'eau, une bouteille de vin, une tasse de thé, un paquet de pâtes</td></tr>
+      <tr><td>Danh từ tập hợp</td><td class="fr">une foule de gens, un groupe d'amis, une tranche de jambon, un morceau de pain</td></tr>
+      <tr><td>Văn nói</td><td class="fr">plein de monde, un tas de choses, pas mal de problèmes</td></tr>
+    </table></div>
+  </div>
+  <div class="note">
+    <span class="label">Ngoại lệ phải thuộc</span>
+    <ul>
+      <li><strong>la plupart des</strong>, <strong>bien des</strong> (= beaucoup de, văn trang trọng) → luôn có mạo từ: <span class="fr">La plupart <b class="k">des</b> étudiants · Bien <b class="k">des</b> gens</span>.</li>
+      <li><strong>la moitié, le reste, une partie</strong> + danh từ xác định → <span class="fr">la moitié <b class="k">du</b> gâteau, le reste <b class="k">de la</b> journée</span>.</li>
+      <li><strong>encore</strong> không phải từ chỉ lượng: <span class="fr">Tu veux encore <b class="k">du</b> café ?</span></li>
+      <li><strong>Số đếm và một số tính từ chỉ lượng</strong> không có de: <span class="fr">trois livres, quelques amis, plusieurs fois, certains élèves, chaque jour</span>.</li>
+      <li><strong>Danh từ đã xác định</strong> (có mệnh đề quan hệ, đã nói tới) → de + mạo từ xác định: <span class="fr">Beaucoup <b class="k">des</b> étudiants <u>que je connais</u> travaillent.</span> · <span class="fr">un kilo <b class="k">des</b> pommes <u>que tu m'as recommandées</u></span>.</li>
+    </ul>
+  </div>
+  <div class="tip">
+    <span class="label">Mẹo của giáo viên</span><br>
+    <span class="fr">beaucoup <b class="k">de</b> étudiants</span>: sinh viên nói chung, không xác định → <span class="fr">beaucoup d'étudiants</span>.<br>
+    <span class="fr">beaucoup <b class="k">des</b> étudiants de ma classe</span>: một phần trong nhóm sinh viên <strong>đã xác định</strong> (= de + les).<br>
+    Hãy hỏi: « Có phải là <em>trong số những… cụ thể</em> không? » Nếu có thì dùng <span class="fr">des / du / de la</span> (de + mạo từ xác định).
+  </div>
+  <div class="trap">
+    <span class="label">Dễ nhầm lẫn</span>
+    <div class="pairs">
+      <div class="pair"><span class="no">✗</span><span class="fr">beaucoup des amis · un kilo des tomates</span> <span class="hint">(khi không xác định)</span></div>
+      <div class="pair"><span class="ok">✓</span><span class="fr">beaucoup d'amis · un kilo de tomates</span></div>
+      <div class="pair"><span class="no">✗</span><span class="fr">La plupart d'étudiants</span></div>
+      <div class="pair"><span class="ok">✓</span><span class="fr">La plupart des étudiants</span></div>
+      <div class="pair"><span class="no">✗</span><span class="fr">J'ai quelques d'amis.</span></div>
+      <div class="pair"><span class="ok">✓</span><span class="fr">J'ai quelques amis.</span></div>
+    </div>
+  </div>
+  <div class="exhead"><h3>Bài tập 2</h3><span class="score" id="sc-qte"></span></div>
+  <div id="ex-qte"></div>
+</section>
+
+<!-- ================= NÉGATION ================= -->
+<section id="neg">
+  <h2>3 · Sau phủ định</h2>
+  <div class="card rule">
+    <p><strong>Luật:</strong> trong câu phủ định (<span class="fr">ne… pas, ne… plus, ne… jamais, ne… guère</span>), <strong>un, une, du, de la, de l', des</strong> đều chuyển thành <strong>de / d'</strong>. Lý do: phủ định có nghĩa là « lượng bằng 0 ».</p>
+    <div class="tablewrap"><table>
+      <tr><th>Khẳng định</th><th>Phủ định</th></tr>
+      <tr><td class="fr">J'ai <b class="k">du</b> beurre.</td><td class="fr">Je n'ai pas <b class="k">de</b> beurre.</td></tr>
+      <tr><td class="fr">Elle a <b class="k">des</b> livres.</td><td class="fr">Elle n'a pas <b class="k">de</b> livres.</td></tr>
+      <tr><td class="fr">Il boit <b class="k">de l'</b>eau.</td><td class="fr">Il ne boit pas <b class="k">d'</b>eau.</td></tr>
+      <tr><td class="fr">J'ai <b class="k">une</b> voiture.</td><td class="fr">Je n'ai pas <b class="k">de</b> voiture.</td></tr>
+      <tr><td class="fr">Il y a <b class="k">des</b> problèmes.</td><td class="fr">Il n'y a plus <b class="k">de</b> problèmes.</td></tr>
+    </table></div>
+  </div>
+  <div class="note">
+    <span class="label">Những trường hợp GIỮ mạo từ</span>
+    <ul>
+      <li><strong>Sau être</strong> (định nghĩa, nhận dạng): <span class="fr">Ce n'est pas <b class="k">du</b> beurre, c'est de la margarine.</span> · <span class="fr">Ce ne sont pas <b class="k">des</b> touristes.</span></li>
+      <li><strong>Mạo từ xác định</strong> luôn được giữ: <span class="fr">Je n'aime pas <b class="k">le</b> beurre.</span> · <span class="fr">Je ne connais pas <b class="k">les</b> voisins.</span></li>
+      <li><strong>Đối lập</strong> (phủ định một thứ để khẳng định thứ khác): <span class="fr">Je n'ai pas bu <b class="k">du</b> vin, mais <b class="k">de la</b> bière.</span></li>
+      <li><strong>ne… que</strong> = « chỉ », không phải phủ định: <span class="fr">Je n'ai que <b class="k">du</b> pain sec.</span></li>
+      <li><strong>Nhấn mạnh « một cái cũng không »</strong>: <span class="fr">Il n'a pas dit <b class="k">un</b> mot.</span> (= pas un seul mot).</li>
+    </ul>
+  </div>
+  <div class="note">
+    <span class="label">Không có mạo từ</span>
+    <ul>
+      <li><strong>sans</strong> + danh từ chung: <span class="fr">un café sans sucre, partir sans argent</span>.</li>
+      <li><strong>ni… ni</strong> với nghĩa bộ phận: <span class="fr">Je ne bois ni thé ni café.</span> (nhưng nói chung thì giữ mạo từ xác định: <span class="fr">Je n'aime ni le thé ni le café.</span>)</li>
+    </ul>
+  </div>
+  <div class="trap">
+    <span class="label">Dễ nhầm lẫn</span>
+    <div class="pairs">
+      <div class="pair"><span class="no">✗</span><span class="fr">Je n'ai pas des frères.</span></div>
+      <div class="pair"><span class="ok">✓</span><span class="fr">Je n'ai pas de frères.</span></div>
+      <div class="pair"><span class="no">✗</span><span class="fr">Ce n'est pas de vin, c'est du jus.</span></div>
+      <div class="pair"><span class="ok">✓</span><span class="fr">Ce n'est pas du vin, c'est du jus.</span> <span class="hint">(sau être)</span></div>
+      <div class="pair"><span class="no">✗</span><span class="fr">Je n'aime pas de fromage.</span></div>
+      <div class="pair"><span class="ok">✓</span><span class="fr">Je n'aime pas le fromage.</span></div>
+    </div>
+  </div>
+  <div class="exhead"><h3>Bài tập 3</h3><span class="score" id="sc-neg"></span></div>
+  <div id="ex-neg"></div>
+</section>
+
+<!-- ================= ADJ ================= -->
+<section id="adj">
+  <h2>4 · Des → de trước tính từ đứng trước danh từ số nhiều</h2>
+  <div class="card rule">
+    <p><strong>Luật (văn viết chuẩn):</strong> khi tính từ đứng <strong>trước</strong> danh từ số nhiều, <span class="fr">des</span> thành <span class="fr">de / d'</span>. Khi tính từ đứng <strong>sau</strong> thì giữ <span class="fr">des</span>.</p>
+    <div class="tablewrap"><table>
+      <tr><th>Không tính từ</th><th>Tính từ đứng trước → de/d'</th><th>Tính từ đứng sau → des</th></tr>
+      <tr><td class="fr">des difficultés</td><td class="fr"><b class="k">de</b> grandes difficultés</td><td class="fr"><b class="k">des</b> difficultés importantes</td></tr>
+      <tr><td class="fr">des idées</td><td class="fr"><b class="k">d'</b>excellentes idées</td><td class="fr"><b class="k">des</b> idées originales</td></tr>
+      <tr><td class="fr">des livres</td><td class="fr"><b class="k">de</b> bons livres</td><td class="fr"><b class="k">des</b> livres intéressants</td></tr>
+      <tr><td class="fr">des amis</td><td class="fr"><b class="k">d'</b>autres amis</td><td class="fr"><b class="k">des</b> amis fidèles</td></tr>
+    </table></div>
+    <p class="fr">Ils ont <b class="k">de grandes difficultés</b> à concilier leurs études et leur travail.</p>
+  </div>
+  <div class="tip">
+    <span class="label">Tính từ nào thường đứng trước danh từ? — BAGS</span><br>
+    <strong>B</strong>eauty (beau, joli) · <strong>A</strong>ge (jeune, vieux, nouveau) · <strong>G</strong>oodness (bon, mauvais) · <strong>S</strong>ize (grand, petit, gros, long). Cộng thêm: <span class="fr">autre, meilleur, vrai, excellent</span> (khi đứng trước).
+  </div>
+  <div class="note">
+    <span class="label">Ngoại lệ: danh từ ghép / cụm cố định giữ des</span>
+    <p>Khi tính từ + danh từ đã thành <strong>một khối nghĩa</strong>, ta giữ <span class="fr">des</span>:</p>
+    <p class="fr">des petits pois (đậu Hà Lan) · des jeunes gens (người trẻ) · des jeunes filles · des grands-parents · des petits-enfants · des petits fours · des bonnes femmes · des grandes surfaces (siêu thị)</p>
+    <p>Phép thử: nếu tách tính từ ra mà nghĩa thay đổi (<span class="fr">petits pois</span> ≠ « đậu nhỏ ») → cụm cố định → <span class="fr">des</span>.</p>
+  </div>
+  <div class="trap">
+    <span class="label">Văn nói và văn viết</span>
+    <p>Trong văn nói thân mật, người Pháp thường nói <span class="fr">des grandes difficultés, des bons copains</span>. Trong bài thi viết (DELF/DALF) và văn trang trọng, hãy luôn chọn <span class="fr">de</span>.</p>
+    <p>Chỉ áp dụng cho <strong>số nhiều</strong>: số ít vẫn là <span class="fr">un bon livre, du bon pain, de la bonne musique</span>.</p>
+  </div>
+  <div class="exhead"><h3>Bài tập 4</h3><span class="score" id="sc-adj"></span></div>
+  <div id="ex-adj"></div>
+</section>
+
+<!-- ================= PREP ================= -->
+<section id="prep">
+  <h2>5 · Đừng nhầm các chữ « de » khác nhau</h2>
+  <div class="card rule">
+    <div class="tablewrap"><table>
+      <tr><th>Loại « de »</th><th>Vai trò</th><th>Ví dụ</th></tr>
+      <tr><td>Mạo từ bộ phận <span class="fr">du/de la</span></td><td>Lượng không xác định</td><td class="fr">Je mange <b class="k">du</b> beurre.</td></tr>
+      <tr><td>Giới từ <span class="fr">de</span> + mạo từ xác định (<span class="fr">de + le = du, de + les = des</span>)</td><td>Đi sau động từ/danh từ cần « de », danh từ đã xác định</td><td class="fr">Je parle <b class="k">du</b> beurre que tu as acheté.<br>Il revient <b class="k">des</b> États-Unis.<br>La voiture <b class="k">des</b> voisins.</td></tr>
+      <tr><td>Giới từ <span class="fr">de</span> + động từ nguyên mẫu</td><td>Nối hai động từ</td><td class="fr">Évitez <b class="k">de</b> manger du beurre.</td></tr>
+      <tr><td><span class="fr">de</span> đơn độc</td><td>Sau số lượng / phủ định / tính từ</td><td class="fr">un peu <b class="k">de</b> beurre</td></tr>
+    </table></div>
+    <p>Trong câu <span class="fr">Évitez <b class="k">de</b> manger <b class="k">du</b> beurre</span>: <em>de</em> nối <em>éviter</em> với động từ; <em>du</em> là mạo từ của <em>beurre</em>.</p>
+  </div>
+  <div class="card rule">
+    <h3 style="margin-top:0">Luật C1: sau giới từ « de », mạo từ bộ phận/bất định số nhiều biến mất</h3>
+    <p>Tiếng Pháp không chấp nhận <span class="fr">de + du / de + de la / de + des</span> (bất định). Khi danh từ <strong>không xác định</strong> đi sau một cấu trúc cần « de », chỉ còn lại <span class="fr">de</span>:</p>
+    <div class="tablewrap"><table>
+      <tr><th>Cấu trúc</th><th>Không xác định → de</th><th>Xác định → de + le/la/les</th></tr>
+      <tr><td class="fr">avoir besoin de</td><td class="fr">J'ai besoin <b class="k">d'</b>argent.</td><td class="fr">J'ai besoin <b class="k">de l'</b>argent que je t'ai prêté.</td></tr>
+      <tr><td class="fr">être couvert / plein / rempli de</td><td class="fr">une table couverte <b class="k">de</b> livres</td><td class="fr">couverte <b class="k">des</b> livres de mon père</td></tr>
+      <tr><td class="fr">manquer de</td><td class="fr">Nous manquons <b class="k">de</b> temps.</td><td class="fr">—</td></tr>
+      <tr><td class="fr">parler de</td><td class="fr">On a parlé <b class="k">de</b> politique.</td><td class="fr">On a parlé <b class="k">du</b> film d'hier.</td></tr>
+      <tr><td class="fr">se souvenir de</td><td class="fr">—</td><td class="fr">Je me souviens <b class="k">des</b> vacances en Bretagne.</td></tr>
+      <tr><td class="fr">danh từ + de (bổ ngữ chỉ loại)</td><td class="fr">un jus <b class="k">d'</b>orange, une salle <b class="k">de</b> classe</td><td class="fr">le jus <b class="k">de l'</b>orange que j'ai pressée</td></tr>
+    </table></div>
+  </div>
+  <div class="trap">
+    <span class="label">Dễ nhầm lẫn</span>
+    <div class="pairs">
+      <div class="pair"><span class="no">✗</span><span class="fr">J'ai besoin des conseils.</span> <span class="hint">(khi nghĩa là « vài lời khuyên »)</span></div>
+      <div class="pair"><span class="ok">✓</span><span class="fr">J'ai besoin de conseils.</span></div>
+      <div class="pair"><span class="no">✗</span><span class="fr">Le jardin est plein des fleurs.</span></div>
+      <div class="pair"><span class="ok">✓</span><span class="fr">Le jardin est plein de fleurs.</span></div>
+      <div class="pair"><span class="no">✗</span><span class="fr">Il revient de les États-Unis.</span></div>
+      <div class="pair"><span class="ok">✓</span><span class="fr">Il revient des États-Unis.</span> <span class="hint">(de + les bắt buộc rút gọn)</span></div>
+    </div>
+  </div>
+  <div class="tip">
+    <span class="label">Tự kiểm nhanh</span><br>
+    Có số lượng / đơn vị đo → <em>de</em>. Phủ định mạo từ bất định/bộ phận → thường <em>de</em>. Tính từ đứng trước danh từ số nhiều → <em>de</em> trong văn viết. Sau cấu trúc cần « de » với danh từ không xác định → <em>de</em>. Còn lại: xét danh từ và ý nghĩa để chọn <em>du / de la / de l' / des</em>.
+  </div>
+  <div class="exhead"><h3>Bài tập 5</h3><span class="score" id="sc-prep"></span></div>
+  <div id="ex-prep"></div>
+</section>
+
+<!-- ================= FINAL ================= -->
+<section id="final">
+  <h2>★ Kiểm tra tổng hợp</h2>
+  <div class="card">
+    <p>15 câu ngẫu nhiên từ tất cả các phần. Áp dụng quy trình 4 bước trước khi chọn. Ký hiệu <b>∅</b> nghĩa là không cần mạo từ.</p>
+    <button class="btn" id="newtest">Tạo đề mới</button>
+  </div>
+  <div class="exhead"><h3>Bài kiểm tra</h3><span class="score" id="sc-final"></span></div>
+  <div id="ex-final"></div>
+  <div class="final-result" id="finalres"></div>
+</section>
+
+</main>
+<footer>Bon courage ! · Du, de la, de l', des et de</footer>
+
+<script>
+const DATA={
+part:[
+ {s:"Le matin, je bois ___ café.",o:["du","de","le","un"],a:"du",e:"Lượng không xác định của một thứ không đếm được, giống đực → du."},
+ {s:"J'adore ___ café italien.",o:["le","du","de","un"],a:"le",e:"Động từ chỉ sở thích (adorer) → mạo từ xác định, nói về cả loại."},
+ {s:"Garçon, ___ café, s'il vous plaît !",o:["un","du","le","de"],a:"un",e:"Gọi một tách cà phê → đếm được → un."},
+ {s:"Pour apprendre une langue, il faut ___ patience.",o:["de la","du","la","de"],a:"de la",e:"Danh từ trừu tượng, giống cái, không đếm được → de la."},
+ {s:"Elle boit ___ eau minérale.",o:["de l'","de la","du","des"],a:"de l'",e:"Trước nguyên âm → de l'."},
+ {s:"Mon frère fait ___ natation chaque mardi.",o:["de la","la","du","une"],a:"de la",e:"faire + hoạt động thể thao → mạo từ bộ phận."},
+ {s:"Attention, il y a ___ vent aujourd'hui !",o:["du","le","un","de"],a:"du",e:"Thời tiết: il y a du vent / du soleil."},
+ {s:"Ils ont ___ idées originales.",o:["des","de","d'","les"],a:"des",e:"Đếm được, số nhiều, tính từ đứng SAU → des."},
+ {s:"Je déteste ___ épinards.",o:["les","des","d'","de"],a:"les",e:"Détester là động từ sở thích → mạo từ xác định."},
+ {s:"Au marché, j'ai acheté ___ poulet entier.",o:["un","du","le","de"],a:"un",e:"Nguyên một con gà → đếm được → un. (manger du poulet = ăn thịt gà)"},
+ {s:"Il a ___ humour, ton ami !",o:["de l'","du","de la","d'"],a:"de l'",e:"Humour có h câm → de l'."},
+ {s:"Au restaurant, j'ai mangé ___ homard.",o:["du","de l'","le","d'"],a:"du",e:"Homard có h bật hơi → không elision → du."}
+],
+qte:[
+ {s:"J'ai acheté un kilo ___ pommes.",o:["de","des","du","d'"],a:"de",e:"Đơn vị đo → de, bất kể số nhiều."},
+ {s:"Il y a beaucoup ___ monde ici ce soir.",o:["de","du","des","le"],a:"de",e:"Beaucoup + de."},
+ {s:"Elle a bu un verre ___ eau.",o:["d'","de l'","de","du"],a:"d'",e:"Vật chứa (un verre) → de, trước nguyên âm thành d'."},
+ {s:"___ étudiants préfèrent les cours du soir.",o:["La plupart des","La plupart d'","La plupart les","Beaucoup des"],a:"La plupart des",e:"Ngoại lệ: la plupart luôn đi với des."},
+ {s:"Il a mangé la moitié ___ gâteau.",o:["du","de","d'un","le"],a:"du",e:"La moitié + danh từ xác định (cái bánh đó) → du (= de + le)."},
+ {s:"Bien ___ gens pensent comme toi.",o:["des","de","du","les"],a:"des",e:"Ngoại lệ: bien des (= beaucoup de, văn trang trọng)."},
+ {s:"J'ai invité quelques ___ amis à dîner.",o:["∅","de","des","d'"],a:"∅",e:"Quelques là tính từ chỉ lượng, không có de."},
+ {s:"Beaucoup ___ étudiants que je connais travaillent le soir.",o:["des","d'","de","les"],a:"des",e:"Danh từ đã xác định (que je connais) → de + les = des."},
+ {s:"Tu veux encore ___ soupe ?",o:["de la","de","la","une"],a:"de la",e:"Encore không phải từ chỉ lượng → giữ mạo từ bộ phận."},
+ {s:"Il y a trop ___ bruit dans cette rue.",o:["de","du","le","des"],a:"de",e:"Trop + de."},
+ {s:"Ajoute un peu ___ sucre dans la pâte.",o:["de","du","le","des"],a:"de",e:"Un peu + de."},
+ {s:"Combien ___ langues parles-tu ?",o:["de","des","les","d'"],a:"de",e:"Combien + de."}
+],
+neg:[
+ {s:"Je n'ai pas ___ voiture.",o:["de","une","la","d'"],a:"de",e:"Phủ định: une → de."},
+ {s:"Il ne boit jamais ___ alcool.",o:["d'","de l'","l'","du"],a:"d'",e:"Phủ định với jamais: de l' → d'."},
+ {s:"Ce n'est pas ___ beurre, c'est de la margarine.",o:["du","de","le","d'"],a:"du",e:"Sau être, mạo từ được giữ nguyên."},
+ {s:"Je n'aime pas ___ beurre.",o:["le","de","du","d'"],a:"le",e:"Mạo từ xác định không đổi trong phủ định."},
+ {s:"Nous n'avons plus ___ pain.",o:["de","du","le","un"],a:"de",e:"Ne… plus là phủ định: du → de."},
+ {s:"Je n'ai que ___ pain sec à te proposer.",o:["du","de","le","∅"],a:"du",e:"Ne… que = « chỉ », không phải phủ định → giữ du."},
+ {s:"Il prend son café sans ___ sucre.",o:["∅","de","du","le"],a:"∅",e:"Sans + danh từ chung → không mạo từ."},
+ {s:"Je ne bois ni ___ thé ni café.",o:["∅","de","du","le"],a:"∅",e:"Ni… ni với nghĩa bộ phận → không mạo từ."},
+ {s:"Je n'ai pas acheté ___ vin, mais de la bière.",o:["du","de","le","d'"],a:"du",e:"Đối lập (pas… mais…) → giữ mạo từ bộ phận."},
+ {s:"Il n'y a pas ___ problème.",o:["de","un","le","du"],a:"de",e:"Phủ định: un → de."},
+ {s:"Ce ne sont pas ___ touristes, ce sont des habitants.",o:["des","de","les","d'"],a:"des",e:"Sau être (ce ne sont pas) → giữ des."},
+ {s:"Il est parti sans dire ___ mot.",o:["un","de","le","∅"],a:"un",e:"Nhấn mạnh « không một lời nào » → giữ un (= pas un seul mot)."}
+],
+adj:[
+ {s:"Ils ont ___ grandes difficultés à payer leur loyer.",o:["de","des","d'","les"],a:"de",e:"Tính từ (grandes) đứng trước danh từ số nhiều → de."},
+ {s:"Ils ont ___ difficultés importantes.",o:["des","de","d'","les"],a:"des",e:"Tính từ đứng sau → giữ des."},
+ {s:"Elle a toujours ___ excellentes idées.",o:["d'","des","de","les"],a:"d'",e:"Tính từ đứng trước, bắt đầu bằng nguyên âm → d'."},
+ {s:"Ce soir, nous mangeons ___ petits pois.",o:["des","de","d'","les"],a:"des",e:"Petits pois là danh từ ghép (đậu Hà Lan) → giữ des."},
+ {s:"J'ai rencontré ___ jeunes gens très sympathiques.",o:["des","de","d'","les"],a:"des",e:"Jeunes gens là cụm cố định → des."},
+ {s:"Ce poète a écrit ___ beaux poèmes.",o:["de","des","du","les"],a:"de",e:"Beaux đứng trước → de."},
+ {s:"Elle a ___ grands-parents très actifs.",o:["des","de","d'","les"],a:"des",e:"Grands-parents là danh từ ghép → des."},
+ {s:"Il y a ___ autres solutions.",o:["d'","des","de","les"],a:"d'",e:"Autres đứng trước → d'."},
+ {s:"On a mangé ___ bon pain chez le boulanger.",o:["du","de","le","des"],a:"du",e:"Luật des → de chỉ áp dụng cho SỐ NHIỀU. Số ít vẫn là du."},
+ {s:"Nous avons visité ___ villages magnifiques.",o:["des","de","d'","les"],a:"des",e:"Magnifiques đứng sau → des."}
+],
+prep:[
+ {s:"J'ai besoin ___ argent pour partir en vacances.",o:["d'","de l'","du","de"],a:"d'",e:"Avoir besoin de + danh từ không xác định → mạo từ bộ phận biến mất → d'."},
+ {s:"J'ai besoin ___ argent que je t'ai prêté.",o:["de l'","d'","du","de"],a:"de l'",e:"Danh từ đã xác định (que je t'ai prêté) → de + l'."},
+ {s:"Sa table est couverte ___ livres.",o:["de","des","du","les"],a:"de",e:"Couvert de + danh từ không xác định → de."},
+ {s:"Je parle ___ livre que tu m'as offert.",o:["du","de","le","d'un"],a:"du",e:"Parler de + le livre (xác định) → du."},
+ {s:"Évitez ___ manger trop de sel.",o:["de","du","des","le"],a:"de",e:"Éviter de + infinitif → de là giới từ nối động từ."},
+ {s:"Mon oncle revient ___ États-Unis.",o:["des","de","de les","d'"],a:"des",e:"Revenir de + les États-Unis → des (bắt buộc rút gọn)."},
+ {s:"Au printemps, le jardin est plein ___ fleurs.",o:["de","des","du","les"],a:"de",e:"Plein de + danh từ không xác định → de."},
+ {s:"En ce moment, nous manquons ___ temps.",o:["de","du","le","d'un"],a:"de",e:"Manquer de + danh từ không xác định → de."},
+ {s:"C'est la voiture ___ voisins.",o:["des","de","d'","les"],a:"des",e:"Sở hữu, danh từ xác định (les voisins) → des."},
+ {s:"Je me souviens ___ vacances que nous avons passées en Bretagne.",o:["des","de","de les","d'"],a:"des",e:"Se souvenir de + les vacances (xác định) → des."},
+ {s:"Je voudrais un jus ___ orange.",o:["d'","de l'","de la","d'une"],a:"d'",e:"Danh từ + de chỉ loại/thành phần → không mạo từ → d'."},
+ {s:"Hier soir, on a longtemps parlé ___ politique.",o:["de","de la","la","du"],a:"de",e:"Parler de + chủ đề chung (không xác định) → de. (parler de la politique du gouvernement = xác định)"}
+]
+};
+
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const scores={};
+function updScore(k){const s=scores[k];document.getElementById("sc-"+k).textContent=s.ok+" đúng / "+s.done+" đã làm · tổng "+s.total;}
+function renderEx(key,items,onDone){
+  const box=document.getElementById("ex-"+key);box.innerHTML="";
+  scores[key]={ok:0,done:0,total:items.length};updScore(key);
+  items.forEach((it,i)=>{
+    const q=document.createElement("div");q.className="q";
+    const p=it.s.split("___");
+    let sent=p[0]+'<span class="blank">…</span>';
+    if(p.length>2) sent+=p[1]+'<span class="blank b2">…</span>'+p[2]; else sent+=(p[1]||"");
+    q.innerHTML='<div class="num">Câu '+(i+1)+(it.h?' · <span class="hint">('+it.h+')</span>':'')+'</div><div class="sent">'+sent+'</div><div class="opts"></div><div class="fb"></div>';
+    const opts=q.querySelector(".opts"),fb=q.querySelector(".fb"),bls=q.querySelectorAll(".blank");
+    shuffle(it.o).forEach(f=>{
+      const b=document.createElement("button");b.textContent=f;
+      b.onclick=()=>{
+        const good=f===it.a;
+        opts.querySelectorAll("button").forEach(x=>{x.disabled=true;if(x.textContent===it.a)x.classList.add("right");});
+        if(!good)b.classList.add("wrong");
+        const parts=it.a.split(" … ");
+        bls.forEach((bl,j)=>{bl.textContent=parts[j]||parts[0];bl.classList.add(good?"good":"bad");});
+        fb.innerHTML=(good?'<span class="ok">✓ Chính xác!</span> ':'<span class="no">✗ Chưa đúng.</span> Đáp án: <b>'+it.a+'</b>. ')+it.e;
+        fb.classList.add("show");
+        scores[key].done++;if(good)scores[key].ok++;updScore(key);
+        if(onDone&&scores[key].done===scores[key].total)onDone(scores[key]);
+      };
+      opts.appendChild(b);
+    });
+    box.appendChild(q);
+  });
+  const r=document.createElement("button");r.className="btn ghost";r.textContent="↻ Làm lại phần này";r.style.marginTop="8px";
+  r.onclick=()=>{key==="final"?newTest():renderEx(key,shuffle(DATA[key]));};
+  box.appendChild(r);
+}
+Object.keys(DATA).forEach(k=>renderEx(k,DATA[k]));
+function newTest(){
+  const all=[];Object.values(DATA).forEach(a=>all.push(...a));
+  const fr=document.getElementById("finalres");fr.classList.remove("show");
+  renderEx("final",shuffle(all).slice(0,15),s=>{
+    const p=s.ok/s.total;
+    const msg=p>=.9?"Excellent ! Bạn đã nắm vững.":p>=.7?"Très bien ! Ôn lại vài điểm là ổn.":p>=.5?"Assez bien. Xem lại các phần bạn sai.":"Courage ! Quay lại quy trình 4 bước ở tab Tổng quan.";
+    fr.innerHTML='<div class="big">'+s.ok+' / '+s.total+'</div><p>'+msg+'</p>';fr.classList.add("show");fr.scrollIntoView({behavior:"smooth",block:"center"});
+  });
+}
+document.getElementById("newtest").onclick=newTest;newTest();
+
+
+/* nav */
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll("section").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");document.getElementById(b.dataset.s).classList.add("active");
+  b.scrollIntoView({inline:"center",block:"nearest"});window.scrollTo({top:0,behavior:"smooth"});
+});
+</script>
+</body>
+</html>
