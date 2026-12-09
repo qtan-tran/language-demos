@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nominalisierung C1–C2: Nominalstil und Verbalstil</title>
+<style>
+:root{--bg:#faf8f4;--card:#fff;--ink:#1f2328;--muted:#5d6670;--line:#e4dfd6;--accent:#b5472f;--accent2:#2f6db5;--ok:#2e7d4f;--bad:#c0392b;--hl:#fde7b0;--hl2:#d6e6fb;--hl3:#f9d9cf;--hl4:#d9ecd9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+header{background:#1f2328;color:#fff;padding:30px 20px 22px}
+header .wrap,main,nav .wrap{max-width:1000px;margin:auto}
+header h1{margin:0 0 6px;font:600 28px Georgia,serif}
+header p{margin:0;color:#cfd4da}
+.lvl{display:inline-block;background:var(--accent);color:#fff;border-radius:20px;padding:1px 10px;font-size:13px;margin-left:8px;vertical-align:4px}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;overflow-x:auto;padding:0 10px}
+nav a{padding:11px 10px;color:var(--muted);text-decoration:none;white-space:nowrap;font-size:14px;border-bottom:3px solid transparent}
+nav a:hover{color:var(--ink);border-color:var(--accent)}
+main{padding:18px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin:18px 0}
+h2{font:600 23px Georgia,serif;margin:0 0 10px}
+h3{margin:18px 0 8px;font-size:17px}
+.note{background:#f4f1ea;border-left:4px solid var(--accent);padding:10px 14px;border-radius:6px;margin:12px 0}
+.tip{background:#eef5ff;border-left:4px solid var(--accent2);padding:10px 14px;border-radius:6px;margin:12px 0}
+.warn{background:#fff4e5;border-left:4px solid #e08a00;padding:10px 14px;border-radius:6px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#f4f1ea;font-weight:600}
+.tblwrap{overflow-x:auto}
+td.exs{background:#fbf9f3;font-style:italic;min-width:240px}
+.mini,td small{color:var(--muted);font-size:14px}
+.n{color:var(--accent);font-weight:700}
+.v{color:var(--accent2);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}
+.box{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.box h4{margin:0 0 6px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.cmp{grid-template-columns:1fr}}
+.cmp div{border-radius:10px;padding:12px 14px}
+.cmp .vs{background:#eef5ff}.cmp .ns{background:#fbeee9}
+.btn,.opts button{border:1px solid var(--line);background:#fff;padding:6px 13px;border-radius:8px;cursor:pointer;font:inherit;font-size:14.5px}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.opts{display:flex;flex-direction:column;gap:6px;margin:6px 0}
+.opts.row{flex-direction:row;flex-wrap:wrap}
+.opts button{text-align:left}
+.opts button.ok{background:#e7f5ec;border-color:var(--ok)}.opts button.bad{background:#fbeaea;border-color:var(--bad)}
+.qi{padding:10px 0;border-bottom:1px dashed var(--line)}
+.qi .s{font-size:16px}
+.fb{font-size:14px;margin-top:3px}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.score{font-weight:700;margin-left:8px;color:var(--accent)}
+.inrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.inrow input{font:inherit;padding:4px 8px;border:1px solid #bbb;border-radius:6px;width:220px}
+.inrow input.ok{border-color:var(--ok);background:#e7f5ec}.inrow input.bad{border-color:var(--bad);background:#fbeaea}
+textarea{width:100%;font:inherit;padding:6px 8px;border-radius:8px;border:1px solid #bbb;min-height:46px}
+.reveal{display:none;margin-top:6px;padding:8px 12px;background:#e7f5ec;border-radius:8px}
+.reveal.show{display:block}
+.stepper{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fcfbf8}
+.stepper .sent{font:19px/1.7 Georgia,serif;padding:10px 12px;background:#fff;border-radius:8px;border:1px solid var(--line);margin:8px 0}
+.stepper mark{padding:1px 4px;border-radius:4px}
+.m1{background:var(--hl)}.m2{background:var(--hl2)}.m3{background:var(--hl3)}.m4{background:var(--hl4)}
+.prog{height:6px;background:#eee;border-radius:4px;overflow:hidden;margin:8px 0}
+.prog div{height:100%;background:var(--accent);transition:width .3s}
+.subtabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px}
+.subtabs button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:4px 12px;cursor:pointer;font-size:14px}
+.subtabs button.active{background:var(--ink);color:#fff}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Nominalisierung <span class="lvl">C1–C2</span></h1>
+<p>Chuyển từ lối viết động từ (Verbalstil) sang lối viết danh từ (Nominalstil) và ngược lại: tạo danh từ, chuyển từng thành phần câu, Funktionsverbgefüge, Partizipialattribut và các lưu ý văn phong.</p>
+</div></header>
+<nav><div class="wrap">
+<a href="#was">1. Là gì, khi nào</a><a href="#bild">2. Tạo danh từ</a><a href="#regeln">3. Quy tắc chuyển</a><a href="#step">4. Từng bước</a>
+<a href="#adv">5. Mệnh đề → giới từ</a><a href="#praep">6. Giới từ đi với danh từ</a><a href="#fvg">7. Funktionsverbgefüge</a><a href="#part">8. Partizipialattribut</a>
+<a href="#stil">9. Văn phong</a><a href="#ueb">10. Bài tập</a><a href="#merk">Mẹo nhớ</a>
+</div></nav>
+<main>
+
+<section id="was">
+<h2>1. Nominalisierung là gì, và khi nào dùng?</h2>
+<p>Chào em! Ở bài Adverbialsätze, mình đã thấy mỗi ý có thể nói bằng mệnh đề phụ hoặc bằng cụm giới từ. <b>Nominalisierung</b> là đưa thông tin của <b>động từ</b> (hoặc tính từ) vào một <b>danh từ</b>, biến cả một mệnh đề thành một cụm danh từ.</p>
+<div class="cmp">
+ <div class="vs"><b>Verbalstil</b> (lối động từ)<br>Weil die Regierung die Steuern <span class="v">deutlich senkt</span>, steigt der Konsum.<br><small>Gần với khẩu ngữ, dễ hiểu, sinh động.</small></div>
+ <div class="ns"><b>Nominalstil</b> (lối danh từ)<br>Aufgrund der <span class="n">deutlichen Senkung</span> der Steuern durch die Regierung steigt der Konsum.<br><small>Cô đọng, khách quan, đặc trưng cho văn khoa học, báo chí, hành chính.</small></div>
+</div>
+<div class="tip"><b>Ở trình độ C1–C2, em cần cả hai chiều:</b> <b>đọc hiểu</b> văn Nominalstil (đọc báo, văn bản luật, bài khoa học) bằng cách "giải nén" nó thành Verbalstil, và <b>viết</b> Nominalstil ở mức vừa phải (Erörterung, Grafikbeschreibung, thư trang trọng), không viết thành "Amtsdeutsch". Các kỳ thi Goethe C1/C2, TestDaF, DSH và telc C1 Hochschule đều có dạng bài chuyển đổi này.</div>
+<p>Em đã học Latin hoặc Hy Lạp cổ thì sẽ thấy quen: một danh từ hành động (<i>nomen actionis</i>) như <i>expugnatio urbis</i>, hay một nguyên mẫu có mạo từ (<i>τὸ φιλοσοφεῖν</i>), cũng "nén" cả một mệnh đề vào một danh từ.</p>
+</section>
+
+<section id="bild">
+<h2>2. Cách tạo danh từ (Wortbildung)</h2>
+<div class="tblwrap"><table>
+<tr><th>Cách tạo</th><th>Giống</th><th>Ví dụ</th><th>Lưu ý</th><th>Câu ví dụ</th></tr>
+<tr><td><b>Nguyên mẫu viết hoa</b></td><td>das</td><td>lesen → <span class=n>das Lesen</span>, in Kraft treten → <span class=n>das Inkrafttreten</span></td><td>Nhấn vào <b>quá trình</b>, làm được với mọi động từ. Cụm nhiều từ viết liền.</td><td class="exs"><span class=n>Das Lesen</span> fremdsprachiger Fachtexte fällt vielen Studierenden schwer.</td></tr>
+<tr><td><b>-ung</b></td><td>die</td><td>untersuchen → <span class=n>die Untersuchung</span>, entscheiden → die Entscheidung</td><td>Hay gặp nhất với động từ có tiền tố (be-, ver-, er-, ent-…).</td><td class="exs"><span class=n>Die Untersuchung</span> der Proben dauerte drei Wochen.</td></tr>
+<tr><td><b>Gốc từ, không thêm đuôi</b> (thường có Ablaut)</td><td>der (đa số)</td><td>besuchen → <span class=n>der Besuch</span>, steigen → der Anstieg, fallen → der Fall, verzichten → der Verzicht</td><td>Hay biến âm: <i>werfen → der Wurf</i>, <i>ziehen → der Zug</i>.</td><td class="exs"><span class=n>Der starke Anstieg</span> der Energiepreise belastet viele Haushalte.</td></tr>
+<tr><td><b>-e</b></td><td>die</td><td>helfen → <span class=n>die Hilfe</span>, suchen → die Suche, bitten → die Bitte</td><td></td><td class="exs"><span class=n>Die Suche</span> nach einer bezahlbaren Wohnung kann Monate dauern.</td></tr>
+<tr><td><b>-t / -st</b></td><td>die</td><td>ankommen → <span class=n>die Ankunft</span>, fahren → die Fahrt, fliehen → die Flucht</td><td>Phải học thuộc.</td><td class="exs">Nach <span class=n>der Ankunft</span> des Zuges stiegen die Fahrgäste in den Bus um.</td></tr>
+<tr><td><b>-nis</b></td><td>das / die</td><td>ergeben → <span class=n>das Ergebnis</span>, verstehen → das Verständnis, erlauben → <b>die</b> Erlaubnis, kennen → <b>die</b> Kenntnis</td><td>Giống phải học từng từ.</td><td class="exs"><span class=n>Das Ergebnis</span> der Umfrage überraschte selbst die Forscher.</td></tr>
+<tr><td><b>-(at)ion</b></td><td>die</td><td>diskutieren → <span class=n>die Diskussion</span>, reduzieren → die Reduktion</td><td>Động từ gốc Latin có đuôi -ieren.</td><td class="exs"><span class=n>Die Diskussion</span> über ein Tempolimit wird seit Jahren geführt.</td></tr>
+<tr><td><b>-heit / -keit / -igkeit</b></td><td>die</td><td>frei → <span class=n>die Freiheit</span>, möglich → die Möglichkeit, schnell → die Schnelligkeit</td><td>Danh từ từ <b>tính từ</b>.</td><td class="exs"><span class=n>Die Möglichkeit</span> eines Auslandssemesters wird von vielen genutzt.</td></tr>
+<tr><td><b>-e</b> (từ tính từ, thường biến âm)</td><td>die</td><td>lang → <span class=n>die Länge</span>, groß → die Größe, warm → die Wärme</td><td></td><td class="exs"><span class=n>Die Länge</span> des Textes ist für die Prüfung angemessen.</td></tr>
+<tr><td><b>-(i)tät</b></td><td>die</td><td>stabil → <span class=n>die Stabilität</span>, flexibel → die Flexibilität</td><td>Tính từ gốc Latin.</td><td class="exs"><span class=n>Die Stabilität</span> der Währung ist für den Export entscheidend.</td></tr>
+<tr><td><b>-tum</b></td><td>das</td><td>wachsen → <span class=n>das Wachstum</span>, reich → der Reichtum</td><td>Ngoại lệ: <b>der</b> Reichtum, <b>der</b> Irrtum.</td><td class="exs"><span class=n>Das Wachstum</span> der Wirtschaft hat sich deutlich verlangsamt.</td></tr>
+</table></div>
+<h3>Danh từ "bất quy tắc" phải học thuộc</h3>
+<div class="tblwrap"><table>
+<tr><th>Động từ</th><th>Danh từ</th><th>Câu ví dụ</th></tr>
+<tr><td>teilnehmen</td><td>die Teil<b>nahme</b></td><td class="exs"><span class=n>Die Teilnahme</span> am Seminar ist kostenlos.</td></tr>
+<tr><td>zunehmen / abnehmen</td><td>die Zu<b>nahme</b> / die Ab<b>nahme</b></td><td class="exs"><span class=n>Die Zunahme</span> des Verkehrs führt zu mehr Lärm in der Innenstadt.</td></tr>
+<tr><td>verlieren</td><td>der Verlust</td><td class="exs"><span class=n>Der Verlust</span> des Arbeitsplatzes ist für viele ein Schock.</td></tr>
+<tr><td>sinken / zurückgehen</td><td>der Rückgang</td><td class="exs"><span class=n>Der Rückgang</span> der Geburtenrate stellt das Rentensystem vor Probleme.</td></tr>
+<tr><td>sterben</td><td>der Tod</td><td class="exs">Nach <span class=n>dem Tod</span> des Gründers übernahm seine Tochter das Unternehmen.</td></tr>
+<tr><td>geboren werden</td><td>die Geburt</td><td class="exs">Seit <span class=n>der Geburt</span> ihres Sohnes arbeitet sie in Teilzeit.</td></tr>
+<tr><td>gelingen</td><td>das Gelingen / der Erfolg</td><td class="exs">Für <span class=n>das Gelingen</span> des Projekts ist gute Teamarbeit entscheidend.</td></tr>
+<tr><td>beginnen / anfangen</td><td>der Beginn / der Anfang</td><td class="exs">Vor <span class=n>Beginn</span> der Prüfung müssen alle Handys ausgeschaltet werden.</td></tr>
+<tr><td>vorschlagen</td><td>der Vorschlag</td><td class="exs"><span class=n>Der Vorschlag</span> der Ministerin stieß auf heftige Kritik.</td></tr>
+<tr><td>beitragen</td><td>der Beitrag</td><td class="exs">Sein <span class=n>Beitrag</span> zur Diskussion war sehr hilfreich.</td></tr>
+<tr><td>sprechen (mit jdm.)</td><td>das Gespräch</td><td class="exs"><span class=n>Das Gespräch</span> mit der Abteilungsleiterin verlief positiv.</td></tr>
+<tr><td>schließen</td><td>die Schließung / der Schluss</td><td class="exs"><span class=n>Die Schließung</span> des Werks kostet 500 Arbeitsplätze. / Zum <span class=n>Schluss</span> bedankte er sich bei allen.</td></tr>
+<tr><td>umziehen</td><td>der Umzug</td><td class="exs"><span class=n>Der Umzug</span> nach Hamburg war anstrengender als gedacht.</td></tr>
+<tr><td>lesen (ein Werk)</td><td>die Lektüre</td><td class="exs"><span class=n>Die Lektüre</span> dieses Romans lohnt sich.</td></tr>
+<tr><td>sich erholen / genesen</td><td>die Erholung / die Genesung</td><td class="exs">Wir wünschen Ihnen eine baldige <span class=n>Genesung</span>.</td></tr>
+<tr><td>wissen / kennen</td><td>das Wissen / die Kenntnis</td><td class="exs">Gute <span class=n>Kenntnisse</span> der deutschen Sprache sind Voraussetzung für die Stelle.</td></tr>
+<tr><td>können / müssen</td><td>die Möglichkeit, Fähigkeit / die Notwendigkeit, Pflicht</td><td class="exs"><span class=n>Die Notwendigkeit</span> von Reformen ist unter Experten unbestritten.</td></tr>
+<tr><td>dürfen / wollen</td><td>die Erlaubnis, das Recht / der Wunsch, die Absicht</td><td class="exs">Er äußerte <span class=n>den Wunsch</span>, früher in Rente zu gehen.</td></tr>
+</table></div>
+<div class="note"><b>Nghĩa có thể đổi theo cách tạo:</b> <i>das Schließen der Tür</i> (hành động đóng cửa) khác <i>die Schließung der Fabrik</i> (việc đóng cửa nhà máy) và <i>der Schluss</i> (phần kết, kết luận). Khi không chắc, em tra Duden.</div>
+</section>
+
+<section id="regeln">
+<h2>3. Quy tắc chuyển từng thành phần câu</h2>
+<p>Đây là trọng tâm của bài. Mỗi thành phần của câu Verbalstil có một "chỗ" riêng trong cụm danh từ:</p>
+<div class="tblwrap"><table>
+<tr><th>Trong Verbalstil</th><th>→ Trong Nominalstil</th><th>Ví dụ</th><th>Câu ví dụ</th></tr>
+<tr><td><b>Động từ</b></td><td>danh từ trung tâm</td><td>Der Zug <span class=v>kommt an</span>. → die <span class=n>Ankunft</span> des Zuges</td><td class="exs"><span class=n>Die Ankunft</span> des Zuges verzögert sich um 20 Minuten.</td></tr>
+<tr><td><b>Chủ ngữ</b> (động từ không có tân ngữ Akk)</td><td>Genitivattribut</td><td><u>Der Zug</u> kommt an. → die Ankunft <u>des Zuges</u></td><td class="exs">Das Wachstum <u>der Bevölkerung</u> stellt die Städte vor große Aufgaben. <small>(← Die Bevölkerung wächst.)</small></td></tr>
+<tr><td><b>Tân ngữ Akkusativ</b></td><td>Genitivattribut</td><td>Man untersucht <u>die Proben</u>. → die Untersuchung <u>der Proben</u></td><td class="exs">Die Untersuchung <u>der Proben</u> ergab keine Auffälligkeiten.</td></tr>
+<tr><td><b>Chủ ngữ + tân ngữ Akk cùng lúc</b></td><td>tân ngữ → Genitiv, chủ ngữ → <b>durch + Akk</b> (đôi khi <i>von</i>)</td><td><u>Die Polizei</u> nimmt den Täter fest. → die Festnahme des Täters <u>durch die Polizei</u></td><td class="exs">Die Festnahme des Täters <u>durch die Polizei</u> erfolgte noch am Tatort.</td></tr>
+<tr><td><b>Đại từ nhân xưng</b></td><td>tính từ sở hữu (Possessivartikel)</td><td><u>Er</u> kommt an. → <u>seine</u> Ankunft · <u>Wir</u> entscheiden. → <u>unsere</u> Entscheidung</td><td class="exs"><u>Unsere</u> Entscheidung steht fest: Wir ziehen nach Leipzig.</td></tr>
+<tr><td><b>Trạng từ</b></td><td>tính từ có đuôi</td><td>Die Preise steigen <u>stark</u>. → der <u>starke</u> Anstieg der Preise</td><td class="exs">Der <u>starke</u> Anstieg der Preise beunruhigt die Verbraucher.</td></tr>
+<tr><td><b>Tân ngữ có giới từ</b></td><td>giữ giới từ (thường giống nhau, đôi khi đổi)</td><td>warten <u>auf</u> → das Warten <u>auf</u> · sich interessieren <u>für</u> → das Interesse <u>an</u></td><td class="exs">Das lange Warten <u>auf</u> die Ergebnisse war nervenaufreibend.</td></tr>
+<tr><td><b>Tân ngữ Dativ</b></td><td>thường đổi thành giới từ (für, an, gegenüber)</td><td>Man hilft <u>den Opfern</u>. → die Hilfe <u>für die Opfer</u></td><td class="exs">Die Hilfe <u>für die Opfer</u> des Erdbebens kam erstaunlich schnell.</td></tr>
+<tr><td><b>Câu bị động</b></td><td>như tân ngữ Akk → Genitiv</td><td>Das Gesetz <u>wird verabschiedet</u>. → die <u>Verabschiedung</u> des Gesetzes</td><td class="exs">Nach der <u>Verabschiedung</u> des Gesetzes kam es zu Protesten.</td></tr>
+<tr><td><b>Động từ khuyết thiếu</b></td><td>danh từ hoặc tính từ thay thế</td><td>Man <u>muss</u> sparen. → die <u>Notwendigkeit</u> des Sparens / Sparen ist <u>notwendig</u>.</td><td class="exs">Die <u>Notwendigkeit</u> des Sparens wird von allen Parteien anerkannt.</td></tr>
+<tr><td><b>sein + tính từ</b></td><td>danh từ từ tính từ hoặc cụm tính từ + danh từ</td><td>weil er <u>krank ist</u> → wegen seiner <u>Krankheit</u> · weil das Wetter schlecht ist → wegen des <u>schlechten Wetters</u></td><td class="exs">Wegen seiner <u>Krankheit</u> musste er die Reise absagen.</td></tr>
+<tr><td><b>Phủ định</b></td><td>Nicht-, Un-, -mangel, fehlend</td><td>weil er <u>nicht erschien</u> → wegen seines <u>Nichterscheinens</u> · weil <u>Geld fehlt</u> → aus <u>Geldmangel</u> / mangels Geld(es)</td><td class="exs">Wegen seines <u>Nichterscheinens</u> wurde die Verhandlung vertagt.</td></tr>
+<tr><td><b>Mệnh đề dass / ob / w-</b></td><td>danh từ làm tân ngữ hoặc chủ ngữ</td><td>Ich hoffe, <u>dass er bald gesund wird</u>. → Ich hoffe auf <u>seine baldige Genesung</u>.<br><u>Ob das Projekt finanziert wird</u>, ist offen. → <u>Die Finanzierung des Projekts</u> ist offen.</td><td class="exs">Alle hoffen auf <u>eine baldige Einigung</u> der Tarifparteien. <small>(← dass sich die Tarifparteien bald einigen)</small></td></tr>
+</table></div>
+<div class="warn"><b>Genitiv hay "von"?</b> Genitiv cần một từ <b>có đuôi chia</b> (mạo từ, tính từ) để lộ ra cách. Nếu danh từ đứng trần (số nhiều không mạo từ, danh từ không đếm được) thì dùng <b>von + Dativ</b>:<br>
+die Lösung <b>von</b> Problemen ✓ · die Lösung <b>schwieriger</b> Probleme ✓ (có tính từ nên dùng Genitiv được) · <s>die Lösung Probleme</s> ✗<br>
+Tên riêng: <i>die Wahl Merkels</i> hoặc <i>Merkels Wahl</i>, khẩu ngữ: <i>die Wahl von Merkel</i>.</div>
+<div class="note"><b>Tránh hai Genitiv cạnh nhau cho chủ ngữ và tân ngữ:</b> <s>die Festnahme der Polizei des Täters</s> → <i>die Festnahme des Täters durch die Polizei</i>. Genitiv dành cho <b>tân ngữ</b> (bị tác động), chủ ngữ thì đi với <i>durch</i>.</div>
+</section>
+
+<section id="step">
+<h2>4. Chuyển câu từng bước</h2>
+<p>Chọn một câu rồi bấm <b>"Bước tiếp"</b> để xem từng thành phần được chuyển như thế nào.</p>
+<div class="subtabs" id="stTabs"></div>
+<div class="stepper">
+ <div class="mini" id="stLabel"></div>
+ <div class="prog"><div id="stProg"></div></div>
+ <div class="sent" id="stSent"></div>
+ <div id="stExpl" style="min-height:48px"></div>
+ <button class="btn" id="stBack">← Quay lại</button> <button class="btn primary" id="stNext">Bước tiếp →</button>
+</div>
+</section>
+
+<section id="adv">
+<h2>5. Mệnh đề trạng ngữ → giới từ (ôn bài §13)</h2>
+<div class="tblwrap"><table>
+<tr><th>Liên từ</th><th>Giới từ (cách)</th><th>Verbalstil</th><th>Nominalstil</th><th>Câu ví dụ hoàn chỉnh</th></tr>
+<tr><td>weil, da</td><td>wegen, aufgrund (G); aus (D)</td><td>Weil die Nachfrage sinkt, …</td><td>Aufgrund der sinkenden Nachfrage / des Rückgangs der Nachfrage …</td><td class="exs"><b>Aufgrund der sinkenden Nachfrage</b> reduziert das Werk die Produktion.</td></tr>
+<tr><td>obwohl</td><td>trotz (G)</td><td>Obwohl er sich bemüht hat, …</td><td>Trotz seiner Bemühungen …</td><td class="exs"><b>Trotz seiner Bemühungen</b> fand er keine passende Stelle.</td></tr>
+<tr><td>wenn, falls</td><td>bei (D), im Falle (G)</td><td>Wenn es brennt, …</td><td>Im Falle eines Brandes / Bei Feuer …</td><td class="exs"><b>Im Falle eines Brandes</b> benutzen Sie bitte nicht den Aufzug.</td></tr>
+<tr><td>wenn … nicht</td><td>ohne (A), mangels (G)</td><td>Wenn man nicht zustimmt, …</td><td>Ohne Zustimmung …</td><td class="exs"><b>Ohne Zustimmung des Vermieters</b> darf die Wohnung nicht untervermietet werden.</td></tr>
+<tr><td>damit, um … zu</td><td>zu (D), für (A), zwecks (G)</td><td>Um die Qualität zu sichern, …</td><td>Zur Sicherung der Qualität …</td><td class="exs"><b>Zur Sicherung der Qualität</b> werden alle Produkte stichprobenartig geprüft.</td></tr>
+<tr><td>indem</td><td>durch (A), mittels (G)</td><td>Indem man Daten analysiert, …</td><td>Durch die Analyse von Daten …</td><td class="exs"><b>Durch die Analyse von Kundendaten</b> lassen sich Trends frühzeitig erkennen.</td></tr>
+<tr><td>sodass</td><td>infolge (G)</td><td>…, sodass es zu Staus kam.</td><td>Infolge … kam es zu Staus.</td><td class="exs"><b>Infolge des Unfalls</b> kam es auf der A9 zu kilometerlangen Staus.</td></tr>
+<tr><td>als, wenn (thời gian)</td><td>bei (D)</td><td>Als er ankam, …</td><td>Bei seiner Ankunft …</td><td class="exs"><b>Bei seiner Ankunft</b> wurde er von der Familie herzlich begrüßt.</td></tr>
+<tr><td>nachdem / sobald</td><td>nach (D) / unmittelbar nach</td><td>Nachdem sie das Studium abgeschlossen hatte, …</td><td>Nach Abschluss des Studiums …</td><td class="exs"><b>Nach Abschluss des Studiums</b> ging sie für zwei Jahre nach Kanada.</td></tr>
+<tr><td>bevor</td><td>vor (D)</td><td>Bevor die Sitzung beginnt, …</td><td>Vor Beginn der Sitzung …</td><td class="exs"><b>Vor Beginn der Sitzung</b> wurden die Unterlagen verteilt.</td></tr>
+<tr><td>während, solange</td><td>während (G)</td><td>Während er studierte, …</td><td>Während seines Studiums …</td><td class="exs"><b>Während seines Studiums</b> jobbte er in einem Café.</td></tr>
+<tr><td>seit</td><td>seit (D)</td><td>Seit die Mauer gefallen ist, …</td><td>Seit dem Fall der Mauer …</td><td class="exs"><b>Seit dem Fall der Mauer</b> hat sich Berlin stark verändert.</td></tr>
+<tr><td>bis</td><td>bis zu (D)</td><td>Bis die Arbeiten beendet sind, …</td><td>Bis zur Beendigung der Arbeiten …</td><td class="exs"><b>Bis zur Beendigung der Bauarbeiten</b> bleibt die Straße gesperrt.</td></tr>
+<tr><td>ohne dass / statt dass</td><td>ohne (A) / statt (G)</td><td>Statt dass man hilft, …</td><td>Statt Hilfe / Anstelle von Hilfe …</td><td class="exs"><b>Statt einer Lohnerhöhung</b> gab es nur eine Einmalzahlung.</td></tr>
+</table></div>
+<div class="tip">Em để ý: sau <b>nach, vor, bei, ohne, mangels</b>, danh từ thường đi <b>không có mạo từ</b> (<i>nach Abschluss</i>, <i>vor Beginn</i>, <i>ohne Zustimmung</i>), nhất là khi đã có Genitivattribut theo sau.</div>
+</section>
+
+<section id="praep">
+<h2>6. Giới từ đi với danh từ</h2>
+<p>Danh từ thường "thừa kế" giới từ của động từ, nhưng có những chỗ đổi khác. Đây là danh sách nên thuộc:</p>
+<div class="tblwrap"><table>
+<tr><th>Động từ</th><th>Danh từ</th><th>Câu ví dụ</th></tr>
+<tr><td>sich interessieren <b>für</b></td><td>das Interesse <b>an</b> (D)</td><td class="exs">Sein Interesse <b>an</b> Politik wuchs während des Studiums.</td></tr>
+<tr><td>sich fürchten <b>vor</b></td><td>die Angst/Furcht <b>vor</b> (D)</td><td class="exs">Die Angst <b>vor</b> Arbeitslosigkeit ist weit verbreitet.</td></tr>
+<tr><td>teilnehmen <b>an</b></td><td>die Teilnahme <b>an</b> (D)</td><td class="exs">Die Teilnahme <b>an</b> der Wahl lag bei 76 Prozent.</td></tr>
+<tr><td>kritisieren + A</td><td>die Kritik <b>an</b> (D)</td><td class="exs">Die Kritik <b>an</b> der Reform wird immer lauter.</td></tr>
+<tr><td>zweifeln <b>an</b></td><td>der Zweifel <b>an</b> (D)</td><td class="exs">Es gibt berechtigte Zweifel <b>an</b> der Echtheit des Dokuments.</td></tr>
+<tr><td>abhängen <b>von</b></td><td>die Abhängigkeit <b>von</b> (D)</td><td class="exs">Die Abhängigkeit <b>von</b> fossilen Brennstoffen soll verringert werden.</td></tr>
+<tr><td>hoffen <b>auf</b></td><td>die Hoffnung <b>auf</b> (A)</td><td class="exs">Die Hoffnung <b>auf</b> eine baldige Einigung schwindet.</td></tr>
+<tr><td>verzichten <b>auf</b></td><td>der Verzicht <b>auf</b> (A)</td><td class="exs">Der Verzicht <b>auf</b> Plastiktüten schont die Umwelt.</td></tr>
+<tr><td>reagieren <b>auf</b></td><td>die Reaktion <b>auf</b> (A)</td><td class="exs">Die Reaktion der Regierung <b>auf</b> die Proteste war zurückhaltend.</td></tr>
+<tr><td>beeinflussen + A</td><td>der Einfluss <b>auf</b> (A)</td><td class="exs">Soziale Medien haben großen Einfluss <b>auf</b> die Meinungsbildung.</td></tr>
+<tr><td>sich erinnern <b>an</b></td><td>die Erinnerung <b>an</b> (A)</td><td class="exs">Die Erinnerung <b>an</b> den Krieg ist bei vielen noch lebendig.</td></tr>
+<tr><td>suchen + A</td><td>die Suche <b>nach</b> (D)</td><td class="exs">Die Suche <b>nach</b> den Vermissten wurde in der Nacht eingestellt.</td></tr>
+<tr><td>sich beziehen <b>auf</b></td><td>der Bezug <b>auf</b> (A)</td><td class="exs">In Bezug <b>auf</b> Ihre Anfrage teilen wir Ihnen Folgendes mit.</td></tr>
+<tr><td>schützen <b>vor</b></td><td>der Schutz <b>vor</b> (D)</td><td class="exs">Der Schutz <b>vor</b> Hochwasser kostet die Länder Milliarden.</td></tr>
+<tr><td>sich freuen <b>über</b> / <b>auf</b></td><td>die Freude <b>über</b> (đã xảy ra) / <b>auf</b> (sắp tới)</td><td class="exs">Die Freude <b>über</b> den Sieg war riesig. / Die Freude <b>auf</b> die Ferien ist groß.</td></tr>
+<tr><td>fordern + A</td><td>die Forderung <b>nach</b> (D)</td><td class="exs">Die Forderung <b>nach</b> höheren Löhnen wird von den Gewerkschaften unterstützt.</td></tr>
+<tr><td>diskutieren <b>über</b></td><td>die Diskussion <b>über</b> (A)</td><td class="exs">Die Diskussion <b>über</b> das Tempolimit wird sehr emotional geführt.</td></tr>
+<tr><td>sich bewerben <b>um</b></td><td>die Bewerbung <b>um</b> (A)</td><td class="exs">Ihre Bewerbung <b>um</b> die Stelle war erfolgreich.</td></tr>
+</table></div>
+<div class="note">Động từ có <b>tân ngữ Akk</b> thì danh từ thường cần một giới từ mới: <i>etw. kritisieren → Kritik <b>an</b></i>, <i>etw. suchen → die Suche <b>nach</b></i>, <i>etw. fordern → die Forderung <b>nach</b></i>, <i>etw. beeinflussen → der Einfluss <b>auf</b></i>. Riêng <i>die Untersuchung <b>der</b> Proben</i> thì dùng Genitiv.</div>
+</section>
+
+<section id="fvg">
+<h2>7. Funktionsverbgefüge (Nomen-Verb-Verbindungen)</h2>
+<p>Một danh từ mang nghĩa chính, đi với một động từ đã mất gần hết nghĩa (<i>stellen, nehmen, bringen, treten, kommen…</i>). Đây là đặc trưng của Nominalstil ở trình độ C1–C2.</p>
+<div class="tblwrap"><table>
+<tr><th>Funktionsverbgefüge</th><th>= Động từ đơn</th><th>Ghi chú</th><th>Câu ví dụ</th></tr>
+<tr><td>eine Entscheidung <b>treffen</b></td><td>entscheiden</td><td><s>machen</s></td><td class="exs">Der Vorstand hat noch keine Entscheidung <b>getroffen</b>.</td></tr>
+<tr><td>etw. in Frage <b>stellen</b></td><td>bezweifeln</td><td></td><td class="exs">Die neue Studie <b>stellt</b> bisherige Annahmen in Frage.</td></tr>
+<tr><td>etw. zur Verfügung <b>stellen</b></td><td>bereitstellen</td><td>zur Verfügung <b>stehen</b> = verfügbar sein</td><td class="exs">Die Universität <b>stellt</b> den Studierenden kostenlos Software zur Verfügung.</td></tr>
+<tr><td>etw. zur Diskussion <b>stellen</b></td><td>vorschlagen, diskutieren lassen</td><td></td><td class="exs">Der Minister <b>stellte</b> den Gesetzentwurf zur Diskussion.</td></tr>
+<tr><td>einen Antrag <b>stellen</b></td><td>beantragen</td><td></td><td class="exs">Sie hat einen Antrag auf Elterngeld <b>gestellt</b>.</td></tr>
+<tr><td>Kritik <b>üben</b> an</td><td>kritisieren</td><td></td><td class="exs">Die Opposition <b>übte</b> scharfe Kritik an dem Haushaltsplan.</td></tr>
+<tr><td>in Kraft <b>treten</b></td><td>gültig werden</td><td>in Kraft <b>setzen</b> = gültig machen</td><td class="exs">Das neue Gesetz <b>tritt</b> am 1. Januar in Kraft.</td></tr>
+<tr><td>zum Ausdruck <b>bringen</b></td><td>ausdrücken</td><td>zum Ausdruck <b>kommen</b> (nghĩa bị động)</td><td class="exs">In seiner Rede <b>brachte</b> er seine Dankbarkeit zum Ausdruck.</td></tr>
+<tr><td>zur Sprache <b>bringen</b></td><td>ansprechen</td><td></td><td class="exs">Sie <b>brachte</b> das Problem in der Teamsitzung zur Sprache.</td></tr>
+<tr><td>Rücksicht <b>nehmen</b> auf</td><td>berücksichtigen</td><td></td><td class="exs">Bitte <b>nehmen</b> Sie Rücksicht auf Ihre Nachbarn.</td></tr>
+<tr><td>Bezug <b>nehmen</b> auf</td><td>sich beziehen auf</td><td></td><td class="exs">Ich <b>nehme</b> Bezug auf Ihr Schreiben vom 3. Mai.</td></tr>
+<tr><td>Einfluss <b>nehmen</b> auf</td><td>beeinflussen</td><td></td><td class="exs">Lobbyisten versuchen, Einfluss auf die Gesetzgebung zu <b>nehmen</b>.</td></tr>
+<tr><td>etw. in Anspruch <b>nehmen</b></td><td>nutzen, beanspruchen</td><td></td><td class="exs">Immer mehr Eltern <b>nehmen</b> die kostenlose Beratung in Anspruch.</td></tr>
+<tr><td>etw. in Betracht <b>ziehen</b></td><td>erwägen</td><td></td><td class="exs">Wir <b>ziehen</b> auch einen Umzug ins Ausland in Betracht.</td></tr>
+<tr><td>Maßnahmen <b>ergreifen</b></td><td>handeln</td><td>auch: Maßnahmen treffen</td><td class="exs">Die Stadt hat Maßnahmen gegen die Luftverschmutzung <b>ergriffen</b>.</td></tr>
+<tr><td>Verantwortung <b>übernehmen / tragen</b></td><td>verantworten</td><td></td><td class="exs">Der Minister <b>übernahm</b> die Verantwortung für die Panne.</td></tr>
+<tr><td>jdn. unter Druck <b>setzen</b></td><td>drängen</td><td>unter Druck <b>stehen</b></td><td class="exs">Die Gewerkschaft <b>setzt</b> die Arbeitgeber mit Streiks unter Druck.</td></tr>
+<tr><td>etw. in Gang <b>setzen</b> / in Gang <b>kommen</b></td><td>starten / beginnen</td><td>chủ động / bị động</td><td class="exs">Die Reform hat einen Wandel in Gang <b>gesetzt</b>. / Die Gespräche <b>kommen</b> nur langsam in Gang.</td></tr>
+<tr><td>zum Abschluss <b>bringen</b> / <b>kommen</b></td><td>abschließen</td><td>chủ động / bị động</td><td class="exs">Wir wollen das Projekt bis Jahresende zum Abschluss <b>bringen</b>.</td></tr>
+</table></div>
+<div class="tip"><b>Cặp chủ động và bị động:</b> <i>bringen / setzen / stellen</i> (có người tác động) đối với <i>kommen / geraten / stehen</i> (tự xảy ra, bị tác động). Ví dụ: <i>etw. in Bewegung <b>setzen</b> → in Bewegung <b>kommen</b></i>; <i>jdn. in Gefahr <b>bringen</b> → in Gefahr <b>geraten</b></i>.</div>
+<div class="note"><b>Các động từ "rỗng nghĩa" của Nominalstil:</b> <i>erfolgen, stattfinden, durchführen, vornehmen</i>. Ví dụ: <i>Die Prüfung <b>erfolgt</b> schriftlich.</i> (= Es wird schriftlich geprüft.) · <i>eine Änderung <b>vornehmen</b></i> (= ändern) · <i>eine Analyse <b>durchführen</b></i> (= analysieren).</div>
+</section>
+
+<section id="part">
+<h2>8. Partizipialattribut: mệnh đề quan hệ → cụm phân từ</h2>
+<p>Cách "nén" thứ hai của Nominalstil: <b>mệnh đề quan hệ</b> được chuyển thành phân từ đặt <b>trước danh từ</b> (erweitertes Partizipialattribut).</p>
+<div class="tblwrap"><table>
+<tr><th>Loại</th><th>Mệnh đề quan hệ</th><th>Partizipialattribut</th><th>Nghĩa</th><th>Câu ví dụ</th></tr>
+<tr><td><b>Partizip I</b> (-end)</td><td>die Preise, die ständig steigen</td><td>die ständig <span class=n>steigenden</span> Preise</td><td>chủ động, đồng thời</td><td class="exs">Die ständig <span class=n>steigenden</span> Mieten belasten vor allem junge Familien.</td></tr>
+<tr><td><b>Partizip II</b> (động từ ngoại động)</td><td>die Studie, die 2024 veröffentlicht wurde</td><td>die 2024 <span class=n>veröffentlichte</span> Studie</td><td>bị động, đã hoàn thành</td><td class="exs">Die 2024 <span class=n>veröffentlichte</span> Studie zeigt einen klaren Trend.</td></tr>
+<tr><td><b>Partizip II</b> (nội động, đi với sein)</td><td>der Zug, der gerade angekommen ist</td><td>der gerade <span class=n>angekommene</span> Zug</td><td>chủ động, đã hoàn thành</td><td class="exs">Die gerade <span class=n>angekommenen</span> Gäste wurden direkt ins Hotel gebracht.</td></tr>
+<tr><td><b>zu + Partizip I</b> (Gerundiv)</td><td>die Probleme, die gelöst werden müssen</td><td>die <span class=n>zu lösenden</span> Probleme</td><td>bị động + müssen/können/sollen</td><td class="exs">Die <span class=n>zu lösenden</span> Probleme wurden auf der Konferenz ausführlich besprochen.</td></tr>
+</table></div>
+<div class="warn"><b>Thứ tự trong cụm:</b> mạo từ, rồi các thành phần bổ sung (thời gian, nguyên nhân, cách thức, nơi chốn), rồi phân từ có đuôi, cuối cùng là danh từ:<br>
+<i><b>die</b> [von der Kommission im März überraschend] <b>vorgelegten</b> Pläne</i><br>
+Khi <b>đọc</b>, em đi từ mạo từ, nhảy tới danh từ trước, rồi mới quay lại phần ở giữa. Đây là kỹ năng đọc quan trọng ở C2.</div>
+<div class="tip">Gerundiv <i>zu + Partizip I</i> tương ứng với <i>gerundivum</i> trong tiếng Latin: <i>liber legendus</i> = <i>das zu lesende Buch</i>.</div>
+</section>
+
+<section id="stil">
+<h2>9. Văn phong: nên dùng Nominalstil đến mức nào?</h2>
+<div class="grid">
+<div class="box"><h4>✅ Nên dùng khi</h4><ul><li>viết tiêu đề, khẩu hiệu, ghi chú dạng gạch đầu dòng (<i>Abschaffung der Gebühren!</i>)</li><li>viết văn khoa học, báo cáo, mô tả biểu đồ (<i>der Anstieg der Arbeitslosenquote</i>)</li><li>cần cô đọng một ý phụ để làm nổi bật ý chính</li></ul></div>
+<div class="box"><h4>⚠️ Không nên dùng khi</h4><ul><li>cụm danh từ có quá <b>hai Genitiv nối nhau</b></li><li>câu chỉ còn những động từ rỗng (<i>erfolgen, durchführen</i>)</li><li>viết cho người đọc bình thường, nói chuyện, viết thư thân mật</li></ul></div>
+</div>
+<h3>Ví dụ "Amtsdeutsch" và cách "giải nén"</h3>
+<div class="cmp">
+<div class="ns"><b>Nominalstil quá mức:</b><br>Nach erfolgter Prüfung Ihres Antrags auf Gewährung einer Zulage erfolgt die Mitteilung der Entscheidung in schriftlicher Form.</div>
+<div class="vs"><b>Verbalstil dễ đọc:</b><br>Sobald wir Ihren Antrag auf eine Zulage geprüft haben, teilen wir Ihnen unsere Entscheidung schriftlich mit.</div>
+</div>
+<div class="note"><b>Genitivkette, cái bẫy ở C1:</b> <s>die Verbesserung der Qualität der Ausbildung der Lehrkräfte der Grundschulen</s> → nên tách ra hoặc dùng danh từ ghép: <i>die Verbesserung der Lehrkräfteausbildung an Grundschulen</i>.</div>
+</section>
+
+<section id="ueb">
+<h2>10. Bài tập</h2>
+<p>Cứ từ từ nhé. Mỗi phần chấm điểm riêng. Phần C và E là bài viết tự do: em viết trước, rồi mới mở đáp án mẫu để so sánh.</p>
+
+<h3>A. Tạo danh từ (gõ cả mạo từ, ví dụ: <i>die Ankunft</i>) <span class="score" id="scA"></span></h3>
+<div id="exA"></div>
+
+<h3>B. Chọn cách chuyển sang Nominalstil đúng <span class="score" id="scB"></span></h3>
+<div id="exB"></div>
+
+<h3>C. Tự viết: Verbalstil ⇄ Nominalstil</h3>
+<div id="exC"></div>
+
+<h3>D. Giới từ nào đi với danh từ? <span class="score" id="scD"></span></h3>
+<div id="exD"></div>
+
+<h3>E. Funktionsverbgefüge: chọn động từ <span class="score" id="scE"></span></h3>
+<div id="exE"></div>
+
+<h3>F. Mệnh đề quan hệ ⇄ Partizipialattribut</h3>
+<div id="exF"></div>
+</section>
+
+<section id="merk">
+<h2>Mẹo nhớ</h2>
+<div class="grid">
+<div class="box"><h4>🧩 Năm câu hỏi khi chuyển câu</h4>1. Động từ thì thành danh từ nào (giống gì)?<br>2. Ai làm? → Genitiv / Possessiv / durch.<br>3. Làm gì, cho ai? → Genitiv / giới từ.<br>4. Làm thế nào? → trạng từ thành tính từ.<br>5. Liên từ thì thành giới từ nào, đi với cách nào?</div>
+<div class="box"><h4>🔄 Đổi ngược khi đọc</h4>Gặp cụm danh từ dài thì <b>"giải nén"</b> nó: tìm danh từ gốc động từ, đổi Genitiv thành chủ ngữ hoặc tân ngữ, đổi tính từ thành trạng từ. <i>der rasche Anstieg der Mieten</i> = <i>die Mieten steigen rasch</i>.</div>
+<div class="box"><h4>🎯 Genitiv: ai bị tác động</h4>Genitiv là <b>người/vật chịu tác động</b> (hoặc chủ ngữ khi động từ không có tân ngữ). Người <b>làm</b> thì đi với <b>durch</b>. Câu mẹo: <i>„Das Opfer im Genitiv, der Täter mit durch."</i></div>
+<div class="box"><h4>📏 Quy tắc "von" khi danh từ đứng trần</h4>Không có mạo từ, không có tính từ thì không thấy được Genitiv, nên dùng <b>von</b>: <i>der Import <b>von</b> Öl</i>, nhưng <i>der Import <b>russischen</b> Öls</i>.</div>
+<div class="box"><h4>🏛️ Thuộc theo nhóm</h4>-nahme (teil-, zu-, ab-, an-, auf-, Fest-), -gang (Rück-, Unter-, Über-), -kunft (An-, Her-, Zu-), -schluss (Ab-, Be-, Ent-). Học cả nhóm thì đỡ phải học từng từ.</div>
+<div class="box"><h4>⚖️ Chỉ đạt C1 khi biết cân bằng</h4>Bài viết C1/C2 tốt <b>trộn</b> cả hai lối: một cụm danh từ cô đọng cho ý phụ, một động từ mạnh cho ý chính. <i>Trotz steigender Kosten <b>hält</b> die Stadt am Projekt <b>fest</b>.</i></div>
+</div>
+</section>
+</main>
+<footer>Nominalisierung là kỹ năng của người viết đã vững. Em đang ở đúng chặng đó rồi, cứ làm đều tay nhé!</footer>
+
+<script>
+/* ===== generic MC engine ===== */
+const tally={};
+function mcHTML(items,key,row){
+  return items.map((q,i)=>`<div class="qi" data-key="${key}" data-ans="${q.a}">
+   <div class="s">${i+1}. ${q.q}</div>
+   <div class="opts ${row?'row':''}">${shuffleArr(q.o).map(o=>`<button data-o="${o.replace(/"/g,'&quot;')}">${o}</button>`).join("")}</div>
+   <div class="fb" data-ex="${(q.e||'').replace(/"/g,'&quot;')}"></div></div>`).join("");
+}
+function shuffleArr(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".opts button");if(!b)return;
+  const qi=b.closest(".qi");if(qi.dataset.done)return;qi.dataset.done=1;
+  const ok=b.dataset.o===qi.dataset.ans;b.classList.add(ok?"ok":"bad");
+  if(!ok)qi.querySelectorAll(".opts button").forEach(x=>{if(x.dataset.o===qi.dataset.ans)x.classList.add("ok")});
+  const fb=qi.querySelector(".fb");fb.className="fb "+(ok?"ok":"bad");
+  fb.innerHTML=(ok?"✓ Đúng rồi! ":"✗ Đáp án đúng: <b>"+qi.dataset.ans+"</b>. ")+fb.dataset.ex;
+  const k=qi.dataset.key;tally[k]=tally[k]||[0,0];tally[k][1]++;if(ok)tally[k][0]++;
+  document.getElementById("sc"+k).textContent=tally[k][0]+"/"+tally[k][1];
+});
+function revealHTML(items){
+  return items.map((t,i)=>`<div class="qi"><div class="s">${i+1}. ${t[0]}</div>
+   <textarea placeholder="Em viết câu của mình ở đây…"></textarea>
+   <button class="btn" onclick="this.nextElementSibling.classList.toggle('show')">Xem đáp án mẫu</button>
+   <div class="reveal">${t[1]}</div></div>`).join("");
+}
+
+/* ===== Stepper ===== */
+const STEPS=[
+ {t:"Câu 1: Thuế",steps:[
+  ["Weil die Regierung die Steuern im nächsten Jahr deutlich senkt, steigt der Konsum.","Câu gốc. Phần cần chuyển là mệnh đề <i>weil</i>."],
+  ["Weil die Regierung die Steuern im nächsten Jahr deutlich <mark class=m1>senkt</mark>, steigt der Konsum.","<b>Bước 1, động từ:</b> <i>senken</i> → <b>die Senkung</b> (đuôi -ung, giống cái)."],
+  ["Weil die Regierung <mark class=m2>die Steuern</mark> im nächsten Jahr deutlich <mark class=m1>senkt</mark>, …","<b>Bước 2, tân ngữ Akk:</b> <i>die Steuern</i> → Genitiv <b>der Steuern</b>."],
+  ["Weil <mark class=m3>die Regierung</mark> <mark class=m2>die Steuern</mark> … deutlich <mark class=m1>senkt</mark>, …","<b>Bước 3, chủ ngữ:</b> đã có tân ngữ ở Genitiv rồi, nên chủ ngữ chuyển thành <b>durch die Regierung</b>."],
+  ["Weil die Regierung die Steuern im nächsten Jahr <mark class=m4>deutlich</mark> senkt, …","<b>Bước 4, trạng từ:</b> <i>deutlich</i> → tính từ có đuôi: <b>die deutliche Senkung</b>."],
+  ["<mark class=m1>Weil</mark> … , steigt der Konsum.","<b>Bước 5, liên từ:</b> <i>weil</i> → <b>aufgrund</b> + Genitiv. Trạng ngữ thời gian <i>im nächsten Jahr</i> giữ nguyên."],
+  ["<b>Aufgrund der deutlichen Senkung der Steuern durch die Regierung im nächsten Jahr</b> steigt der Konsum.","<b>Kết quả.</b> Gọn hơn nữa thì dùng danh từ ghép: <i>Aufgrund der deutlichen Steuersenkung im nächsten Jahr steigt der Konsum.</i> Khi người làm đã rõ thì có thể bỏ <i>durch die Regierung</i>."]
+ ]},
+ {t:"Câu 2: Sau khi ký",steps:[
+  ["Nachdem die beiden Firmen den Vertrag unterzeichnet hatten, begann die Zusammenarbeit.","Câu gốc với <i>nachdem</i> (Plusquamperfekt)."],
+  ["Nachdem die beiden Firmen den Vertrag <mark class=m1>unterzeichnet hatten</mark>, …","<b>Động từ:</b> <i>unterzeichnen</i> → <b>die Unterzeichnung</b>. Thì Plusquamperfekt biến mất, vì <i>nach</i> đã nói lên thứ tự thời gian."],
+  ["Nachdem die beiden Firmen <mark class=m2>den Vertrag</mark> unterzeichnet hatten, …","<b>Tân ngữ Akk:</b> → <b>des Vertrags</b>."],
+  ["Nachdem <mark class=m3>die beiden Firmen</mark> den Vertrag unterzeichnet hatten, …","<b>Chủ ngữ:</b> → <b>durch die beiden Firmen</b>. Nếu không cần thông tin này thì bỏ."],
+  ["<mark class=m1>Nachdem</mark> …","<b>Liên từ:</b> <i>nachdem</i> → <b>nach</b> + Dativ: <i>nach der Unterzeichnung</i>."],
+  ["<b>Nach der Unterzeichnung des Vertrags (durch die beiden Firmen)</b> begann die Zusammenarbeit.","<b>Kết quả.</b> Văn trang trọng hơn: <i>Nach Unterzeichnung des Vertrags …</i> (bỏ mạo từ sau <i>nach</i>)."]
+ ]},
+ {t:"Câu 3: Modalverb + phủ định",steps:[
+  ["Wenn man die Frist nicht einhält, kann der Antrag nicht bearbeitet werden.","Câu gốc có điều kiện, phủ định, Modalverb và bị động."],
+  ["Wenn man die Frist <mark class=m1>nicht einhält</mark>, …","<b>Động từ + phủ định:</b> <i>einhalten</i> → <i>die Einhaltung</i>; <i>nicht einhalten</i> → <b>die Nichteinhaltung</b>."],
+  ["Wenn man <mark class=m2>die Frist</mark> nicht einhält, …","<b>Tân ngữ:</b> → <b>der Frist</b>. Chủ ngữ <i>man</i> thì <b>bỏ hẳn</b>."],
+  ["<mark class=m1>Wenn</mark> …","<b>Liên từ:</b> <i>wenn</i> → <b>bei</b> + Dativ, không cần mạo từ: <i>bei Nichteinhaltung der Frist</i>."],
+  ["…, <mark class=m3>kann</mark> der Antrag <mark class=m3>nicht bearbeitet werden</mark>.","<b>Mệnh đề chính (C2):</b> <i>nicht können</i> → <i>unmöglich / ausgeschlossen</i>; <i>bearbeitet werden</i> → <i>die Bearbeitung</i>."],
+  ["<b>Bei Nichteinhaltung der Frist ist eine Bearbeitung des Antrags nicht möglich.</b>","<b>Kết quả</b> theo đúng phong cách hành chính. Muốn giữ động từ mạnh thì viết: <i>Bei Nichteinhaltung der Frist kann der Antrag nicht bearbeitet werden.</i>"]
+ ]}
+];
+let stI=0,stJ=0;
+const stTabs=document.getElementById("stTabs");
+STEPS.forEach((s,i)=>{const b=document.createElement("button");b.textContent=s.t;b.onclick=()=>{stI=i;stJ=0;drawSt();};stTabs.appendChild(b);});
+function drawSt(){
+  const s=STEPS[stI];[...stTabs.children].forEach((b,i)=>b.classList.toggle("active",i===stI));
+  document.getElementById("stSent").innerHTML=s.steps[stJ][0];
+  document.getElementById("stExpl").innerHTML=s.steps[stJ][1];
+  document.getElementById("stLabel").textContent=`Bước ${stJ} / ${s.steps.length-1}`;
+  document.getElementById("stProg").style.width=(stJ/(s.steps.length-1)*100)+"%";
+  document.getElementById("stBack").disabled=stJ===0;
+  document.getElementById("stNext").textContent=stJ===s.steps.length-1?"Làm lại ↺":"Bước tiếp →";
+}
+document.getElementById("stNext").onclick=()=>{const L=STEPS[stI].steps.length;stJ=(stJ+1)%L;drawSt();};
+document.getElementById("stBack").onclick=()=>{if(stJ>0)stJ--;drawSt();};
+drawSt();
+
+/* ===== A: noun formation ===== */
+const A=[
+ ["ankommen",["die Ankunft"]],["teilnehmen",["die Teilnahme"]],["verlieren",["der Verlust"]],["steigen",["der Anstieg"]],
+ ["entscheiden",["die Entscheidung"]],["verstehen",["das Verständnis"]],["fliehen",["die Flucht"]],["erlauben",["die Erlaubnis"]],
+ ["verzichten",["der Verzicht"]],["wachsen",["das Wachstum"]],["zunehmen",["die Zunahme"]],["vorschlagen",["der Vorschlag"]],
+ ["sterben",["der Tod","das Sterben"]],["abfahren",["die Abfahrt"]],["sich bewerben",["die Bewerbung"]],["kennen",["die Kenntnis"]],
+ ["möglich",["die Möglichkeit"]],["notwendig",["die Notwendigkeit"]],["lang",["die Länge"]],["stabil",["die Stabilität"]],
+ ["schnell",["die Schnelligkeit"]],["ergeben",["das Ergebnis"]],["beginnen",["der Beginn"]],["abschaffen",["die Abschaffung"]],
+ ["sinken (Preise)",["der Rückgang","das Sinken"]],["genesen",["die Genesung"]]
+];
+document.getElementById("exA").innerHTML=A.map((x,i)=>`<div class="qi"><div class="inrow"><span style="width:150px;display:inline-block">${i+1}. <b>${x[0]}</b> →</span>
+ <input data-i="${i}" autocomplete="off" spellcheck="false" placeholder="der/die/das …"><button class="btn" data-chk="${i}">Kiểm tra</button></div><div class="fb" id="fa${i}"></div></div>`).join("");
+const aDone={};
+function chkA(i){
+  const inp=document.querySelector(`#exA input[data-i="${i}"]`),v=inp.value.trim().replace(/\s+/g," ");if(!v)return;
+  const ans=A[i][1],fb=document.getElementById("fa"+i);
+  const ok=ans.some(a=>a===v);
+  const nounOk=!ok&&ans.some(a=>a.split(" ")[1].toLowerCase()===v.split(" ").pop().toLowerCase());
+  inp.className=ok?"ok":"bad";fb.className="fb "+(ok?"ok":"bad");
+  fb.innerHTML=ok?"✓ Đúng rồi!"+(ans.length>1?" (Cũng đúng: "+ans.filter(a=>a!==v).join(", ")+")":"")
+    :(nounOk?"Danh từ đúng rồi, em xem lại <b>mạo từ</b> hoặc chữ hoa nhé: "+ans[0]:"Chưa đúng. Đáp án: <b>"+ans.join(" / ")+"</b>");
+  if(!(i in aDone)){aDone[i]=ok;const r=Object.values(aDone);document.getElementById("scA").textContent=r.filter(Boolean).length+"/"+r.length;}
+}
+document.getElementById("exA").addEventListener("click",e=>{if(e.target.dataset.chk!==undefined)chkA(+e.target.dataset.chk);});
+document.getElementById("exA").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.i!==undefined)chkA(+e.target.dataset.i);});
+
+/* ===== B ===== */
+const B=[
+ {q:"Weil die Mieten stark gestiegen sind, ziehen viele Familien aufs Land.",a:"Aufgrund des starken Anstiegs der Mieten ziehen viele Familien aufs Land.",
+  o:["Aufgrund des starken Anstiegs der Mieten ziehen viele Familien aufs Land.","Aufgrund des stark Anstiegs der Mieten ziehen viele Familien aufs Land.","Aufgrund dem starken Anstieg von den Mieten ziehen viele Familien aufs Land."],
+  e:"Trạng từ <i>stark</i> phải thành tính từ có đuôi (<i>des starken</i>), aufgrund đi với Genitiv, và có mạo từ thì dùng Genitiv chứ không dùng <i>von den</i>."},
+ {q:"Nachdem der Vertrag unterzeichnet worden war, begann die Zusammenarbeit.",a:"Nach der Unterzeichnung des Vertrags begann die Zusammenarbeit.",
+  o:["Nach der Unterzeichnung des Vertrags begann die Zusammenarbeit.","Nachdem der Unterzeichnung des Vertrags begann die Zusammenarbeit.","Nach der Unterzeichnung den Vertrag begann die Zusammenarbeit."],
+  e:"<i>nachdem</i> là liên từ, giới từ tương ứng là <i>nach</i>. Tân ngữ đi vào Genitiv."},
+ {q:"Obwohl er sich intensiv vorbereitet hatte, fiel er durch die Prüfung.",a:"Trotz seiner intensiven Vorbereitung fiel er durch die Prüfung.",
+  o:["Trotz seiner intensiven Vorbereitung fiel er durch die Prüfung.","Trotz der intensiven Vorbereitung von ihm fiel er durch die Prüfung.","Trotz seiner intensiv Vorbereitung fiel er durch die Prüfung."],
+  e:"Đại từ <i>er</i> → Possessiv <i>seine</i>. <i>von ihm</i> nghe rất vụng, còn <i>intensiv</i> thì cần có đuôi."},
+ {q:"Die Polizei nahm den Täter gestern fest.",a:"die gestrige Festnahme des Täters durch die Polizei",
+  o:["die gestrige Festnahme des Täters durch die Polizei","die gestrige Festnahme der Polizei des Täters","die gestern Festnehmung des Täters von der Polizei"],
+  e:"Tân ngữ (người bị bắt) → Genitiv, chủ ngữ → <i>durch</i>. <i>gestern</i> → <i>gestrig-</i>. Danh từ đúng là <i>Festnahme</i> (nhóm -nahme)."},
+ {q:"Wenn man den Antrag rechtzeitig einreicht, wird er schnell bearbeitet.",a:"Bei rechtzeitiger Einreichung des Antrags erfolgt eine schnelle Bearbeitung.",
+  o:["Bei rechtzeitiger Einreichung des Antrags erfolgt eine schnelle Bearbeitung.","Bei rechtzeitig Einreichung des Antrags erfolgt eine schnelle Bearbeitung.","Wenn rechtzeitiger Einreichung den Antrag erfolgt eine schnelle Bearbeitung."],
+  e:"<i>bei</i> + Dativ, không cần mạo từ, tính từ chia mạnh: <i>rechtzeitig<b>er</b></i>. Mệnh đề chính dùng <i>erfolgen</i> theo phong cách hành chính."},
+ {q:"Damit die Umwelt geschützt wird, hat die Stadt neue Regeln eingeführt.",a:"Zum Schutz der Umwelt hat die Stadt neue Regeln eingeführt.",
+  o:["Zum Schutz der Umwelt hat die Stadt neue Regeln eingeführt.","Zur Schützung der Umwelt hat die Stadt neue Regeln eingeführt.","Für schützen die Umwelt hat die Stadt neue Regeln eingeführt."],
+  e:"Danh từ của <i>schützen</i> là <i>der Schutz</i> (không có <i>*Schützung</i>). Mục đích → <i>zu + D</i> → <i>zum</i>."},
+ {q:"Weil es an Fachkräften fehlt, können viele Stellen nicht besetzt werden.",a:"Aufgrund des Mangels an Fachkräften können viele Stellen nicht besetzt werden.",
+  o:["Aufgrund des Mangels an Fachkräften können viele Stellen nicht besetzt werden.","Aufgrund des Fehlens Fachkräfte können viele Stellen nicht besetzt werden.","Aufgrund fehlend der Fachkräfte können viele Stellen nicht besetzt werden."],
+  e:"<i>fehlen an</i> → <i>der Mangel an</i>. Gọn hơn nữa thì dùng danh từ ghép: <i>wegen des Fachkräftemangels</i>."},
+ {q:"Dass er an der Konferenz teilgenommen hat, war ein großer Erfolg.",a:"Seine Teilnahme an der Konferenz war ein großer Erfolg.",
+  o:["Seine Teilnahme an der Konferenz war ein großer Erfolg.","Seine Teilnahme der Konferenz war ein großer Erfolg.","Sein Teilnehmen von der Konferenz war ein großer Erfolg."],
+  e:"Giới từ của động từ được giữ lại: <i>teilnehmen an → die Teilnahme an</i>."},
+ {q:"Man muss die Daten sorgfältig prüfen.",a:"Eine sorgfältige Prüfung der Daten ist notwendig.",
+  o:["Eine sorgfältige Prüfung der Daten ist notwendig.","Eine sorgfältig Prüfung von die Daten ist notwendig.","Das Müssen der sorgfältigen Prüfung der Daten ist."],
+  e:"<i>müssen</i> → <i>notwendig / erforderlich sein</i>. Không danh từ hóa chính Modalverb."},
+ {q:"Er interessiert sich seit Jahren für moderne Kunst.",a:"sein langjähriges Interesse an moderner Kunst",
+  o:["sein langjähriges Interesse an moderner Kunst","sein langjähriges Interesse an moderne Kunst","sein seit Jahren Interesse für die moderne Kunst"],
+  e:"<i>sich interessieren für → das Interesse an + Dativ</i> (<i>moderner</i>: Dativ giống cái, chia mạnh). <i>seit Jahren</i> → <i>langjährig</i>."}
+];
+document.getElementById("exB").innerHTML=mcHTML(B,"B");
+
+/* ===== C ===== */
+const C=[
+ ["<b>→ Nominal:</b> Weil die Arbeitslosigkeit gestiegen ist, wächst die Unzufriedenheit.","Aufgrund des Anstiegs der Arbeitslosigkeit wächst die Unzufriedenheit."],
+ ["<b>→ Nominal:</b> Bevor das Gesetz in Kraft tritt, muss der Bundesrat zustimmen.","Vor (dem) Inkrafttreten des Gesetzes ist die Zustimmung des Bundesrates erforderlich."],
+ ["<b>→ Nominal:</b> Indem man erneuerbare Energien fördert, kann man den CO₂-Ausstoß reduzieren.","Durch die Förderung erneuerbarer Energien ist eine Reduktion (Verringerung) des CO₂-Ausstoßes möglich."],
+ ["<b>→ Nominal:</b> Obwohl die Kosten erheblich gestiegen sind, hält die Stadt an dem Projekt fest.","Trotz des erheblichen Anstiegs der Kosten (Trotz erheblich gestiegener Kosten) hält die Stadt an dem Projekt fest."],
+ ["<b>→ Nominal:</b> Wenn der Patient nicht einwilligt, darf der Arzt nicht operieren.","Ohne (die) Einwilligung des Patienten ist eine Operation nicht zulässig."],
+ ["<b>→ Verbal:</b> Nach erfolgreicher Beendigung seines Studiums trat er eine Stelle in München an.","Nachdem er sein Studium erfolgreich beendet hatte, trat er eine Stelle in München an."],
+ ["<b>→ Verbal:</b> Zur Vermeidung von Missverständnissen bitten wir um schriftliche Bestätigung.","Um Missverständnisse zu vermeiden, bitten wir Sie, (den Termin) schriftlich zu bestätigen."],
+ ["<b>→ Verbal:</b> Bei Nichteinhaltung der Frist erfolgt eine Ablehnung des Antrags.","Wenn die Frist nicht eingehalten wird, wird der Antrag abgelehnt."],
+ ["<b>→ Verbal:</b> Die Unmöglichkeit einer rechtzeitigen Lieferung wurde uns erst gestern mitgeteilt.","Erst gestern wurde uns mitgeteilt, dass nicht rechtzeitig geliefert werden kann."],
+ ["<b>→ Verbal:</b> Infolge des starken Rückgangs der Nachfrage mussten zahlreiche Betriebe schließen.","Weil die Nachfrage stark zurückgegangen war, mussten zahlreiche Betriebe schließen. / Die Nachfrage ging stark zurück, sodass zahlreiche Betriebe schließen mussten."]
+];
+document.getElementById("exC").innerHTML=revealHTML(C);
+
+/* ===== D ===== */
+const D=[["die Teilnahme ___ dem Kurs","an"],["die Angst ___ der Zukunft","vor"],["die Hoffnung ___ Frieden","auf"],["die Erinnerung ___ die Kindheit","an"],
+ ["der Verzicht ___ Fleisch","auf"],["die Kritik ___ der Regierung","an"],["die Abhängigkeit ___ Öl","von"],["die Suche ___ einer Lösung","nach"],
+ ["der Zweifel ___ der These","an"],["der Einfluss ___ die Wirtschaft","auf"],["der Schutz ___ Hochwasser","vor"],["die Forderung ___ höheren Löhnen","nach"],
+ ["die Reaktion ___ den Vorschlag","auf"],["das Interesse ___ Politik","an"]];
+const DOPT=["an","auf","vor","von","nach","über"];
+document.getElementById("exD").innerHTML=mcHTML(D.map(d=>({q:d[0],a:d[1],o:DOPT,e:""})),"D",true);
+
+/* ===== E ===== */
+const E=[["eine Entscheidung ___",["treffen","machen","geben"],"treffen"],["Kritik ___ an etw.",["üben","machen","stellen"],"üben"],
+ ["etw. in Frage ___",["stellen","setzen","legen"],"stellen"],["etw. zur Verfügung ___",["stellen","geben","setzen"],"stellen"],
+ ["Das Gesetz ___ morgen in Kraft.",["tritt","geht","kommt"],"tritt"],["Rücksicht ___ auf jdn.",["nehmen","geben","machen"],"nehmen"],
+ ["etw. in Betracht ___",["ziehen","nehmen","stellen"],"ziehen"],["Maßnahmen ___",["ergreifen","greifen","nehmen"],"ergreifen"],
+ ["etw. zum Ausdruck ___",["bringen","setzen","stellen"],"bringen"],["einen Antrag ___",["stellen","machen","geben"],"stellen"],
+ ["jdn. unter Druck ___",["setzen","stellen","legen"],"setzen"],["Verantwortung ___",["übernehmen","geben","treffen"],"übernehmen"],
+ ["Die Verhandlungen ___ endlich in Gang. (bị động)",["kamen","setzten","brachten"],"kamen"],["Bezug ___ auf ein Schreiben",["nehmen","geben","haben"],"nehmen"]];
+document.getElementById("exE").innerHTML=mcHTML(E.map(x=>({q:x[0],o:x[1],a:x[2],e:""})),"E",true);
+
+/* ===== F ===== */
+const F=[
+ ["<b>→ Partizip:</b> die Studie, die im Jahr 2024 veröffentlicht wurde","die im Jahr 2024 veröffentlichte Studie"],
+ ["<b>→ Partizip:</b> die Preise, die seit Monaten ständig steigen","die seit Monaten ständig steigenden Preise"],
+ ["<b>→ Partizip:</b> die Probleme, die dringend gelöst werden müssen","die dringend zu lösenden Probleme"],
+ ["<b>→ Partizip:</b> der Zug, der vor zehn Minuten aus Wien angekommen ist","der vor zehn Minuten aus Wien angekommene Zug"],
+ ["<b>→ Partizip:</b> ein Fehler, den man nicht übersehen kann","ein nicht zu übersehender Fehler"],
+ ["<b>→ Relativsatz:</b> die von der Kommission im März überraschend vorgelegten Pläne","die Pläne, die (von) der Kommission im März überraschend vorgelegt wurden (worden sind)"],
+ ["<b>→ Relativsatz:</b> die noch zu klärenden Fragen","die Fragen, die noch geklärt werden müssen (die noch zu klären sind)"]
+];
+document.getElementById("exF").innerHTML=revealHTML(F);
+</script>
+</body>
+</html>

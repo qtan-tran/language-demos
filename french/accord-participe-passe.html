@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accord du participe passé — B2/C1</title>
+<style>
+:root{
+  --bleu:#1f3a8a; --bleu2:#2f54c9; --rouge:#c0392b; --vert:#1e8449;
+  --bg:#f7f5f0; --card:#ffffff; --ink:#22252b; --muted:#666b75; --line:#e4e0d6;
+  --jaune:#fff6d9; --jaune-b:#e8c860; --rose:#fdecea; --rose-b:#e7a29a; --bleuclair:#eaf0ff;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+header{background:linear-gradient(135deg,var(--bleu),#14245a);color:#fff;padding:28px 18px 22px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:0;top:0;bottom:0;width:10px;background:linear-gradient(var(--bleu2) 33%,#fff 33% 66%,var(--rouge) 66%)}
+header h1{font-family:Georgia,"Times New Roman",serif;margin:0 0 6px;font-size:1.7rem;font-weight:600}
+header p{margin:0;opacity:.85;font-size:.95rem}
+nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:10px 12px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 13px;border-radius:999px;font-size:.88rem;cursor:pointer;white-space:nowrap}
+nav button.active{background:var(--bleu);color:#fff;border-color:var(--bleu)}
+main{max-width:860px;margin:0 auto;padding:18px 14px 60px}
+section{display:none}
+section.active{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+h2{font-family:Georgia,serif;color:var(--bleu);font-size:1.45rem;margin:6px 0 14px}
+h3{font-size:1.08rem;margin:22px 0 8px;color:#14245a}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 16px;margin:12px 0}
+.rule{border-left:5px solid var(--bleu2)}
+.note{background:var(--jaune);border:1px solid var(--jaune-b);border-radius:12px;padding:12px 16px;margin:12px 0}
+.trap{background:var(--rose);border:1px solid var(--rose-b);border-radius:12px;padding:12px 16px;margin:12px 0}
+.tip{background:var(--bleuclair);border:1px solid #b9c9f5;border-radius:12px;padding:12px 16px;margin:12px 0}
+.label{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}
+.note .label{color:#8a6a00}.trap .label{color:var(--rouge)}.tip .label{color:var(--bleu)}
+.fr{font-family:Georgia,serif;font-style:italic;color:#14245a}
+b.pp{color:var(--rouge);font-style:normal}
+.pairs{display:grid;gap:6px;margin-top:6px}
+.pair{display:grid;grid-template-columns:22px 1fr;gap:6px;align-items:start}
+.ok{color:var(--vert);font-weight:700}.no{color:var(--rouge);font-weight:700}
+ul{padding-left:20px;margin:6px 0}
+li{margin:3px 0}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:8px 0}
+th,td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:#f0ede5}
+.tablewrap{overflow-x:auto}
+/* exercises */
+.exhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:26px;padding-top:14px;border-top:2px dashed var(--line)}
+.exhead h3{margin:0}
+.score{font-weight:700;background:#14245a;color:#fff;border-radius:999px;padding:4px 12px;font-size:.88rem}
+.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:10px 0}
+.q .num{font-size:.78rem;color:var(--muted);font-weight:600}
+.q .sent{font-family:Georgia,serif;font-size:1.05rem;margin:4px 0 10px}
+.blank{display:inline-block;min-width:70px;border-bottom:2px solid var(--bleu2);text-align:center;font-style:normal;font-weight:700;color:var(--bleu2);padding:0 4px}
+.blank.good{color:var(--vert);border-color:var(--vert)}
+.blank.bad{color:var(--rouge);border-color:var(--rouge)}
+.hint{font-size:.85rem;color:var(--muted);font-family:inherit}
+.opts{display:flex;flex-wrap:wrap;gap:7px}
+.opts button{border:1.5px solid #c9cfdd;background:#fafbff;padding:7px 13px;border-radius:8px;font-family:Georgia,serif;font-size:1rem;cursor:pointer;min-width:74px}
+.opts button:hover:not(:disabled){border-color:var(--bleu2)}
+.opts button.right{background:#e3f5e9;border-color:var(--vert);color:var(--vert);font-weight:700}
+.opts button.wrong{background:var(--rose);border-color:var(--rouge);color:var(--rouge);text-decoration:line-through}
+.opts button:disabled{cursor:default}
+.fb{display:none;margin-top:10px;font-size:.92rem;padding:9px 11px;border-radius:8px;background:#f5f6f8}
+.fb.show{display:block}
+.btn{border:none;background:var(--bleu);color:#fff;padding:9px 16px;border-radius:8px;font-size:.92rem;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--bleu);border:1.5px solid var(--bleu)}
+/* wizard */
+.wiz{background:#fff;border:2px solid var(--bleu2);border-radius:14px;padding:16px}
+.wiz .path{font-size:.8rem;color:var(--muted);margin-bottom:8px}
+.wiz .wq{font-weight:600;font-size:1.02rem;margin-bottom:12px}
+.wiz .wopts{display:grid;gap:8px}
+.wiz .wopts button{text-align:left;border:1.5px solid #c9cfdd;background:#fafbff;border-radius:10px;padding:10px 12px;font-size:.95rem;cursor:pointer;color:var(--ink)}
+.wiz .wopts button:hover{border-color:var(--bleu2);background:var(--bleuclair)}
+.wres{border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.wres.acc{background:#e3f5e9;border:1px solid #9fd4b1}
+.wres.inv{background:#f0ede5;border:1px solid #d6cfbd}
+.wres h4{margin:0 0 4px}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:36px;margin:10px 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--bleu);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.85rem}
+.final-result{text-align:center;padding:18px;border-radius:12px;background:#fff;border:2px solid var(--bleu);margin:14px 0;display:none}
+.final-result.show{display:block}
+.final-result .big{font-size:2.2rem;font-weight:700;color:var(--bleu);font-family:Georgia,serif}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>L'accord du participe passé</h1>
+  <p>Sự hòa hợp của phân từ quá khứ — trình độ B2 → C1 · Lý thuyết · Bẫy thường gặp · Bài tập tương tác</p>
+</header>
+
+<nav id="nav">
+  <button data-s="intro" class="active">0 · Tổng quan</button>
+  <button data-s="etre">1 · Être</button>
+  <button data-s="avoir">2 · Avoir</button>
+  <button data-s="pron">3 · Pronominaux</button>
+  <button data-s="inf">4 · PP + infinitif</button>
+  <button data-s="mesure">5 · Impersonnels & mesure</button>
+  <button data-s="special">6 · Cas particuliers</button>
+  <button data-s="final">★ Kiểm tra tổng hợp</button>
+</nav>
+
+<main>
+
+<!-- ============ 0. INTRO ============ -->
+<section id="intro" class="active">
+  <h2>Tổng quan: 3 câu hỏi vàng</h2>
+  <div class="card rule">
+    <p>Sau nhiều năm dạy tiếng Pháp, mình thấy học viên B2–C1 không sai vì <em>không biết luật</em>, mà vì <strong>không có quy trình suy luận</strong>. Mỗi khi gặp một participe passé, hãy tự hỏi theo đúng thứ tự:</p>
+    <ol class="steps">
+      <li><strong>Có trợ động từ không?</strong> Không có → PP hoạt động như <em>tính từ</em>, hợp với danh từ nó bổ nghĩa: <span class="fr">des lettres <b class="pp">écrites</b> à la main</span>.</li>
+      <li><strong>Être hay avoir?</strong> Với <em>être</em> → hợp với <strong>chủ ngữ</strong>. Với <em>avoir</em> → <strong>không bao giờ</strong> hợp với chủ ngữ.</li>
+      <li><strong>Với avoir (và động từ đại từ phản thân): COD ở đâu?</strong> COD đứng <strong>trước</strong> → hợp với COD. COD đứng sau hoặc không có → bất biến.</li>
+    </ol>
+  </div>
+
+  <div class="tip">
+    <span class="label">Mẹo của giáo viên — tìm COD</span><br>
+    Đặt câu hỏi <span class="fr">qui ?</span> / <span class="fr">quoi ?</span> ngay sau động từ, <strong>không có giới từ</strong>. <br>
+    <span class="fr">J'ai vu <u>Marie</u></span> → j'ai vu qui ? → Marie = COD. <br>
+    <span class="fr">J'ai parlé <u>à Marie</u></span> → j'ai parlé <em>à</em> qui ? → có giới từ « à » → COI, <strong>không bao giờ</strong> gây hòa hợp.
+  </div>
+
+  <h3>Sơ đồ quyết định tương tác</h3>
+  <p class="hint">Lấy một câu bất kỳ bạn đang phân vân, rồi trả lời lần lượt các câu hỏi dưới đây.</p>
+  <div class="wiz" id="wiz"></div>
+
+  <h3>Bảng tóm tắt nhanh</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Trường hợp</th><th>Hòa hợp với</th><th>Ví dụ</th></tr>
+    <tr><td>Không trợ động từ</td><td>Danh từ được bổ nghĩa</td><td class="fr">une porte <b class="pp">fermée</b></td></tr>
+    <tr><td>Être (không đại từ)</td><td>Chủ ngữ</td><td class="fr">Elles sont <b class="pp">parties</b>.</td></tr>
+    <tr><td>Avoir, COD đứng trước</td><td>COD</td><td class="fr">La robe que j'ai <b class="pp">achetée</b></td></tr>
+    <tr><td>Avoir, COD sau / không COD</td><td>Bất biến</td><td class="fr">J'ai <b class="pp">acheté</b> une robe.</td></tr>
+    <tr><td>Pronominal thuần túy / bị động</td><td>Chủ ngữ</td><td class="fr">Elle s'est <b class="pp">enfuie</b>.</td></tr>
+    <tr><td>Pronominal phản thân / tương hỗ</td><td>COD nếu đứng trước</td><td class="fr">Elle s'est <b class="pp">lavée</b> / s'est <b class="pp">lavé</b> les mains</td></tr>
+    <tr><td>fait + infinitif</td><td>Luôn bất biến</td><td class="fr">La maison qu'il a <b class="pp">fait</b> construire</td></tr>
+    <tr><td>Động từ vô nhân xưng</td><td>Luôn bất biến</td><td class="fr">La chaleur qu'il a <b class="pp">fait</b></td></tr>
+  </table></div>
+</section>
+
+<!-- ============ 1. ÊTRE ============ -->
+<section id="etre">
+  <h2>1 · Participe passé với ÊTRE</h2>
+  <div class="card rule">
+    <p><strong>Luật:</strong> PP dùng với <em>être</em> hợp <strong>giống và số với chủ ngữ</strong>, như một tính từ.</p>
+    <p>Áp dụng cho:</p>
+    <ul>
+      <li>Khoảng 15 động từ chỉ chuyển động / thay đổi trạng thái: <span class="fr">aller, venir, arriver, partir, entrer, sortir, monter, descendre, naître, mourir, rester, tomber, retourner, passer, devenir, revenir, rentrer…</span></li>
+      <li><strong>Thể bị động</strong> (être + PP), ở mọi thì: <span class="fr">Les vitres ont été <b class="pp">nettoyées</b>.</span> — chú ý: <em>été</em> luôn bất biến, chỉ PP chính mới hợp.</li>
+    </ul>
+  </div>
+  <div class="note">
+    <span class="label">Điểm cần lưu ý</span>
+    <ul>
+      <li>Chủ ngữ hỗn hợp (nam + nữ) → giống đực số nhiều: <span class="fr">Marie et Paul sont <b class="pp">restés</b>.</span></li>
+      <li><span class="fr">Vous</span> lịch sự nói với <strong>một</strong> người → PP số ít: <span class="fr">Madame, vous êtes <b class="pp">née</b> à Lyon ?</span></li>
+      <li><span class="fr">On</span> mang nghĩa <span class="fr">nous</span> → ngôn ngữ hiện đại chấp nhận hòa hợp theo nghĩa: <span class="fr">On est <b class="pp">arrivés</b> en retard.</span> (on = mang nghĩa chung chung → giữ nguyên: <span class="fr">On est vite <b class="pp">fatigué</b> par la chaleur.</span>)</li>
+      <li>Câu bị động ở thì kép: <span class="fr">La loi <u>aurait été</u> <b class="pp">votée</b></span> — chỉ PP cuối cùng hợp.</li>
+    </ul>
+  </div>
+  <div class="trap">
+    <span class="label">Dễ nhầm lẫn</span>
+    <div class="pairs">
+      <div class="pair"><span class="no">✗</span><span class="fr">Les décisions ont été <b class="pp">prise</b>s… ont étées prises</span></div>
+      <div class="pair"><span class="ok">✓</span><span class="fr">Les décisions ont <u>été</u> <b class="pp">prises</b>.</span> <span class="hint">(« été » không bao giờ hợp)</span></div>
+      <div class="pair"><span class="no">✗</span><span class="fr">Ma mère et moi sommes <b class="pp">allé</b>.</span></div>
+      <div class="pair"><span class="ok">✓</span><span class="fr">Ma mère et moi (fille) sommes <b class="pp">allées</b>.</span> <span class="hint">— nếu « moi » là nam: <span class="fr">allés</span></span></div>
+    </div>
+  </div>
+  <div class="exhead"><h3>Bài tập 1</h3><span class="score" id="sc-etre">0 / 0</span></div>
+  <div id="ex-etre"></div>
+</section>
+
+<!-- ============ 2. AVOIR ============ -->
+<section id="avoir">
+  <h2>2 · Participe passé với AVOIR</h2>
+  <div class="card rule">
+    <p><strong>Luật:</strong> PP với <em>avoir</em> <strong>không hợp với chủ ngữ</strong>. Nó chỉ hợp với <strong>COD khi COD đứng trước động từ</strong>.</p>
+    <p>COD đứng trước thường xuất hiện dưới dạng:</p>
+    <ul>
+      <li>Đại từ COD: <span class="fr">me, te, le, la, l', nous, vous, les</span> → <span class="fr">Ces photos, je les ai <b class="pp">prises</b> à Rome.</span></li>
+      <li>Đại từ quan hệ <span class="fr">que</span> → hợp với <strong>tiền ngữ</strong>: <span class="fr">Les photos <u>que</u> j'ai <b class="pp">prises</b></span></li>
+      <li>Câu hỏi / cảm thán với <span class="fr">quel(s), quelle(s), combien de, lequel</span>: <span class="fr">Quelles photos as-tu <b class="pp">prises</b> ?</span></li>
+    </ul>
+  </div>
+  <div class="tip">
+    <span class="label">Mẹo của giáo viên</span><br>
+    Lý do lịch sử rất logic: khi người viết đến PP mà <strong>đã biết</strong> COD là gì, họ hợp theo nó. Khi COD còn ở phía sau, họ chưa « biết » nên để nguyên. Hãy đọc câu từ trái sang phải và tự hỏi: « Khi đến PP, mình đã thấy COD chưa? »
+  </div>
+  <div class="note">
+    <span class="label">Điểm cần lưu ý</span>
+    <ul>
+      <li>Với <span class="fr">que</span>, luôn quay lại tìm <strong>tiền ngữ</strong> (danh từ mà « que » thay thế), có khi nằm khá xa: <span class="fr">C'est <u>une des pièces</u> de théâtre <u>que</u> j'ai le plus <b class="pp">aimées</b>.</span></li>
+      <li>Đại từ COI (<span class="fr">lui, leur</span>, và <span class="fr">me, te, nous, vous</span> khi mang nghĩa « à moi, à toi… ») → không hợp: <span class="fr">Mes sœurs ? Je leur ai <b class="pp">téléphoné</b>.</span></li>
+      <li><span class="fr">me, te, nous, vous</span> có thể là COD hoặc COI — phải kiểm tra cấu trúc động từ: <span class="fr">Il nous a <b class="pp">vues</b></span> (voir qqn) vs <span class="fr">Il nous a <b class="pp">parlé</b></span> (parler à qqn).</li>
+    </ul>
+  </div>
+  <div class="trap">
+    <span class="label">Dễ nhầm lẫn — 3 bẫy kinh điển</span>
+    <p><strong>① Đại từ « en » → bất biến</strong> (en mang nghĩa bộ phận, không xác định giống/số):</p>
+    <div class="pairs">
+      <div class="pair"><span class="no">✗</span><span class="fr">Des pommes ? J'en ai <b class="pp">mangées</b>.</span></div>
+      <div class="pair"><span class="ok">✓</span><span class="fr">Des pommes ? J'en ai <b class="pp">mangé</b>.</span></div>
+    </div>
+    <p><strong>② « le / l' » trung tính</strong> (thay cho cả một mệnh đề, = <span class="fr">cela</span>) → bất biến:</p>
+    <div class="pairs">
+      <div class="pair"><span class="no">✗</span><span class="fr">La situation était plus grave que je ne l'avais <b class="pp">pensée</b>.</span></div>
+      <div class="pair"><span class="ok">✓</span><span class="fr">… que je ne l'avais <b class="pp">pensé</b>.</span> <span class="hint">(l' = « qu'elle était grave »)</span></div>
+    </div>
+    <p><strong>③ Hợp với chủ ngữ theo thói quen của être:</strong></p>
+    <div class="pairs">
+      <div class="pair"><span class="no">✗</span><span class="fr">Elles ont <b class="pp">mangées</b> au restaurant.</span></div>
+      <div class="pair"><span class="ok">✓</span><span class="fr">Elles ont <b class="pp">mangé</b> au restaurant.</span></div>
+    </div>
+  </div>
+  <div class="exhead"><h3>Bài tập 2</h3><span class="score" id="sc-avoir">0 / 0</span></div>
+  <div id="ex-avoir"></div>
+</section>
+
+<!-- ============ 3. PRONOMINAUX ============ -->
+<section id="pron">
+  <h2>3 · Động từ đại từ (verbes pronominaux)</h2>
+  <div class="card rule">
+    <p>Đây là phần « giết điểm » ở DALF. Dù dùng trợ động từ <em>être</em>, ta phải phân loại động từ trước:</p>
+    <div class="tablewrap"><table>
+      <tr><th>Loại</th><th>Luật</th><th>Ví dụ</th></tr>
+      <tr><td><strong>A. Thuần đại từ</strong> (chỉ tồn tại với se, hoặc nghĩa thay đổi hẳn): s'enfuir, s'évanouir, se souvenir, s'absenter, se méfier, se moquer, s'écrier, s'apercevoir, s'en aller…</td><td>Hợp với <strong>chủ ngữ</strong></td><td class="fr">Elle s'est <b class="pp">évanouie</b>.<br>Ils se sont <b class="pp">moqués</b> de moi.</td></tr>
+      <tr><td><strong>B. Nghĩa bị động</strong></td><td>Hợp với <strong>chủ ngữ</strong></td><td class="fr">Ces maisons se sont <b class="pp">vendues</b> vite.</td></tr>
+      <tr><td><strong>C. Phản thân / tương hỗ</strong>: se laver, s'aimer, se regarder, se parler, se téléphoner…</td><td>Xử lý <strong>như avoir</strong>: hợp với COD nếu COD đứng trước</td><td class="fr">Elle s'est <b class="pp">lavée</b>.<br>Elle s'est <b class="pp">lavé</b> les mains.</td></tr>
+    </table></div>
+  </div>
+  <div class="tip">
+    <span class="label">Mẹo của giáo viên — với loại C</span><br>
+    Thay <em>être</em> bằng <em>avoir</em> và « tách » se ra: <br>
+    <span class="fr">Elle s'est lavée</span> → elle a lavé <u>qui</u> ? → <u>se</u> (= elle) → se là COD đứng trước → <b class="pp">lavée</b>.<br>
+    <span class="fr">Elle s'est lavé les mains</span> → elle a lavé <u>quoi</u> ? → les mains (đứng sau); se = « à elle » (COI) → <b class="pp">lavé</b>.<br>
+    <span class="fr">Ils se sont parlé</span> → ils ont parlé <u>à</u> qui ? → se = COI → <b class="pp">parlé</b>.
+  </div>
+  <div class="note">
+    <span class="label">Danh sách phải thuộc: se = COI → luôn bất biến</span>
+    <p class="fr">se parler, se téléphoner, se sourire, se succéder, se ressembler, se plaire, se déplaire, se complaire, se mentir, se nuire, se suffire, se rire (de), s'écrire, se dire, se demander, se répondre, se permettre, se rendre compte…</p>
+    <p><span class="fr">Les rois qui se sont <b class="pp">succédé</b></span> · <span class="fr">Elles se sont <b class="pp">plu</b> à Paris</span> · <span class="fr">Ils se sont <b class="pp">menti</b></span></p>
+  </div>
+  <div class="trap">
+    <span class="label">Dễ nhầm lẫn</span>
+    <div class="pairs">
+      <div class="pair"><span class="no">✗</span><span class="fr">Elles se sont <b class="pp">rendues</b> compte de leur erreur.</span></div>
+      <div class="pair"><span class="ok">✓</span><span class="fr">Elles se sont <b class="pp">rendu</b> compte…</span> <span class="hint">(COD = « compte », đứng sau)</span></div>
+      <div class="pair"><span class="no">✗</span><span class="fr">Elle s'est <b class="pp">cassée</b> la jambe.</span></div>
+      <div class="pair"><span class="ok">✓</span><span class="fr">Elle s'est <b class="pp">cassé</b> la jambe.</span> <span class="hint">— nhưng: <span class="fr">La jambe qu'elle s'est <b class="pp">cassée</b></span></span></div>
+      <div class="pair"><span class="no">✗</span><span class="fr">Ils se sont <b class="pp">écrits</b> pendant des années.</span></div>
+      <div class="pair"><span class="ok">✓</span><span class="fr">Ils se sont <b class="pp">écrit</b>.</span> <span class="hint">(écrire à qqn)</span></div>
+    </div>
+    <p style="margin-top:10px"><strong>Ngoại lệ C1:</strong> <span class="fr">s'arroger</span> (tự cho mình quyền) dù là thuần đại từ vẫn theo luật COD: <span class="fr">Ils se sont <b class="pp">arrogé</b> des droits</span> / <span class="fr">les droits qu'ils se sont <b class="pp">arrogés</b></span>.</p>
+  </div>
+  <div class="exhead"><h3>Bài tập 3</h3><span class="score" id="sc-pron">0 / 0</span></div>
+  <div id="ex-pron"></div>
+</section>
+
+<!-- ============ 4. INFINITIF ============ -->
+<section id="inf">
+  <h2>4 · Participe passé + động từ nguyên mẫu</h2>
+  <div class="card rule">
+    <p><strong>Luật (động từ tri giác & tương tự: voir, entendre, regarder, sentir, écouter, envoyer…):</strong> PP hợp với COD đứng trước <strong>nếu COD đó là chủ thể thực hiện</strong> hành động ở nguyên mẫu.</p>
+    <div class="pairs">
+      <div class="pair"><span class="ok">✓</span><span class="fr">La chanteuse que j'ai <b class="pp">entendue</b> chanter</span> <span class="hint">→ la chanteuse chante (thực hiện) → hợp</span></div>
+      <div class="pair"><span class="ok">✓</span><span class="fr">La chanson que j'ai <b class="pp">entendu</b> chanter</span> <span class="hint">→ la chanson est chantée (bị tác động) → bất biến</span></div>
+    </div>
+  </div>
+  <div class="tip">
+    <span class="label">Mẹo của giáo viên — phép thử « en train de »</span><br>
+    Biến đổi thành: <span class="fr">J'ai entendu <u>la chanteuse</u> qui chantait</span> ✓ (có nghĩa) → hợp.<br>
+    <span class="fr">J'ai entendu <u>la chanson</u> qui chantait</span> ✗ (vô lý) → bất biến.
+  </div>
+  <div class="note">
+    <span class="label">Luôn bất biến</span>
+    <ul>
+      <li><strong>fait + infinitif</strong>: <span class="fr">La maison qu'il a <b class="pp">fait</b> construire</span> · <span class="fr">Elle s'est <b class="pp">fait</b> couper les cheveux</span> · <span class="fr">Elles se sont <b class="pp">fait</b> avoir</span>.</li>
+      <li><strong>laissé + infinitif</strong>: theo Cải cách chính tả 1990, khuyến nghị bất biến như <em>fait</em>: <span class="fr">Elle s'est <b class="pp">laissé</b> convaincre</span>. (Luật cũ áp dụng phép thử chủ thể — cả hai đều được chấp nhận trong kỳ thi.)</li>
+      <li><strong>Nguyên mẫu ngầm hiểu</strong> sau <span class="fr">dû, pu, voulu, cru, su, permis, pensé, prévu…</span>: <span class="fr">Il a fait tous les efforts qu'il a <b class="pp">pu</b> (faire)</span> · <span class="fr">Je n'ai pas eu toutes les réponses que j'aurais <b class="pp">voulu</b> (avoir)</span>.</li>
+    </ul>
+  </div>
+  <div class="trap">
+    <span class="label">Dễ nhầm lẫn</span>
+    <div class="pairs">
+      <div class="pair"><span class="no">✗</span><span class="fr">Les robes qu'elle s'est <b class="pp">faites</b> faire</span></div>
+      <div class="pair"><span class="ok">✓</span><span class="fr">Les robes qu'elle s'est <b class="pp">fait</b> faire</span></div>
+      <div class="pair"><span class="no">✗</span><span class="fr">Les arbres que j'ai <b class="pp">vus</b> abattre</span> <span class="hint">(cây không tự « chặt »)</span></div>
+      <div class="pair"><span class="ok">✓</span><span class="fr">Les arbres que j'ai <b class="pp">vu</b> abattre</span></div>
+      <div class="pair"><span class="no">✗</span><span class="fr">Il a lu tous les livres qu'il a <b class="pp">voulus</b>.</span></div>
+      <div class="pair"><span class="ok">✓</span><span class="fr">… qu'il a <b class="pp">voulu</b> (lire).</span></div>
+    </div>
+  </div>
+  <div class="exhead"><h3>Bài tập 4</h3><span class="score" id="sc-inf">0 / 0</span></div>
+  <div id="ex-inf"></div>
+</section>
+
+<!-- ============ 5. MESURE ============ -->
+<section id="mesure">
+  <h2>5 · Động từ vô nhân xưng & động từ chỉ đo lường</h2>
+  <div class="card rule">
+    <h3 style="margin-top:0">A. Động từ vô nhân xưng → luôn bất biến</h3>
+    <p>Chủ ngữ « il » không thật, nên không có COD thật: <span class="fr">il y a, il faut, il fait (chaud, froid…), il pleut, il se produit…</span></p>
+    <p><span class="fr">Les orages qu'il y a <b class="pp">eu</b></span> · <span class="fr">La patience qu'il a <b class="pp">fallu</b></span> · <span class="fr">Les chaleurs qu'il a <b class="pp">fait</b> cet été</span></p>
+  </div>
+  <div class="card rule">
+    <h3 style="margin-top:0">B. coûter, valoir, peser, mesurer, durer, vivre, courir, dormir, marcher, régner…</h3>
+    <p>Phải xem bổ ngữ phía trước là gì:</p>
+    <ul>
+      <li><strong>Nghĩa đen — chỉ số đo</strong> (giá, cân nặng, thời gian, khoảng cách): đó là bổ ngữ trạng ngữ, <em>không phải COD</em> → <strong>bất biến</strong>.</li>
+      <li><strong>Nghĩa bóng hoặc nghĩa ngoại động</strong> (có COD thật): → <strong>hợp</strong>.</li>
+    </ul>
+    <div class="tablewrap"><table>
+      <tr><th>Bất biến (đo lường)</th><th>Hợp (COD thật)</th></tr>
+      <tr><td class="fr">Les 300 € que ce sac m'a <b class="pp">coûté</b></td><td class="fr">Les efforts que ce travail m'a <b class="pp">coûtés</b></td></tr>
+      <tr><td class="fr">Les dix ans qu'il a <b class="pp">vécu</b> à Paris</td><td class="fr">Les épreuves qu'il a <b class="pp">vécues</b></td></tr>
+      <tr><td class="fr">Les 70 kilos qu'il a <b class="pp">pesé</b></td><td class="fr">Les colis que le facteur a <b class="pp">pesés</b></td></tr>
+      <tr><td class="fr">Les 10 km qu'elle a <b class="pp">couru</b></td><td class="fr">Les dangers qu'elle a <b class="pp">courus</b></td></tr>
+      <tr><td class="fr">La somme que ce tableau a <b class="pp">valu</b></td><td class="fr">La gloire que ce tableau lui a <b class="pp">value</b></td></tr>
+    </table></div>
+  </div>
+  <div class="tip">
+    <span class="label">Mẹo của giáo viên</span><br>
+    Hỏi bằng <span class="fr">combien ?</span> hoặc <span class="fr">combien de temps ?</span> → nếu tự nhiên, đó là số đo → bất biến. Hỏi bằng <span class="fr">quoi ?</span> mới tự nhiên → COD → hợp.<br>
+    <span class="fr">Ce sac m'a coûté combien ?</span> → 300 € ✓ · <span class="fr">Ce travail m'a coûté quoi ?</span> → des efforts ✓
+  </div>
+  <div class="trap">
+    <span class="label">Dễ nhầm lẫn</span>
+    <div class="pairs">
+      <div class="pair"><span class="no">✗</span><span class="fr">Les inondations qu'il y a <b class="pp">eues</b></span></div>
+      <div class="pair"><span class="ok">✓</span><span class="fr">Les inondations qu'il y a <b class="pp">eu</b></span></div>
+      <div class="pair"><span class="no">✗</span><span class="fr">Les heures que j'ai <b class="pp">dormies</b></span> <span class="hint">(dormir là nội động từ)</span></div>
+      <div class="pair"><span class="ok">✓</span><span class="fr">Les heures que j'ai <b class="pp">dormi</b></span></div>
+    </div>
+  </div>
+  <div class="exhead"><h3>Bài tập 5</h3><span class="score" id="sc-mesure">0 / 0</span></div>
+  <div id="ex-mesure"></div>
+</section>
+
+<!-- ============ 6. SPECIAL ============ -->
+<section id="special">
+  <h2>6 · Trường hợp đặc biệt</h2>
+  <div class="card rule">
+    <h3 style="margin-top:0">A. Động từ dùng cả hai trợ động từ</h3>
+    <p><span class="fr">sortir, rentrer, monter, descendre, passer, retourner</span>:</p>
+    <ul>
+      <li>Không có COD (nội động) → <em>être</em> → hợp với chủ ngữ: <span class="fr">Elle est <b class="pp">montée</b> au grenier.</span></li>
+      <li>Có COD (ngoại động) → <em>avoir</em> → luật COD: <span class="fr">Elle a <b class="pp">monté</b> les cartons</span> / <span class="fr">les cartons qu'elle a <b class="pp">montés</b></span>.</li>
+    </ul>
+  </div>
+  <div class="card rule">
+    <h3 style="margin-top:0">B. PP không có trợ động từ đứng đầu: ci-joint, ci-inclus, vu, excepté, étant donné, compris, passé…</h3>
+    <ul>
+      <li>Đứng <strong>trước</strong> danh từ → coi như giới từ → <strong>bất biến</strong>: <span class="fr"><b class="pp">Ci-joint</b> la facture.</span> · <span class="fr"><b class="pp">Vu</b> les circonstances…</span> · <span class="fr"><b class="pp">Excepté</b> les enfants…</span> · <span class="fr"><b class="pp">Passé</b> dix heures…</span></li>
+      <li>Đứng <strong>sau</strong> danh từ → tính từ → <strong>hợp</strong>: <span class="fr">la facture <b class="pp">ci-jointe</b></span> · <span class="fr">les enfants <b class="pp">exceptés</b></span>.</li>
+      <li><span class="fr">Étant donné</span> trước danh từ: bất biến được khuyến nghị, nhưng hợp cũng được chấp nhận.</li>
+    </ul>
+  </div>
+  <div class="note">
+    <span class="label">C. Danh từ tập hợp & « le peu de » (C1)</span>
+    <ul>
+      <li>Tập hợp + bổ ngữ: hợp theo ý người viết nhấn mạnh: <span class="fr">la foule de manifestants que la police a <b class="pp">dispersée</b></span> (cả đám đông) / <b class="pp">dispersés</b> (từng người). Cả hai đều đúng.</li>
+      <li><span class="fr">Le peu de</span> = « một chút, đủ » → hợp với bổ ngữ: <span class="fr">le peu de confiance qu'il m'a <b class="pp">témoignée</b></span> (ông ấy cho tôi chút tin tưởng); = « sự thiếu » → bất biến: <span class="fr">le peu de confiance qu'il m'a <b class="pp">témoigné</b></span> m'a vexé.</li>
+    </ul>
+  </div>
+  <div class="trap">
+    <span class="label">Dễ nhầm lẫn</span>
+    <div class="pairs">
+      <div class="pair"><span class="no">✗</span><span class="fr">Nous avons <b class="pp">passés</b> de belles vacances.</span></div>
+      <div class="pair"><span class="ok">✓</span><span class="fr">Nous avons <b class="pp">passé</b> de belles vacances.</span> <span class="hint">— nhưng <span class="fr">les vacances que nous avons <b class="pp">passées</b></span></span></div>
+      <div class="pair"><span class="no">✗</span><span class="fr"><b class="pp">Ci-jointe</b> la copie du contrat.</span></div>
+      <div class="pair"><span class="ok">✓</span><span class="fr"><b class="pp">Ci-joint</b> la copie</span> / <span class="fr">la copie <b class="pp">ci-jointe</b></span></div>
+    </div>
+  </div>
+  <div class="exhead"><h3>Bài tập 6</h3><span class="score" id="sc-special">0 / 0</span></div>
+  <div id="ex-special"></div>
+</section>
+
+<!-- ============ FINAL ============ -->
+<section id="final">
+  <h2>★ Kiểm tra tổng hợp</h2>
+  <div class="card">
+    <p>15 câu được chọn ngẫu nhiên từ tất cả các phần, trộn lẫn như trong đề DELF B2 / DALF C1. Không có gợi ý về phần — bạn phải tự áp dụng quy trình 3 câu hỏi.</p>
+    <button class="btn" id="newtest">Tạo đề mới</button>
+  </div>
+  <div class="exhead"><h3>Bài kiểm tra</h3><span class="score" id="sc-final">0 / 0</span></div>
+  <div id="ex-final"></div>
+  <div class="final-result" id="finalres"></div>
+</section>
+
+</main>
+<footer>Bon courage ! · Accord du participe passé — tài liệu luyện tập B2/C1</footer>
+
+<script>
+/* ---------- DATA ---------- */
+const DATA = {
+etre:[
+ {s:"Mes cousines sont ___ hier soir.", v:"arrivé", a:"arrivées", e:"Être → hợp với chủ ngữ « mes cousines » (giống cái, số nhiều)."},
+ {s:"La lettre a été ___ par le directeur lui-même.", v:"écrit", a:"écrite", e:"Thể bị động: « été » bất biến, PP « écrit » hợp với chủ ngữ « la lettre »."},
+ {s:"Madame, vous êtes ___ à Lyon, n'est-ce pas ?", v:"né", a:"née", e:"« Vous » lịch sự chỉ một người phụ nữ → giống cái số ít."},
+ {s:"Marie et Paul sont ___ à la maison toute la journée.", v:"resté", a:"restés", e:"Chủ ngữ hỗn hợp nam + nữ → giống đực số nhiều."},
+ {s:"Les élèves tricheurs ont été sévèrement ___.", v:"puni", a:"punis", e:"Bị động: PP hợp với « les élèves » (giống đực số nhiều)."},
+ {s:"Ces réformes auraient été ___ sans le moindre débat.", v:"adopté", a:"adoptées", e:"Bị động ở conditionnel passé: chỉ PP cuối hợp với « ces réformes »."},
+ {s:"Ma grand-mère est ___ en 2019.", v:"mort", a:"morte", e:"Mourir dùng être → hợp với chủ ngữ giống cái số ít."}
+],
+avoir:[
+ {s:"Hier, j'ai ___ des fleurs pour ma mère.", v:"acheté", a:"acheté", e:"COD « des fleurs » đứng SAU động từ → bất biến."},
+ {s:"Les fleurs que j'ai ___ sont déjà fanées.", v:"acheté", a:"achetées", e:"« que » = les fleurs, COD đứng trước → hợp giống cái số nhiều."},
+ {s:"Ta nouvelle robe ? Je l'ai ___ dans la vitrine.", v:"vu", a:"vue", e:"« l' » = ta robe (COD giống cái) đứng trước → vue."},
+ {s:"Quelles villes avez-vous ___ pendant votre séjour ?", v:"visité", a:"visitées", e:"« Quelles villes » là COD đứng trước → hợp."},
+ {s:"Des fraises ? J'en ai ___ un kilo ce matin.", v:"mangé", a:"mangé", e:"Đại từ « en » → PP bất biến."},
+ {s:"Mes sœurs ? Je leur ai ___ hier soir.", v:"téléphoné", a:"téléphoné", e:"« leur » là COI (téléphoner À qqn) → bất biến."},
+ {s:"Combien de lettres as-tu ___ cette semaine ?", v:"écrit", a:"écrites", e:"« Combien de lettres » = COD đứng trước → hợp."},
+ {s:"L'examen était plus difficile que je ne l'avais ___.", v:"pensé", a:"pensé", e:"« l' » trung tính (= qu'il était difficile) → bất biến."},
+ {s:"Elles ont ___ toute la nuit sans s'arrêter.", v:"dansé", a:"dansé", e:"Với avoir, PP không bao giờ hợp với chủ ngữ; không có COD → bất biến."},
+ {s:"C'est l'une des plus belles histoires qu'on m'ait ___.", v:"raconté", a:"racontées", e:"Tiền ngữ của « que » là « des plus belles histoires » (số nhiều) → racontées. « m' » ở đây là COI."}
+],
+pron:[
+ {s:"Avant de dîner, elles se sont ___.", v:"lavé", a:"lavées", e:"Phản thân: elles ont lavé qui ? → se (= elles) COD đứng trước → lavées."},
+ {s:"Avant de dîner, elles se sont ___ les mains.", v:"lavé", a:"lavé", e:"COD « les mains » đứng sau; se là COI → bất biến."},
+ {s:"Les mains qu'elles se sont ___ étaient encore sales.", v:"lavé", a:"lavées", e:"« que » = les mains, COD đứng trước → lavées."},
+ {s:"Ils se sont ___ pendant toute la soirée.", v:"téléphoné", a:"téléphoné", e:"Téléphoner À qqn → se là COI → bất biến."},
+ {s:"En apprenant la nouvelle, elle s'est ___.", v:"évanoui", a:"évanouie", e:"S'évanouir là động từ thuần đại từ → hợp với chủ ngữ."},
+ {s:"Nous (Léa et moi) nous sommes ___ compte de notre erreur.", v:"rendu", a:"rendu", e:"Se rendre compte: COD là « compte » đứng sau → luôn bất biến."},
+ {s:"Plusieurs dynasties se sont ___ sur le trône.", v:"succédé", a:"succédé", e:"Succéder À qqn → se là COI → bất biến."},
+ {s:"Ces appartements se sont ___ en une semaine.", v:"vendu", a:"vendus", e:"Nghĩa bị động (= ont été vendus) → hợp với chủ ngữ."},
+ {s:"Les deux amies se sont ___ en se croisant.", v:"souri", a:"souri", e:"Sourire À qqn → COI → bất biến."},
+ {s:"Ils se sont ___ dès le premier regard.", v:"aimé", a:"aimés", e:"Tương hỗ: aimer qqn → se là COD đứng trước → aimés."},
+ {s:"En skiant, elle s'est ___ la jambe.", v:"cassé", a:"cassé", e:"COD « la jambe » đứng sau → bất biến."},
+ {s:"Ils se sont ___ de mon accent pendant tout le repas.", v:"moqué", a:"moqués", e:"Se moquer là thuần đại từ → hợp với chủ ngữ."},
+ {s:"Elles se sont beaucoup ___ à Barcelone.", v:"plu", a:"plu", e:"Se plaire: luôn bất biến (plaire À)."}
+],
+inf:[
+ {s:"Les musiciens que j'ai ___ jouer hier étaient excellents.", v:"entendu", a:"entendus", e:"Les musiciens jouent (thực hiện hành động) → hợp với COD đứng trước."},
+ {s:"Les morceaux que j'ai ___ jouer étaient magnifiques.", v:"entendu", a:"entendu", e:"Les morceaux bị chơi (không tự thực hiện) → bất biến."},
+ {s:"La maison qu'il a ___ construire est immense.", v:"fait", a:"fait", e:"Fait + infinitif → luôn bất biến."},
+ {s:"Elle s'est ___ couper les cheveux très court.", v:"fait", a:"fait", e:"Se faire + infinitif → luôn bất biến."},
+ {s:"Les enfants que j'ai ___ courir dans le parc semblaient heureux.", v:"vu", a:"vus", e:"Les enfants courent → chủ thể của nguyên mẫu → vus."},
+ {s:"Les vieux arbres que j'ai ___ abattre avaient cent ans.", v:"vu", a:"vu", e:"Cây bị chặt (không tự chặt) → bất biến."},
+ {s:"Il a résolu tous les problèmes qu'il a ___.", v:"pu", a:"pu", e:"Nguyên mẫu ngầm hiểu (qu'il a pu résoudre) → bất biến."},
+ {s:"Elle s'est ___ convaincre trop facilement.", v:"laissé", a:"laissé", e:"Laissé + infinitif: bất biến theo cải cách 1990 (và cả theo luật cũ, vì cô ấy không phải người thuyết phục)."},
+ {s:"Je n'ai pas obtenu toutes les réponses que j'aurais ___.", v:"voulu", a:"voulu", e:"= que j'aurais voulu obtenir → nguyên mẫu ngầm hiểu → bất biến."},
+ {s:"La comédienne que nous avons ___ jouer Phèdre était bouleversante.", v:"regardé", a:"regardée", e:"La comédienne joue → chủ thể → hợp."}
+],
+mesure:[
+ {s:"Les fortes pluies qu'il y a ___ cet hiver ont causé des dégâts.", v:"eu", a:"eu", e:"Il y a là vô nhân xưng → luôn bất biến."},
+ {s:"Quelle patience il a ___ pour finir ce puzzle !", v:"fallu", a:"fallu", e:"Il faut là vô nhân xưng → bất biến."},
+ {s:"Les chaleurs qu'il a ___ en août étaient insupportables.", v:"fait", a:"fait", e:"Il fait chaud → vô nhân xưng → bất biến."},
+ {s:"Les 500 euros que ce vélo m'a ___ ne sont pas un problème.", v:"coûté", a:"coûté", e:"Số đo (giá tiền) → không phải COD → bất biến."},
+ {s:"Tu n'imagines pas les efforts que cette thèse m'a ___.", v:"coûté", a:"coûtés", e:"Nghĩa bóng: coûter des efforts → COD thật → hợp."},
+ {s:"Les vingt ans qu'il a ___ au Canada l'ont transformé.", v:"vécu", a:"vécu", e:"Thời gian (combien de temps ?) → bất biến."},
+ {s:"Les aventures qu'il a ___ en Afrique sont incroyables.", v:"vécu", a:"vécues", e:"Vivre des aventures: ngoại động, COD đứng trước → hợp."},
+ {s:"Elle a toujours sous-estimé les risques qu'elle a ___.", v:"couru", a:"courus", e:"Courir un risque = ngoại động → COD đứng trước → hợp."},
+ {s:"Les huit heures que j'ai ___ ne m'ont pas suffi.", v:"dormi", a:"dormi", e:"Dormir là nội động từ; « huit heures » chỉ thời gian → bất biến."},
+ {s:"Les valises que j'ai ___ à l'aéroport dépassaient 23 kilos.", v:"pesé", a:"pesées", e:"Peser des valises (ngoại động, = cân) → COD → hợp."}
+],
+special:[
+ {s:"Elle est ___ au sous-sol chercher du vin.", v:"descendu", a:"descendue", e:"Không có COD → être → hợp với chủ ngữ."},
+ {s:"Elle a ___ les valises au sous-sol.", v:"descendu", a:"descendu", e:"Có COD đứng sau → avoir → bất biến."},
+ {s:"Les valises qu'elle a ___ étaient très lourdes.", v:"descendu", a:"descendues", e:"Avoir + COD « que » (= les valises) đứng trước → hợp."},
+ {s:"Nous avons ___ des vacances merveilleuses en Corse.", v:"passé", a:"passé", e:"COD đứng sau → bất biến."},
+ {s:"Les vacances que nous avons ___ en Corse étaient merveilleuses.", v:"passé", a:"passées", e:"COD « que » đứng trước → hợp."},
+ {s:"___ la copie du contrat signé.", v:"Ci-joint", a:"Ci-joint", e:"Ci-joint đứng TRƯỚC danh từ (đầu câu) → bất biến."},
+ {s:"Vous trouverez la copie ___.", v:"ci-joint", a:"ci-jointe", e:"Đứng SAU danh từ → tính từ → hợp với « la copie »."},
+ {s:"___ les circonstances, la réunion est reportée.", v:"Vu", a:"Vu", e:"Vu đứng trước danh từ = giới từ → bất biến."},
+ {s:"Tous les invités sont venus, les enfants ___.", v:"excepté", a:"exceptés", e:"Đứng sau danh từ → hợp với « les enfants »."},
+ {s:"Les fenêtres ___ depuis des mois laissaient entrer le froid.", v:"cassé", a:"cassées", e:"Không có trợ động từ → hợp như tính từ với « les fenêtres »."},
+ {s:"Ils sont ___ de la réunion sans dire un mot.", v:"sorti", a:"sortis", e:"Không có COD → être → hợp với chủ ngữ."}
+]
+};
+
+/* ---------- helpers ---------- */
+function forms(base){
+  let set;
+  if(/[sx]$/.test(base)) set=[base, base+"e", base+"es"];
+  else set=[base, base+"e", base+"s", base+"es"];
+  return [...new Set(set)];
+}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+const scores={};
+function renderEx(key, items, onDone){
+  const box=document.getElementById("ex-"+key);
+  box.innerHTML="";
+  scores[key]={ok:0,done:0,total:items.length};
+  updScore(key);
+  items.forEach((it,i)=>{
+    const q=document.createElement("div"); q.className="q";
+    const parts=it.s.split("___");
+    q.innerHTML=`<div class="num">Câu ${i+1}</div>
+      <div class="sent">${parts[0]}<span class="blank">…</span> <span class="hint">(${it.v})</span>${parts[1]||""}</div>
+      <div class="opts"></div><div class="fb"></div>`;
+    const opts=q.querySelector(".opts"), fb=q.querySelector(".fb"), bl=q.querySelector(".blank");
+    forms(it.v).forEach(f=>{
+      const b=document.createElement("button"); b.textContent=f;
+      b.onclick=()=>{
+        const good=f===it.a;
+        opts.querySelectorAll("button").forEach(x=>{x.disabled=true; if(x.textContent===it.a) x.classList.add("right");});
+        if(!good) b.classList.add("wrong");
+        bl.textContent=it.a; bl.classList.add(good?"good":"bad");
+        fb.innerHTML=(good?'<span class="ok">✓ Chính xác!</span> ':'<span class="no">✗ Chưa đúng.</span> Đáp án: <b>'+it.a+'</b>. ')+it.e;
+        fb.classList.add("show");
+        scores[key].done++; if(good) scores[key].ok++;
+        updScore(key);
+        if(onDone && scores[key].done===scores[key].total) onDone(scores[key]);
+      };
+      opts.appendChild(b);
+    });
+    box.appendChild(q);
+  });
+  const r=document.createElement("button"); r.className="btn ghost"; r.textContent="↻ Làm lại phần này";
+  r.style.marginTop="8px";
+  r.onclick=()=>{ key==="final" ? newTest() : renderEx(key, shuffle(DATA[key])); };
+  box.appendChild(r);
+}
+function updScore(k){document.getElementById("sc-"+k).textContent=scores[k].ok+" / "+scores[k].done+" (tổng "+scores[k].total+")";}
+
+Object.keys(DATA).forEach(k=>renderEx(k, DATA[k]));
+
+function newTest(){
+  const all=[]; Object.values(DATA).forEach(a=>all.push(...a));
+  const fr=document.getElementById("finalres"); fr.classList.remove("show");
+  renderEx("final", shuffle(all).slice(0,15), s=>{
+    const p=Math.round(s.ok/s.total*100);
+    let msg = p>=90?"Excellent ! Trình độ C1 thực thụ.": p>=70?"Très bien ! Ôn lại vài bẫy là ổn.": p>=50?"Assez bien. Hãy xem lại các phần bạn sai.":"Courage ! Quay lại sơ đồ quyết định và làm lại từng phần.";
+    fr.innerHTML=`<div class="big">${s.ok} / ${s.total}</div><p>${msg}</p>`;
+    fr.classList.add("show"); fr.scrollIntoView({behavior:"smooth",block:"center"});
+  });
+}
+document.getElementById("newtest").onclick=newTest;
+newTest();
+
+/* ---------- nav ---------- */
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll("section").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active"); document.getElementById(b.dataset.s).classList.add("active");
+  b.scrollIntoView({inline:"center",block:"nearest"});
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+
+/* ---------- wizard ---------- */
+const W={
+ start:{q:"Participe passé có đi kèm trợ động từ (être / avoir) không?",o:[
+   ["Không — PP đứng một mình","noaux"],["Có, với ÊTRE","etre"],["Có, với AVOIR","impers"]]},
+ noaux:{q:"Đó có phải ci-joint, ci-inclus, vu, excepté, étant donné, passé, compris… đứng TRƯỚC danh từ không?",o:[
+   ["Có","R_prep"],["Không","R_adj"]]},
+ etre:{q:"Động từ có đại từ phản thân (me, te, se, nous, vous) không?",o:[
+   ["Không (aller, partir… hoặc thể bị động)","R_sujet"],["Có — động từ đại từ","pron"]]},
+ pron:{q:"Đây là loại động từ đại từ nào?",o:[
+   ["Thuần đại từ (s'enfuir, se souvenir, s'évanouir…)","R_sujet_pron"],
+   ["Nghĩa bị động (ça se vend bien)","R_sujet_pass"],
+   ["Phản thân / tương hỗ (se laver, s'aimer, se parler…)","pron2"]]},
+ pron2:{q:"Xử lý như AVOIR. Có theo sau bởi một động từ nguyên mẫu không? (se faire couper, se laisser convaincre…)",o:[
+   ["Có","inf"],["Không","cod"]]},
+ impers:{q:"Động từ có được dùng ở dạng vô nhân xưng không? (il y a, il faut, il fait chaud…)",o:[
+   ["Có","R_impers"],["Không","inf0"]]},
+ inf0:{q:"PP có theo sau bởi một động từ nguyên mẫu không?",o:[
+   ["Có","inf"],["Không","cod"]]},
+ inf:{q:"PP là « fait » hoặc « laissé »?",o:[
+   ["Có","R_fait"],["Không","inf2"]]},
+ inf2:{q:"COD đứng trước có phải là chủ thể THỰC HIỆN hành động ở nguyên mẫu? (Les musiciens que j'ai entendus jouer → les musiciens jouent)",o:[
+   ["Có — nó thực hiện hành động","R_inf_acc"],["Không — nó bị tác động","R_inf_inv"]]},
+ cod:{q:"Có COD (trả lời qui ? / quoi ?, không giới từ) đứng TRƯỚC động từ không?",o:[
+   ["Không có COD, hoặc COD đứng sau, hoặc chỉ có COI","R_nocod"],["Có, COD đứng trước","cod2"]]},
+ cod2:{q:"COD đứng trước đó là gì?",o:[
+   ["Đại từ « en »","R_en"],
+   ["« le / l' » trung tính (= cela, thay cả mệnh đề)","R_le"],
+   ["Bổ ngữ chỉ số đo với coûter, valoir, vivre, durer, peser…","R_mesure"],
+   ["Nguyên mẫu ngầm hiểu sau dû, pu, voulu, cru…","R_implicit"],
+   ["Đại từ / que / quel / combien de… thay cho một danh từ thật","R_cod"]]}
+};
+const R={
+ R_prep:["inv","Bất biến","Đứng trước danh từ, PP này đóng vai trò giới từ.","Ci-joint la facture · Vu les circonstances"],
+ R_adj:["acc","Hợp như tính từ","Hợp giống và số với danh từ mà nó bổ nghĩa.","des lettres écrites à la main"],
+ R_sujet:["acc","Hợp với CHỦ NGỮ","Être → PP hợp giống và số với chủ ngữ.","Elles sont parties · La loi a été votée"],
+ R_sujet_pron:["acc","Hợp với CHỦ NGỮ","Động từ thuần đại từ → hợp với chủ ngữ (ngoại lệ: s'arroger theo luật COD).","Elle s'est enfuie"],
+ R_sujet_pass:["acc","Hợp với CHỦ NGỮ","Nghĩa bị động → hợp với chủ ngữ.","Ces livres se sont bien vendus"],
+ R_impers:["inv","Bất biến","Động từ vô nhân xưng không có COD thật.","Les orages qu'il y a eu"],
+ R_fait:["inv","Bất biến","Fait + infinitif luôn bất biến; laissé + infinitif khuyến nghị bất biến (1990).","Elle s'est fait couper les cheveux"],
+ R_inf_acc:["acc","Hợp với COD","COD là chủ thể của nguyên mẫu.","La chanteuse que j'ai entendue chanter"],
+ R_inf_inv:["inv","Bất biến","COD là đối tượng của nguyên mẫu, không phải của PP.","La chanson que j'ai entendu chanter"],
+ R_nocod:["inv","Bất biến","Không có COD đứng trước → PP giữ nguyên.","J'ai acheté des fleurs · Ils se sont parlé · Elle s'est lavé les mains"],
+ R_en:["inv","Bất biến","« En » không gây hòa hợp.","Des pommes, j'en ai mangé"],
+ R_le:["inv","Bất biến","« le » trung tính không mang giống/số.","C'est plus facile que je ne l'avais cru"],
+ R_mesure:["inv","Bất biến","Số đo là bổ ngữ trạng ngữ, không phải COD. (Nghĩa bóng → hợp: les efforts qu'il m'a coûtés.)","Les 300 € que ce sac m'a coûté"],
+ R_implicit:["inv","Bất biến","COD thực ra là của động từ nguyên mẫu bị lược bỏ.","Tous les efforts qu'il a pu (faire)"],
+ R_cod:["acc","Hợp với COD đứng trước","Tìm danh từ mà COD thay thế (với que: tìm tiền ngữ) và hợp theo nó.","La robe que j'ai achetée · Elle s'est lavée"]
+};
+let wpath=[];
+function wiz(node){
+  const box=document.getElementById("wiz");
+  if(node==="start") wpath=[];
+  if(R[node]){
+    const [t,h,d,ex]=R[node];
+    box.innerHTML=`<div class="path">${wpath.join(" → ")}</div>
+      <div class="wres ${t}"><h4>${t==="acc"?"✓ ":"= "}${h}</h4><p style="margin:4px 0">${d}</p><p class="fr" style="margin:0">${ex}</p></div>
+      <button class="btn" id="wreset">↻ Phân tích câu khác</button>`;
+    document.getElementById("wreset").onclick=()=>wiz("start");
+    return;
+  }
+  const n=W[node];
+  box.innerHTML=`<div class="path">${wpath.length?wpath.join(" → "):"Bắt đầu"}</div><div class="wq">${n.q}</div><div class="wopts"></div>`;
+  const o=box.querySelector(".wopts");
+  n.o.forEach(([label,next])=>{
+    const b=document.createElement("button"); b.textContent=label;
+    b.onclick=()=>{wpath.push(label.split(" — ")[0].split(" (")[0]); wiz(next);};
+    o.appendChild(b);
+  });
+  if(node!=="start"){const b=document.createElement("button");b.className="btn ghost";b.textContent="↻ Bắt đầu lại";b.style.marginTop="10px";b.onclick=()=>wiz("start");box.appendChild(b);}
+}
+wiz("start");
+</script>
+</body>
+</html>

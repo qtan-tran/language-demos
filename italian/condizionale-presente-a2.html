@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Condizionale presente – A2 · Ví dụ & bài tập</title>
+<style>
+  :root{
+    --paper:#fbf8f1; --ink:#1f2a33; --muted:#5f6b74; --line:#e4ddcc;
+    --verde:#1f7a55; --verde-soft:#e3f2ea; --rosso:#b3362f; --rosso-soft:#f8e4e1;
+    --oro:#b7861c; --oro-soft:#f8efd8; --blu:#2b5d8a; --blu-soft:#e3edf6;
+    --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font:16px/1.6 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+  header{padding:40px 20px 24px;text-align:center;border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,#fff 0%,var(--paper) 100%)}
+  header .flag{display:inline-flex;height:6px;width:90px;border-radius:3px;overflow:hidden;margin-bottom:14px}
+  header .flag span{flex:1}
+  h1{margin:0;font-size:2.1rem;letter-spacing:.3px}
+  h1 em{color:var(--verde);font-style:italic}
+  header p{color:var(--muted);margin:8px auto 0;max-width:640px}
+  nav{position:sticky;top:0;z-index:10;background:rgba(251,248,241,.95);backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);display:flex;gap:4px;justify-content:center;flex-wrap:wrap;padding:8px}
+  nav a{font:600 .85rem/1 system-ui,sans-serif;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:20px}
+  nav a:hover{background:var(--oro-soft)}
+  #score{font:600 .85rem/1 system-ui,sans-serif;padding:8px 12px;border-radius:20px;background:var(--verde-soft);color:var(--verde)}
+  main{max-width:900px;margin:0 auto;padding:10px 20px 80px}
+  section{margin-top:44px}
+  h2{font-size:1.5rem;margin:0 0 6px;display:flex;align-items:baseline;gap:10px}
+  h2 .num{font:700 .8rem/1 system-ui,sans-serif;background:var(--ink);color:#fff;border-radius:50%;
+    width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;flex:none;transform:translateY(-3px)}
+  h3{margin:26px 0 8px;font-size:1.15rem}
+  .lead{color:var(--muted);margin-top:0}
+  .de{color:var(--blu);font-style:italic}
+  .it{font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:14px 0}
+  .tag{display:inline-block;font:700 .68rem/1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.6px;
+    padding:5px 8px;border-radius:5px;vertical-align:middle}
+  .tag.must{background:var(--rosso-soft);color:var(--rosso)}
+  .tag.info{background:var(--blu-soft);color:var(--blu)}
+  .note{border-left:4px solid var(--oro);background:var(--oro-soft);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0}
+  table{border-collapse:collapse;width:100%}
+  th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left}
+  th{font:600 .8rem/1.2 system-ui,sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+  .end{color:var(--verde);font-weight:700}
+  .stem-irr{color:var(--rosso);font-weight:700}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+  .chip{font:600 .85rem/1 system-ui,sans-serif;border:1px solid var(--line);background:#fff;color:var(--ink);
+    padding:8px 12px;border-radius:18px;cursor:pointer}
+  .chip:hover{border-color:var(--oro)}
+  .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .chip.irr::after{content:" •";color:var(--rosso)}
+  .chip.on.irr::after{color:#ff9d95}
+  button.btn{font:600 .85rem/1 system-ui,sans-serif;border:none;border-radius:8px;padding:9px 14px;cursor:pointer;
+    background:var(--ink);color:#fff}
+  button.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  button.btn.green{background:var(--verde)}
+  button.btn:hover{filter:brightness(1.1)}
+  .speak{border:none;background:none;cursor:pointer;font-size:1rem;padding:0 4px;opacity:.6}
+  .speak:hover{opacity:1}
+  input[type=text],textarea{font:inherit;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:#fff;color:var(--ink)}
+  input[type=text]:focus,textarea:focus{outline:2px solid var(--oro-soft);border-color:var(--oro)}
+  input.ok{border-color:var(--verde);background:var(--verde-soft)}
+  input.bad{border-color:var(--rosso);background:var(--rosso-soft)}
+  .fb{font-size:.92rem;margin-top:6px}
+  .fb.ok{color:var(--verde)} .fb.bad{color:var(--rosso)}
+  .ex-row{display:grid;grid-template-columns:1fr;gap:4px;padding:14px 0;border-bottom:1px dashed var(--line)}
+  .ex-row:last-child{border-bottom:none}
+  .func-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
+  .reveal{display:none;margin-top:6px}
+  .reveal.show{display:block}
+  .vi{color:var(--muted);font-size:.93rem}
+  .opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .opt{font:600 .9rem/1 system-ui,sans-serif;border:1px solid var(--line);background:#fff;padding:9px 14px;border-radius:8px;cursor:pointer;color:var(--ink)}
+  .opt.ok{background:var(--verde-soft);border-color:var(--verde);color:var(--verde)}
+  .opt.bad{background:var(--rosso-soft);border-color:var(--rosso);color:var(--rosso)}
+  .opt:disabled{cursor:default}
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .cmp div{padding:9px 14px;border-bottom:1px solid var(--line);background:#fff}
+  .cmp div:nth-child(odd){border-right:1px solid var(--line)}
+  .cmp .h{font:700 .8rem/1.2 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);background:var(--paper)}
+  .pitfall{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:10px 0;border-bottom:1px dashed var(--line)}
+  .pitfall:last-child{border-bottom:none}
+  .pitfall .x{font:700 .8rem system-ui;background:var(--rosso-soft);color:var(--rosso);border-radius:6px;padding:4px 8px;white-space:nowrap}
+  .small{font-size:.88rem;color:var(--muted)}
+  @media (max-width:600px){.cmp{grid-template-columns:1fr}.cmp div:nth-child(odd){border-right:none}h1{font-size:1.6rem}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="flag"><span style="background:#1f7a55"></span><span style="background:#fff;border:1px solid #ddd"></span><span style="background:#b3362f"></span></div>
+  <h1>Il <em>condizionale presente</em></h1>
+  <p>Thức điều kiện hiện tại · <span class="de">Konditional I / Konjunktiv II</span> · trình độ A2<br>
+  Mỗi ví dụ: em thử dịch trước, rồi bấm để xem bản dịch tiếng Đức. Bấm 🔊 để nghe tiếng Ý.</p>
+</header>
+
+<nav>
+  <a href="#formazione">1 · Cách chia</a>
+  <a href="#usi">2 · Cách dùng</a>
+  <a href="#tedesco">3 · So với tiếng Đức</a>
+  <a href="#trappole">4 · Lỗi hay gặp</a>
+  <a href="#esercizi">5 · Bài tập</a>
+  <span id="score">Điểm: 0 / 0</span>
+</nav>
+
+<main>
+
+<!-- ============ 1 FORMAZIONE ============ -->
+<section id="formazione">
+  <h2><span class="num">1</span>Cách chia <span class="tag must">cần thuộc</span></h2>
+  <p class="lead">Ôn lại một điều em đã biết: condizionale dùng <b>cùng gốc với futuro semplice</b> (thì tương lai đơn, <span class="de">Futur I</span>). Chỉ có đuôi là khác.</p>
+
+  <div class="card">
+    <table>
+      <tr><th></th><th>parlare</th><th>prendere</th><th>dormire</th></tr>
+      <tr><td>io</td><td>parler<span class="end">ei</span></td><td>prender<span class="end">ei</span></td><td>dormir<span class="end">ei</span></td></tr>
+      <tr><td>tu</td><td>parler<span class="end">esti</span></td><td>prender<span class="end">esti</span></td><td>dormir<span class="end">esti</span></td></tr>
+      <tr><td>lui / lei / Lei</td><td>parler<span class="end">ebbe</span></td><td>prender<span class="end">ebbe</span></td><td>dormir<span class="end">ebbe</span></td></tr>
+      <tr><td>noi</td><td>parler<span class="end">emmo</span></td><td>prender<span class="end">emmo</span></td><td>dormir<span class="end">emmo</span></td></tr>
+      <tr><td>voi</td><td>parler<span class="end">este</span></td><td>prender<span class="end">este</span></td><td>dormir<span class="end">este</span></td></tr>
+      <tr><td>loro</td><td>parler<span class="end">ebbero</span></td><td>prender<span class="end">ebbero</span></td><td>dormir<span class="end">ebbero</span></td></tr>
+    </table>
+    <p class="small" style="margin-bottom:0">Đuôi giống nhau cho cả ba nhóm: <b>-ei, -esti, -ebbe, -emmo, -este, -ebbero</b>. Động từ -are đổi <b>a → e</b>: parl<b>a</b>re → parl<b>e</b>rei.</p>
+  </div>
+
+  <h3>Bảng chia động từ</h3>
+  <p class="small">Chọn một động từ. Chấm đỏ • = gốc bất quy tắc. Bật "Tự kiểm tra" để chia trước khi xem.</p>
+  <div class="chips" id="verbChips"></div>
+  <div class="card" id="conjCard">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+      <div><span class="it" id="conjInf" style="font-size:1.2rem"></span> <span class="de" id="conjDe"></span></div>
+      <label style="font:600 .85rem system-ui;cursor:pointer"><input type="checkbox" id="quizMode"> Tự kiểm tra</label>
+    </div>
+    <p class="small" id="conjNote" style="margin:6px 0 10px"></p>
+    <table id="conjTable"></table>
+    <div id="conjCheckWrap" style="margin-top:10px;display:none">
+      <button class="btn green" id="conjCheck">Kiểm tra</button>
+      <span class="fb" id="conjFb"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 USI ============ -->
+<section id="usi">
+  <h2><span class="num">2</span>Condizionale dùng để làm gì?</h2>
+  <p class="lead">Cùng một hình thức, nhiều chức năng (giống như em đã thấy ở nhiều ngôn ngữ khác). Phiếu bài tập của em nêu năm chức năng; cô thêm một chức năng thứ sáu chỉ để đọc hiểu. Chọn một nhóm, đọc câu, <b>tự dịch trong đầu hoặc gõ ra</b>, rồi mới bấm "Xem bản dịch".</p>
+  <div class="func-tabs" id="funcTabs"></div>
+  <div class="card" id="funcIntro"></div>
+  <div class="card" id="funcExamples"></div>
+</section>
+
+<!-- ============ 3 TEDESCO ============ -->
+<section id="tedesco">
+  <h2><span class="num">3</span>Nối với tiếng Đức</h2>
+  <p class="lead">Em đã biết <span class="de">Konjunktiv II</span> rồi, nên phần này sẽ dễ. Tiếng Đức thường dùng <span class="de">würde + Infinitiv</span>; tiếng Ý chỉ cần <b>một từ</b>. Những động từ tiếng Đức có dạng riêng (<span class="de">hätte, wäre, könnte…</span>) cũng tương ứng rất gọn với tiếng Ý.</p>
+  <div class="cmp">
+    <div class="h">Italiano</div><div class="h">Deutsch</div>
+    <div><span class="it">parlerei</span></div><div class="de">ich würde sprechen</div>
+    <div><span class="it">vorrei</span></div><div class="de">ich möchte / ich hätte gern</div>
+    <div><span class="it">potrei</span></div><div class="de">ich könnte</div>
+    <div><span class="it">dovrei</span></div><div class="de">ich sollte</div>
+    <div><span class="it">sarei</span></div><div class="de">ich wäre</div>
+    <div><span class="it">avrei</span></div><div class="de">ich hätte</div>
+    <div><span class="it">saprei</span></div><div class="de">ich wüsste</div>
+    <div><span class="it">mi piacerebbe + inf.</span></div><div class="de">ich würde gern + Inf.</div>
+  </div>
+  <div class="note"><b>Mẹo:</b> chữ <span class="de">gern</span> trong tiếng Đức thường ứng với <span class="it">volentieri</span> hoặc với cấu trúc <span class="it">mi piacerebbe</span>:<br>
+  <span class="de">Ich würde gern reisen.</span> → <span class="it">Viaggerei volentieri.</span> / <span class="it">Mi piacerebbe viaggiare.</span></div>
+  <div class="note" style="border-color:var(--blu);background:var(--blu-soft)"><b>Chỉ để hiểu (B1):</b> <span class="it">dovrei</span> = <span class="de">ich sollte</span> (lời khuyên), còn <span class="it">devo</span> = <span class="de">ich muss</span>. Một chữ khác nhau mà nghĩa nhẹ hẳn đi, đúng như trong tiếng Đức.</div>
+</section>
+
+<!-- ============ 4 TRAPPOLE ============ -->
+<section id="trappole">
+  <h2><span class="num">4</span>Lỗi hay gặp <span class="tag must">cần thuộc</span></h2>
+  <div class="card">
+    <div class="pitfall"><span class="x">-emo / -emmo</span><div><span class="it">parleremo</span> (futuro: <span class="de">wir werden sprechen</span>) ≠ <span class="it">parleremmo</span> (condizionale: <span class="de">wir würden sprechen</span>). Phụ âm <b>mm</b> đôi phải đọc dài hơn. <button class="speak" data-say="parleremo. parleremmo.">🔊</button></div></div>
+    <div class="pitfall"><span class="x">-are → -er-</span><div><span class="it">parlerei</span>, không viết <s>parlarei</s>. Riêng <b>dare, fare, stare</b> vẫn giữ -a-: <span class="it">darei, farei, starei</span>.</div></div>
+    <div class="pitfall"><span class="x">-care / -gare</span><div>Thêm <b>h</b> để giữ âm cứng: cer<b>ch</b>erei, pa<b>gh</b>erei.</div></div>
+    <div class="pitfall"><span class="x">-ciare / -giare</span><div>Bỏ <b>i</b>: comin<b>c</b>erei, man<b>g</b>erei (không viết <s>mangierei</s>).</div></div>
+    <div class="pitfall"><span class="x">volere</span><div><span class="it">vorrei</span>, không có <s>volerei</s>. Tương tự <span class="it">verrei</span> (venire), <span class="it">berrei</span> (bere), <span class="it">rimarrei</span> (rimanere): gốc có <b>rr</b>.</div></div>
+    <div class="pitfall"><span class="x">-ebbe / -ebbero</span><div>Ngôi 3 có <b>bb</b> đôi: <span class="it">sarebbe, sarebbero</span>. <button class="speak" data-say="sarebbe. sarebbero.">🔊</button></div></div>
+  </div>
+</section>
+
+<!-- ============ 5 ESERCIZI ============ -->
+<section id="esercizi">
+  <h2><span class="num">5</span>Bài tập</h2>
+  <p class="lead">Cứ từ từ thôi. Sai thì đọc gợi ý rồi thử lại, mỗi lần sai cũng là một lần học.</p>
+
+  <h3>A · Điền dạng condizionale</h3>
+  <div class="card" id="exA"></div>
+
+  <h3>B · Futuro hay condizionale?</h3>
+  <p class="small">Câu nói về một kế hoạch chắc chắn hay một mong muốn, điều kiện, phép lịch sự? Hãy dựa vào ngữ cảnh.</p>
+  <div class="card" id="exB"></div>
+
+  <h3>C · Câu này dùng condizionale với chức năng gì?</h3>
+  <div class="card" id="exC"></div>
+
+  <h3>D · Dịch từ tiếng Đức sang tiếng Ý</h3>
+  <p class="small">Viết câu của em trước, rồi bấm "So sánh". Câu có thể dịch theo nhiều cách đúng; trang sẽ kiểm tra động từ ở condizionale, phần còn lại em tự so với đáp án mẫu.</p>
+  <div class="card" id="exD"></div>
+
+  <h3>E · Hội thoại: Una cena tra amici</h3>
+  <p class="small">Cùng dạng với bài 2 trong phiếu của em, nhưng là một cuộc hội thoại mới. Gõ xong cả bài rồi bấm "Kiểm tra cả bài".</p>
+  <div class="card" id="exE"></div>
+
+  <div style="text-align:center;margin-top:24px">
+    <button class="btn ghost" id="resetAll">Làm lại tất cả bài tập</button>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* ---------- speech ---------- */
+function say(t){
+  try{
+    if(!('speechSynthesis' in window)) return;
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(t); u.lang='it-IT'; u.rate=.9;
+    const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('it'));
+    if(v) u.voice=v;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('.speak');if(b) say(b.dataset.say);});
+const spk=t=>`<button class="speak" data-say="${t.replace(/"/g,'&quot;')}" title="Nghe">🔊</button>`;
+
+/* ---------- score ---------- */
+let score=0,total=0;
+const scoreEl=document.getElementById('score');
+function addScore(ok){total++; if(ok) score++; scoreEl.textContent=`Điểm: ${score} / ${total}`;}
+
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,"'").replace(/\s+/g,' ').trim();
+
+/* ---------- 1. conjugation ---------- */
+const ENDS=['ei','esti','ebbe','emmo','este','ebbero'];
+const PERS=['io','tu','lui / lei / Lei','noi','voi','loro'];
+const VERBS=[
+ {inf:'parlare',stem:'parler',de:'sprechen',note:'Quy tắc: -are → -er-.'},
+ {inf:'prendere',stem:'prender',de:'nehmen',note:'Quy tắc: bỏ -e cuối của nguyên mẫu.'},
+ {inf:'dormire',stem:'dormir',de:'schlafen',note:'Quy tắc: bỏ -e cuối của nguyên mẫu.'},
+ {inf:'preferire',stem:'preferir',de:'bevorzugen / lieber…',note:'Quy tắc: preferirei = ich hätte lieber / ich würde lieber.'},
+ {inf:'scegliere',stem:'sceglier',de:'wählen',note:'Quy tắc: bỏ -e cuối.'},
+ {inf:'uscire',stem:'uscir',de:'ausgehen',note:'Ở condizionale thì có quy tắc (khác presente: esco!).'},
+ {inf:'cercare',stem:'cercher',de:'suchen',note:'-care → -cher- (thêm h để giữ âm /k/).',sp:true},
+ {inf:'giocare',stem:'giocher',de:'spielen',note:'-care → -cher-: giocherei.',sp:true},
+ {inf:'pagare',stem:'pagher',de:'bezahlen',note:'-gare → -gher- (thêm h để giữ âm /g/).',sp:true},
+ {inf:'mangiare',stem:'manger',de:'essen',note:'-giare → -ger- (bỏ i).',sp:true},
+ {inf:'essere',stem:'sar',de:'sein',irr:true,note:'Gốc bất quy tắc sar-, giống futuro sarò.'},
+ {inf:'avere',stem:'avr',de:'haben',irr:true,note:'Gốc avr- (rơi mất e).'},
+ {inf:'fare',stem:'far',de:'machen',irr:true,note:'Giữ a: far-.'},
+ {inf:'stare',stem:'star',de:'bleiben / sein',irr:true,note:'Giữ a: star-.'},
+ {inf:'dare',stem:'dar',de:'geben',irr:true,note:'Giữ a: dar-.'},
+ {inf:'andare',stem:'andr',de:'gehen / fahren',irr:true,note:'Gốc andr- (rơi mất a).'},
+ {inf:'potere',stem:'potr',de:'können',irr:true,note:'Gốc potr-.'},
+ {inf:'dovere',stem:'dovr',de:'sollen / müssen',irr:true,note:'Gốc dovr-.'},
+ {inf:'sapere',stem:'sapr',de:'wissen',irr:true,note:'Gốc sapr-.'},
+ {inf:'vedere',stem:'vedr',de:'sehen',irr:true,note:'Gốc vedr-.'},
+ {inf:'vivere',stem:'vivr',de:'leben',irr:true,note:'Gốc vivr-.'},
+ {inf:'volere',stem:'vorr',de:'wollen',irr:true,note:'Gốc vorr- (rr đôi). Vorrei = ich möchte.'},
+ {inf:'venire',stem:'verr',de:'kommen',irr:true,note:'Gốc verr- (rr đôi).'},
+ {inf:'bere',stem:'berr',de:'trinken',irr:true,note:'Gốc berr- (rr đôi).'},
+ {inf:'rimanere',stem:'rimarr',de:'bleiben',irr:true,note:'Gốc rimarr- (rr đôi).'},
+ {inf:'tenere',stem:'terr',de:'halten',irr:true,note:'Gốc terr- (rr đôi).'},
+ {inf:'dire',stem:'dir',de:'sagen',irr:true,note:'Gốc dir- (từ dạng cổ dicere, nhưng ở đây trông như quy tắc).'}
+];
+let curVerb=VERBS[0];
+const chipsEl=document.getElementById('verbChips');
+VERBS.forEach((v,i)=>{
+  const b=document.createElement('button');
+  b.className='chip'+(v.irr?' irr':'')+(i===0?' on':'');
+  b.textContent=v.inf;
+  b.onclick=()=>{document.querySelectorAll('#verbChips .chip').forEach(c=>c.classList.remove('on'));b.classList.add('on');curVerb=v;renderConj();};
+  chipsEl.appendChild(b);
+});
+const quizMode=document.getElementById('quizMode');
+quizMode.onchange=renderConj;
+function renderConj(){
+  const v=curVerb, q=quizMode.checked;
+  document.getElementById('conjInf').textContent=v.inf;
+  document.getElementById('conjDe').textContent='· '+v.de;
+  document.getElementById('conjNote').textContent=q?'Gõ 6 dạng rồi bấm Kiểm tra.':v.note;
+  const t=document.getElementById('conjTable');
+  t.innerHTML=PERS.map((p,i)=>{
+    const form=v.stem+ENDS[i];
+    const cell=q?`<input type="text" data-ans="${form}" size="14" autocomplete="off" spellcheck="false">`
+      :`<span class="${v.irr?'stem-irr':''}">${v.stem}</span><span class="end">${ENDS[i]}</span> ${spk(form)}`;
+    return `<tr><td style="width:150px">${p}</td><td>${cell}</td></tr>`;
+  }).join('');
+  document.getElementById('conjCheckWrap').style.display=q?'block':'none';
+  document.getElementById('conjFb').textContent='';
+}
+document.getElementById('conjCheck').onclick=()=>{
+  let n=0; const ins=[...document.querySelectorAll('#conjTable input')];
+  ins.forEach(inp=>{const ok=norm(inp.value)===inp.dataset.ans;inp.classList.toggle('ok',ok);inp.classList.toggle('bad',!ok);if(ok)n++;});
+  const fb=document.getElementById('conjFb');
+  fb.className='fb '+(n===6?'ok':'bad');
+  fb.textContent=n===6?' Tuyệt! Cả 6 dạng đều đúng.':` Đúng ${n}/6. Gợi ý: ${curVerb.note}`;
+};
+renderConj();
+
+/* ---------- 2. usi ---------- */
+const FUNCS={
+ desiderio:{name:'💭 Mong muốn',title:'Ước muốn, mong muốn',
+   intro:'Nói điều mình <b>muốn</b> hoặc <b>thích</b> làm (nhưng chưa chắc làm được). Hai cấu trúc hay gặp: <span class="it">mi piacerebbe + nguyên mẫu</span> và <span class="it">động từ + volentieri</span>. Cả hai đều ứng với <span class="de">ich würde gern…</span>.',
+   ex:[
+    ['Mi piacerebbe vivere al mare.','Ich würde gern am Meer leben.','Chủ ngữ ngữ pháp của piacerebbe là "vivere al mare", nên động từ ở ngôi 3 số ít.'],
+    ["Andrei volentieri in Sicilia quest'estate.",'Ich würde diesen Sommer gern nach Sizilien fahren.','Volentieri = gern. Andare → andrei (gốc andr-).'],
+    ['Vorremmo imparare a fare la pasta fresca.','Wir würden gern lernen, frische Pasta zu machen.','Chú ý mm đôi: vorremmo (không phải vorremo).'],
+    ['Che bello! Starei qui per sempre.','Wie schön! Ich würde für immer hier bleiben.','Stare → starei (giữ a).'],
+    ['Ai bambini piacerebbero due gattini.','Die Kinder hätten gern zwei Kätzchen.','Chủ ngữ là "due gattini" (số nhiều) → piacerebbero. <i>Phần này nâng cao một chút, đọc hiểu là được.</i>']
+   ]},
+ cortesia:{name:'🙏 Lịch sự',title:'Lời yêu cầu, đề nghị lịch sự',
+   intro:'Dùng condizionale thay cho presente để câu <b>mềm và lịch sự hơn</b>, như <span class="de">könnten Sie…? / ich hätte gern…</span> trong tiếng Đức. Ở quán cà phê, ở cửa hàng, khi hỏi đường… đây là cách nói thường gặp nhất.',
+   ex:[
+    ['Vorrei un cappuccino, per favore.','Ich hätte gern einen Cappuccino, bitte.','Nói "voglio" thì nghe như đòi hỏi; "vorrei" mới là cách gọi món bình thường.'],
+    ['Potrebbe ripetere, per favore?','Könnten Sie das bitte wiederholen?','"Lei" (ngôi lịch sự) → ngôi 3 số ít: potrebbe.'],
+    ['Mi daresti una mano?','Könntest du mir kurz helfen?','"Dare una mano" = giúp một tay. Nghĩa đen là "Würdest du mir eine Hand geben?"'],
+    ['Avrebbe un tavolo per due?','Hätten Sie einen Tisch für zwei?','Avere → avrebbe: tương ứng gần như từng chữ với "hätten".'],
+    ['Le dispiacerebbe chiudere la finestra?','Würde es Ihnen etwas ausmachen, das Fenster zu schließen?','Dispiacere chia giống piacere: "Le" là người được hỏi.']
+   ]},
+ consiglio:{name:'💡 Lời khuyên',title:'Khuyên, gợi ý',
+   intro:'Đưa ra lời khuyên một cách nhẹ nhàng: <span class="it">dovresti…</span> (<span class="de">du solltest…</span>), <span class="it">al posto tuo… / io, al tuo posto…</span> (<span class="de">an deiner Stelle würde ich…</span>), <span class="it">sarebbe meglio…</span> (<span class="de">es wäre besser…</span>).',
+   ex:[
+    ['Dovresti bere più acqua.','Du solltest mehr Wasser trinken.','Dovere ở condizionale = "sollte", nhẹ hơn devi (= musst).'],
+    ['Al posto tuo, prenderei il treno.','An deiner Stelle würde ich den Zug nehmen.','"Al posto tuo" là cụm cố định, nên thuộc nguyên cụm.'],
+    ['Potreste chiedere a Marco.','Ihr könntet Marco fragen.','Potere ở condizionale = gợi ý một khả năng.'],
+    ['Sarebbe meglio partire presto.','Es wäre besser, früh loszufahren.','Sarebbe meglio + nguyên mẫu: không cần "di".'],
+    ['Non dovreste lavorare così tanto.','Ihr solltet nicht so viel arbeiten.','Phủ định: chỉ cần đặt "non" trước động từ.']
+   ]},
+ preferenza:{name:'⚖️ Sở thích',title:'Nói điều mình thích hơn',
+   intro:'Khi chọn giữa hai thứ, người Ý dùng <span class="it">preferirei</span> (<span class="de">ich würde lieber… / ich hätte lieber…</span>) để câu nói nhẹ nhàng hơn so với <span class="it">preferisco</span>. Preferire chia theo nhóm -ire có quy tắc: <span class="it">preferirei, preferiresti, preferirebbe…</span>',
+   ex:[
+    ['Preferirei il tè, grazie.','Ich hätte lieber Tee, danke.','Câu mẫu trong phiếu bài tập của em. "Lieber" là chữ then chốt trong tiếng Đức.'],
+    ['Preferiresti andare al mare o in montagna?','Würdest du lieber ans Meer oder in die Berge fahren?','Câu hỏi lựa chọn: o = oder.'],
+    ['Io preferirei restare a casa stasera.','Ich würde heute Abend lieber zu Hause bleiben.','So với "preferisco restare": "preferirei" nghe mềm hơn.'],
+    ['I miei amici preferirebbero mangiare fuori.','Meine Freunde würden lieber auswärts essen.','Loro → -ebbero: preferirebbero.'],
+    ['Preferiremmo un tavolo vicino alla finestra.','Wir hätten lieber einen Tisch am Fenster.','Vừa thể hiện sở thích vừa là lời đề nghị lịch sự ở nhà hàng.']
+   ]},
+ ipotesi:{name:'🔮 Giả định',title:'Tình huống giả định',
+   intro:'Nói điều <b>sẽ xảy ra nếu</b>… Trong phiếu bài tập em sẽ gặp mẫu <span class="it">Se avessi più tempo, viaggerei</span>. Ở A2, em chỉ cần học thuộc vế <span class="it">se…</span> như <b>một cụm cố định</b> (<span class="it">se avessi, se fosse, se facesse bel tempo, se vincessi…</span>). <b>Condizionale nằm ở vế chính</b>, và đó là phần em phải tự chia. Dạng <span class="it">avessi, facesse</span> (congiuntivo imperfetto) sẽ học kỹ ở B1. Điều kiện cũng có thể <b>ngầm hiểu</b> trong một cụm như <span class="it">con…, senza…</span>.',
+   ex:[
+    ['Se avessi più tempo, viaggerei.','Wenn ich mehr Zeit hätte, würde ich reisen.','Hai ngôn ngữ ăn khớp từng vế: se avessi ↔ wenn ich hätte; viaggerei ↔ würde ich reisen.'],
+    ['Se facesse bel tempo, andremmo in spiaggia.','Wenn das Wetter schön wäre, würden wir an den Strand gehen.','Vế chính: andare → andremmo (mm đôi).'],
+    ['Se fossi in te, parlerei con lui.','Wenn ich du wäre, würde ich mit ihm sprechen.','"Se fossi in te" ≈ "al posto tuo": vừa giả định vừa là lời khuyên.'],
+    ["Con un po' più di tempo, leggerei di più.",'Mit etwas mehr Zeit würde ich mehr lesen.','Không có "se": cụm "con un po\' più di tempo" đã thay cho cả một mệnh đề "nếu".'],
+    ['Senza di te, non saprei cosa fare.','Ohne dich wüsste ich nicht, was ich tun sollte.','Saprei ↔ wüsste: cả hai ngôn ngữ đều có dạng riêng cho "biết".'],
+    ["Con la macchina arriveremmo in mezz'ora.",'Mit dem Auto wären wir in einer halben Stunde da.','Arrivare → arriveremmo. Tiếng Đức tự nhiên hơn khi dùng "wären … da".']
+   ]},
+ notizia:{name:'📰 Tin chưa xác nhận',title:'Tin chưa được xác nhận (chỉ để hiểu)',
+   intro:'<span class="tag info">chỉ để hiểu · B1</span> Báo chí dùng condizionale để đưa tin <b>chưa được xác nhận</b>. Tiếng Đức dùng <span class="de">sollen</span> hoặc <span class="de">angeblich</span>. Em chỉ cần nhận ra khi đọc, chưa cần tự dùng.',
+   ex:[
+    ['Secondo i giornali, il ministro sarebbe in vacanza.','Laut den Zeitungen soll der Minister im Urlaub sein.','Nhà báo không khẳng định, chỉ thuật lại.'],
+    ['Il ladro avrebbe circa trent\'anni.','Der Dieb soll etwa dreißig Jahre alt sein.','Người ta nói vậy, chưa chắc chắn.']
+   ]}
+};
+let curFunc='desiderio';
+const tabsEl=document.getElementById('funcTabs');
+Object.entries(FUNCS).forEach(([k,f])=>{
+  const b=document.createElement('button');b.className='chip'+(k===curFunc?' on':'');b.textContent=f.name;
+  b.onclick=()=>{document.querySelectorAll('#funcTabs .chip').forEach(c=>c.classList.remove('on'));b.classList.add('on');curFunc=k;renderFunc();};
+  tabsEl.appendChild(b);
+});
+function renderFunc(){
+  const f=FUNCS[curFunc];
+  document.getElementById('funcIntro').innerHTML=`<h3 style="margin-top:0">${f.title}</h3><p style="margin-bottom:0">${f.intro}</p>`;
+  document.getElementById('funcExamples').innerHTML=f.ex.map((e,i)=>`
+    <div class="ex-row">
+      <div><span class="it" style="font-size:1.08rem">${e[0]}</span> ${spk(e[0])}</div>
+      <div><input type="text" placeholder="Bản dịch của em (tiếng Đức hoặc tiếng Việt)…" style="width:100%;font-size:.92rem"></div>
+      <div><button class="btn ghost" data-rv="${i}">Xem bản dịch</button></div>
+      <div class="reveal" id="rv-${curFunc}-${i}">
+        <div class="de">🇩🇪 ${e[1]}</div>
+        <div class="vi">✎ ${e[2]}</div>
+      </div>
+    </div>`).join('');
+  document.querySelectorAll('#funcExamples [data-rv]').forEach(b=>b.onclick=()=>{
+    const r=document.getElementById(`rv-${curFunc}-${b.dataset.rv}`);r.classList.toggle('show');
+    b.textContent=r.classList.contains('show')?'Ẩn bản dịch':'Xem bản dịch';
+  });
+}
+renderFunc();
+
+/* ---------- 5A fill ---------- */
+const A=[
+ ['___ un bicchiere d\'acqua, per favore.','io, volere','Vorrei','Ich hätte gern ein Glas Wasser, bitte.','volere → gốc vorr-'],
+ ['Scusi, ___ dirmi che ore sono?','Lei, potere','potrebbe','Entschuldigung, könnten Sie mir sagen, wie spät es ist?','Lei = ngôi 3 số ít; potere → potr-'],
+ ['Ragazzi, ___ studiare di più.','voi, dovere','dovreste','Leute, ihr solltet mehr lernen.','dovere → dovr-; voi → -este'],
+ ['Noi ___ volentieri a Venezia.','andare','andremmo','Wir würden gern nach Venedig fahren.','andare → andr-; noi → -emmo (mm đôi!)'],
+ ['Mi ___ imparare il russo.','piacere','piacerebbe','Ich würde gern Russisch lernen.','Chủ ngữ là "imparare il russo" → ngôi 3 số ít'],
+ ['E tu, cosa ___ al posto mio?','fare','faresti','Und du, was würdest du an meiner Stelle tun?','fare giữ a: far-'],
+ ['I miei genitori ___ volentieri alla festa.','venire','verrebbero','Meine Eltern würden gern zum Fest kommen.','venire → verr-; loro → -ebbero'],
+ ['Al tuo posto, io ___ un altro lavoro.','cercare','cercherei','An deiner Stelle würde ich eine andere Arbeit suchen.','-care → -cher-'],
+ ['___ bello passare il Natale in montagna.','essere','Sarebbe','Es wäre schön, Weihnachten in den Bergen zu verbringen.','essere → sar-; chủ ngữ ngầm là "passare il Natale…"'],
+ ['Non ___ cosa rispondere.','io, sapere','saprei','Ich wüsste nicht, was ich antworten soll.','sapere → sapr-'],
+ ['___ una pizza con me stasera?','tu, mangiare','Mangeresti','Würdest du heute Abend mit mir eine Pizza essen?','-giare → -ger- (bỏ i)'],
+ ['Voi ___ qualcosa?','bere','berreste','Möchtet ihr etwas trinken?','bere → berr-']
+];
+function buildA(){
+  const el=document.getElementById('exA');
+  el.innerHTML=A.map((q,i)=>{
+    const [pre,post]=q[0].split('___');
+    return `<div class="ex-row" data-i="${i}">
+      <div>${i+1}. ${pre}<input type="text" size="12" autocomplete="off" spellcheck="false" data-a="${i}"> <span class="small">(${q[1]})</span>${post}</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn green" data-ck="${i}">Kiểm tra</button><button class="btn ghost" data-hint="${i}">Gợi ý</button></div>
+      <div class="fb" id="fbA${i}"></div>
+    </div>`;}).join('');
+  el.querySelectorAll('[data-ck]').forEach(b=>b.onclick=()=>checkA(+b.dataset.ck));
+  el.querySelectorAll('input[data-a]').forEach(inp=>inp.addEventListener('keydown',e=>{if(e.key==='Enter')checkA(+inp.dataset.a);}));
+  el.querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{const fb=document.getElementById('fbA'+b.dataset.hint);fb.className='fb';fb.innerHTML='💡 '+A[+b.dataset.hint][4];});
+}
+const doneA={};
+function checkA(i){
+  const q=A[i],inp=document.querySelector(`input[data-a="${i}"]`),fb=document.getElementById('fbA'+i);
+  if(!inp.value.trim()) return;
+  const ok=norm(inp.value)===norm(q[2]);
+  inp.classList.toggle('ok',ok);inp.classList.toggle('bad',!ok);
+  if(!(i in doneA)){doneA[i]=ok;addScore(ok);}
+  const full=q[0].replace('___',q[2]);
+  fb.className='fb '+(ok?'ok':'bad');
+  fb.innerHTML=ok?`✓ Đúng rồi! ${spk(full)} <span class="de">${q[3]}</span>`
+    :`✗ Chưa đúng. Gợi ý: ${q[4]}. Em thử lại nhé. <button class="btn ghost" style="padding:4px 8px" onclick="this.parentNode.innerHTML='Đáp án: <b>${q[2]}</b> · <span class=\\'de\\'>${q[3].replace(/'/g,"\\'")}</span>'">Xem đáp án</button>`;
+}
+buildA();
+
+/* ---------- 5B futuro vs cond ---------- */
+const B=[
+ ['Domani ___ a Roma: ho già il biglietto.',['andrò','andrei'],0,'Đã có vé → kế hoạch chắc chắn → futuro.','Morgen fahre ich nach Rom: Ich habe schon die Fahrkarte.'],
+ ['___ a Roma, ma purtroppo non ho tempo.',['Andrò','Andrei'],1,'"Nhưng tiếc là không có thời gian" → chỉ là mong muốn → condizionale.','Ich würde nach Rom fahren, aber leider habe ich keine Zeit.'],
+ ['Noi ___ volentieri, ma siamo stanchi.',['verremo','verremmo'],1,'Muốn đến nhưng mệt → condizionale, với mm đôi.','Wir würden gern kommen, aber wir sind müde.'],
+ ['Stasera ___ la pizza: ho già comprato tutto.',['faremo','faremmo'],0,'Đã mua đồ xong → chắc chắn → futuro.','Heute Abend machen wir Pizza: Ich habe schon alles gekauft.'],
+ ['Buongiorno, ___ un caffè, per favore.',['vorrò','vorrei'],1,'Gọi món lịch sự → vorrei.','Guten Tag, ich hätte gern einen Kaffee, bitte.'],
+ ["L'anno prossimo ___ in Germania: ho trovato lavoro a Monaco.",['vivrò','vivrei'],0,'Đã tìm được việc → sự thật trong tương lai → futuro.','Nächstes Jahr werde ich in Deutschland leben: Ich habe in München Arbeit gefunden.'],
+ ['Se avessi un giardino, ___ i pomodori.',['pianterò','pianterei'],1,'"Se avessi" là cụm giả định → vế chính ở condizionale.','Wenn ich einen Garten hätte, würde ich Tomaten pflanzen.'],
+ ['Con più soldi, ___ una casa al mare.',['comprerò','comprerei'],1,'"Con più soldi" = nếu có thêm tiền → giả định → condizionale.','Mit mehr Geld würde ich ein Haus am Meer kaufen.']
+];
+function buildMC(elId,data,render){
+  const el=document.getElementById(elId);
+  el.innerHTML=data.map((q,i)=>`<div class="ex-row">
+     <div>${i+1}. ${render(q)}</div>
+     <div class="opts">${q[1].map((o,j)=>`<button class="opt" data-q="${i}" data-o="${j}">${o}</button>`).join('')}</div>
+     <div class="fb" id="fb${elId}${i}"></div></div>`).join('');
+  el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.q,j=+b.dataset.o,q=data[i],ok=j===q[2];
+    const btns=el.querySelectorAll(`.opt[data-q="${i}"]`);
+    btns.forEach(x=>x.disabled=true);
+    b.classList.add(ok?'ok':'bad'); if(!ok) btns[q[2]].classList.add('ok');
+    addScore(ok);
+    const fb=document.getElementById(`fb${elId}${i}`);
+    fb.className='fb '+(ok?'ok':'bad');
+    fb.innerHTML=(ok?'✓ ':'✗ ')+q[3]+(q[4]?` <br><span class="de">${q[4]}</span>`:'');
+  });
+}
+buildMC('exB',B,q=>q[0].replace('___','<b>_____</b>')+' '+spk(q[0].replace('___',q[1][q[2]])));
+
+/* ---------- 5C function ---------- */
+const FN=['lịch sự','mong muốn','lời khuyên','sở thích','giả định'];
+const C=[
+ ['Potresti spegnere la luce?',FN,0,'Lời nhờ lịch sự: <span class="de">Könntest du das Licht ausmachen?</span>'],
+ ["Dovreste riposarvi un po'.",FN,2,'Lời khuyên với dovere: <span class="de">Ihr solltet euch ein bisschen ausruhen.</span>'],
+ ["Mi piacerebbe tanto vedere l'aurora boreale.",FN,1,'Mong muốn: <span class="de">Ich würde so gern das Polarlicht sehen.</span>'],
+ ['Con la bici arriverei in dieci minuti.',FN,4,'"Con la bici" = nếu đi xe đạp → giả định: <span class="de">Mit dem Fahrrad wäre ich in zehn Minuten da.</span>'],
+ ['Preferirei un posto vicino al finestrino.',FN,3,'Sở thích với preferire: <span class="de">Ich hätte lieber einen Fensterplatz.</span>'],
+ ['Se fosse più vicino, verrei a piedi.',FN,4,'Cụm "se fosse" → giả định: <span class="de">Wenn es näher wäre, würde ich zu Fuß kommen.</span>'],
+ ['Al tuo posto, non comprerei quella casa.',FN,2,'"Al tuo posto" là dấu hiệu rõ của lời khuyên: <span class="de">An deiner Stelle würde ich das Haus nicht kaufen.</span>'],
+ ['Scusi, saprebbe dov\'è la stazione?',FN,0,'Hỏi đường lịch sự với người lạ: <span class="de">Entschuldigung, wüssten Sie, wo der Bahnhof ist?</span>'],
+ ['Senza internet, non potrei lavorare.',FN,4,'"Senza internet" = nếu không có internet → giả định: <span class="de">Ohne Internet könnte ich nicht arbeiten.</span>']
+];
+buildMC('exC',C,q=>`<span class="it">${q[0]}</span> ${spk(q[0])}`);
+
+/* ---------- 5D translate ---------- */
+const D=[
+ ['Könnten Sie mir bitte helfen?',['Potrebbe aiutarmi, per favore?','Mi potrebbe aiutare, per favore?'],['potrebbe'],'Ngôi lịch sự Lei → potrebbe. Đại từ "mi" có thể đứng trước potrebbe hoặc gắn vào sau aiutare.'],
+ ['Ich würde gern in Italien wohnen.',['Mi piacerebbe vivere in Italia.','Abiterei volentieri in Italia.'],['piacerebbe','vivrei','abiterei'],'"gern" → mi piacerebbe + nguyên mẫu, hoặc động từ + volentieri.'],
+ ['Du solltest weniger arbeiten.',['Dovresti lavorare di meno.','Dovresti lavorare meno.'],['dovresti'],'sollte → dovere ở condizionale.'],
+ ['An deiner Stelle würde ich nichts sagen.',['Al posto tuo non direi niente.','Al tuo posto non direi nulla.'],['direi'],'Tiếng Ý cần "non" + "niente" (phủ định kép), khác tiếng Đức.'],
+ ['Wir hätten gern die Rechnung, bitte.',['Vorremmo il conto, per favore.'],['vorremmo'],'"Rechnung" ở nhà hàng = il conto. Nhớ mm đôi.'],
+ ['Es wäre schön, zusammen zu reisen.',['Sarebbe bello viaggiare insieme.'],['sarebbe'],'Sarebbe bello + nguyên mẫu, không cần "di" (khác với "zu" tiếng Đức).']
+];
+function buildD(){
+  const el=document.getElementById('exD');
+  el.innerHTML=D.map((q,i)=>`<div class="ex-row">
+    <div>${i+1}. <span class="de" style="font-size:1.05rem">${q[0]}</span></div>
+    <div><textarea rows="2" style="width:100%" data-d="${i}" placeholder="Viết câu tiếng Ý của em…" spellcheck="false"></textarea></div>
+    <div><button class="btn green" data-dc="${i}">So sánh</button></div>
+    <div class="fb" id="fbD${i}"></div></div>`).join('');
+  el.querySelectorAll('[data-dc]').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.dc,q=D[i],val=norm(el.querySelector(`[data-d="${i}"]`).value);
+    if(!val) return;
+    const hit=q[2].some(k=>val.includes(k));
+    const fb=document.getElementById('fbD'+i);
+    if(!b.dataset.done){addScore(hit);b.dataset.done=1;}
+    fb.className='fb '+(hit?'ok':'bad');
+    fb.innerHTML=(hit?'✓ Động từ condizionale đã đúng. Giờ em so phần còn lại với câu mẫu nhé:':'✗ Chưa thấy động từ ở condizionale mà câu này cần. Em xem câu mẫu:')+
+      '<br>'+q[1].map(s=>`<span class="it">${s}</span> ${spk(s)}`).join('<br>')+
+      `<br><span class="vi">✎ ${q[3]}</span>`;
+  });
+}
+buildD();
+
+
+/* ---------- 5E dialogue ---------- */
+const E=[
+ ['Sara','Stasera ___ cucinare qualcosa di speciale.','io, volere','vorrei','Heute Abend würde ich gern etwas Besonderes kochen.'],
+ ['Sara','Tu cosa ___ volentieri?','mangiare','mangeresti','Was würdest du gern essen?'],
+ ['Paolo','Mi ___ un risotto ai funghi.','piacere','piacerebbe','Ich hätte gern ein Pilzrisotto.'],
+ ['Sara','Buona idea! Ma ___ comprare i funghi.','noi, dovere','dovremmo','Gute Idee! Aber wir müssten Pilze kaufen.'],
+ ['Paolo','Io ___ andare al mercato dopo il lavoro.','potere','potrei','Ich könnte nach der Arbeit auf den Markt gehen.'],
+ ['Sara','Perfetto! E ___ un vino rosso o bianco?','tu, preferire','preferiresti','Perfekt! Und hättest du lieber einen Rot- oder einen Weißwein?'],
+ ['Paolo','Io ___ un bianco leggero.','scegliere','sceglierei','Ich würde einen leichten Weißen wählen.'],
+ ['Sara','Se avessimo più tempo, ___ anche un dolce.','noi, fare','faremmo','Wenn wir mehr Zeit hätten, würden wir auch einen Nachtisch machen.'],
+ ['Paolo','Al posto tuo, io ___ un tiramisù in pasticceria!','comprare','comprerei','An deiner Stelle würde ich ein Tiramisu in der Konditorei kaufen!'],
+ ['Sara','Ah, sì! E ___ bello invitare anche i vicini.','essere','sarebbe','Ach ja! Und es wäre schön, auch die Nachbarn einzuladen.'],
+ ['Paolo','Loro ___ sicuramente volentieri.','venire','verrebbero','Sie würden sicher gern kommen.']
+];
+function buildE(){
+  const el=document.getElementById('exE');
+  el.innerHTML=E.map((q,i)=>{const [pre,post]=q[1].split('___');
+    return `<div class="ex-row"><div><b>${q[0]}:</b> ${pre}<input type="text" size="12" autocomplete="off" spellcheck="false" data-e="${i}"> <span class="small">(${q[2]})</span>${post}</div>
+      <div class="fb" id="fbE${i}"></div></div>`;}).join('')+
+    `<div style="margin-top:12px"><button class="btn green" id="ckE">Kiểm tra cả bài</button> <span class="fb" id="fbEall"></span></div>`;
+  let counted=false;
+  document.getElementById('ckE').onclick=()=>{
+    let n=0;
+    E.forEach((q,i)=>{const inp=el.querySelector(`[data-e="${i}"]`),ok=norm(inp.value)===q[3],fb=document.getElementById('fbE'+i);
+      inp.classList.toggle('ok',ok);inp.classList.toggle('bad',!ok);if(ok)n++;
+      const full=q[1].replace('___',q[3]);
+      fb.className='fb '+(ok?'ok':'bad');
+      fb.innerHTML=ok?`✓ ${spk(full)} <span class="de">${q[4]}</span>`:(inp.value.trim()?'✗ Xem lại gốc động từ và đuôi theo ngôi nhé.':'');
+      if(!counted) addScore(ok);});
+    counted=true;
+    const f=document.getElementById('fbEall');f.className='fb '+(n===E.length?'ok':'bad');
+    f.textContent=n===E.length?' Bravissima! Cả bài đều đúng.':` Đúng ${n}/${E.length}. Sửa những ô đỏ rồi bấm lại nhé (điểm tính theo lần đầu).`;
+  };
+}
+buildE();
+
+document.getElementById('resetAll').onclick=()=>{
+  score=0;total=0;scoreEl.textContent='Điểm: 0 / 0';
+  for(const k in doneA) delete doneA[k];
+  buildA();buildMC('exB',B,q=>q[0].replace('___','<b>_____</b>')+' '+spk(q[0].replace('___',q[1][q[2]])));
+  buildMC('exC',C,q=>`<span class="it">${q[0]}</span> ${spk(q[0])}`);buildD();buildE();
+  document.getElementById('exA').scrollIntoView({behavior:'smooth'});
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adverbialsätze – Mệnh đề trạng ngữ tiếng Đức</title>
+<style>
+:root{--bg:#faf8f4;--card:#fff;--ink:#1f2328;--muted:#5d6670;--line:#e4dfd6;--accent:#b5472f;--accent2:#2f6db5;--ok:#2e7d4f;--bad:#c0392b;
+--k:#f9d9cf;--f:#d9ecd9;--z:#e6dcf5;--s:#fde7b0;--c:#d6e6fb;--m:#f6d6e8;--t:#d5efef}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+header{background:#1f2328;color:#fff;padding:30px 20px 22px}
+header .wrap,main,nav .wrap{max-width:1000px;margin:auto}
+header h1{margin:0 0 6px;font:600 28px Georgia,serif}
+header p{margin:0;color:#cfd4da}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;overflow-x:auto;padding:0 10px}
+nav a{padding:11px 10px;color:var(--muted);text-decoration:none;white-space:nowrap;font-size:14px;border-bottom:3px solid transparent}
+nav a:hover{color:var(--ink);border-color:var(--accent)}
+main{padding:18px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin:18px 0}
+h2{font:600 23px Georgia,serif;margin:0 0 4px}
+h2 .q{font:italic 400 16px Georgia,serif;color:var(--muted);margin-left:8px}
+h3{margin:18px 0 8px;font-size:17px}
+.tag{display:inline-block;padding:1px 9px;border-radius:20px;font-size:13px;font-weight:600;margin-right:6px}
+.cj{font-weight:700;color:var(--accent)}
+.vb{font-weight:700;color:var(--accent2);text-decoration:underline;text-underline-offset:3px}
+.note{background:#f4f1ea;border-left:4px solid var(--accent);padding:10px 14px;border-radius:6px;margin:12px 0}
+.tip{background:#eef5ff;border-left:4px solid var(--accent2);padding:10px 14px;border-radius:6px;margin:12px 0}
+.warn{background:#fff4e5;border-left:4px solid #e08a00;padding:10px 14px;border-radius:6px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f4f1ea;font-weight:600}
+.tblwrap{overflow-x:auto}
+td small,.mini{color:var(--muted);font-size:14px}
+.order{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 2px}
+.order span{padding:4px 9px;border-radius:6px;background:#eee;font-size:14px}
+.order .p0{background:#e3e3e3;font-style:italic}.order .p1{background:var(--s)}.order .v{background:var(--c);font-weight:700}.order .end{background:var(--k);font-weight:700}
+.quiz{margin-top:14px;border-top:2px dashed var(--line);padding-top:10px}
+.qi{padding:10px 0;border-bottom:1px dashed var(--line)}
+.qi .s{font-size:16.5px}
+.qi .s b.gap{display:inline-block;min-width:70px;border-bottom:2px solid var(--muted);text-align:center;color:var(--accent)}
+.opts{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.btn,.opts button{border:1px solid var(--line);background:#fff;padding:6px 13px;border-radius:8px;cursor:pointer;font:inherit;font-size:14.5px}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.opts button.ok{background:#e7f5ec;border-color:var(--ok)}.opts button.bad{background:#fbeaea;border-color:var(--bad)}
+.fb{font-size:14px;margin-top:2px}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.score{font-weight:700;margin-left:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.box{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.box h4{margin:0 0 6px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.chips button{border:1px solid #bbb;background:#fff;border-radius:16px;padding:4px 12px;cursor:pointer;font:inherit}
+.built{min-height:34px;padding:4px 8px;border:1px dashed #bbb;border-radius:8px;background:#fcfcfc;margin:4px 0}
+.reveal{display:none;margin-top:6px;padding:8px 12px;background:#e7f5ec;border-radius:8px}
+.reveal.show{display:block}
+textarea{width:100%;font:inherit;padding:6px 8px;border-radius:8px;border:1px solid #bbb;min-height:44px}
+details{margin:8px 0}summary{cursor:pointer;font-weight:600}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>§13 Adverbialsätze: mệnh đề trạng ngữ</h1>
+<p>Mệnh đề trạng ngữ trả lời các câu hỏi <i>vì sao, để làm gì, mặc dù gì, kết quả ra sao, với điều kiện gì, bằng cách nào, khi nào</i>. Mỗi nghĩa có thể nói bằng ba cách: một <b>mệnh đề phụ</b>, một <b>trạng từ nối</b> hoặc một <b>giới từ</b>.</p>
+</div></header>
+<nav><div class="wrap">
+<a href="#ueb">I Übersicht</a><a href="#kausal">II Kausal</a><a href="#final">III Final</a><a href="#konz">IV Konzessiv</a>
+<a href="#kons">V Konsekutiv</a><a href="#kond">VI Konditional</a><a href="#modal">VII Modal</a><a href="#temp">VIII Temporal</a>
+<a href="#ges">IX Gesamtübungen</a><a href="#merk">Mẹo nhớ</a>
+</div></nav>
+<main>
+
+<section id="ueb">
+<h2>I. Übersicht: tổng quan</h2>
+<p>Chào em! Chương này nhiều từ nối, nhưng thật ra chỉ có <b>hai câu hỏi</b> cần trả lời mỗi lần gặp: <b>(1) quan hệ nghĩa là gì?</b> và <b>(2) từ nối này kéo theo trật tự từ nào?</b></p>
+
+<h3>1. Ba trật tự từ: thứ quan trọng nhất của chương</h3>
+<div class="tblwrap"><table>
+<tr><th>Loại từ nối</th><th>Vị trí động từ</th><th>Ví dụ</th></tr>
+<tr><td><b>Liên từ phụ thuộc</b> (Subjunktion)<br><small>weil, obwohl, damit, wenn, nachdem…</small></td><td>Động từ chia <b>đứng cuối</b> mệnh đề</td>
+<td><div class="order"><span>…,</span><span class="p1">weil</span><span>ich</span><span>heute</span><span class="end">krank bin</span></div></td></tr>
+<tr><td><b>Trạng từ nối</b> (Konnektor / Adverb)<br><small>deshalb, trotzdem, folglich, sonst, danach…</small></td><td>Chiếm <b>vị trí 1</b>, động từ ở <b>vị trí 2</b> (đảo chủ ngữ)</td>
+<td><div class="order"><span>…;</span><span class="p1">deshalb</span><span class="v">bleibe</span><span>ich</span><span>zu Hause</span></div></td></tr>
+<tr><td><b>Liên từ đẳng lập</b> (Konjunktion, "vị trí 0")<br><small>und, aber, oder, denn, sondern, doch</small></td><td>Không chiếm vị trí, sau nó là <b>trật tự bình thường</b></td>
+<td><div class="order"><span>…,</span><span class="p0">denn</span><span>ich</span><span class="v">bin</span><span>krank</span></div></td></tr>
+</table></div>
+<div class="note"><b>Mệnh đề phụ đứng đầu câu</b> thì cả mệnh đề phụ chiếm vị trí 1, nên động từ chính đứng ngay sau dấu phẩy: <i>Weil ich krank <span class="vb">bin</span>, <span class="vb">bleibe</span> ich zu Hause.</i> Em có thể nhớ là "động từ, phẩy, động từ".</div>
+
+<h3>2. Bảng tổng hợp bảy loại</h3>
+<div class="tblwrap"><table>
+<tr><th>Loại</th><th>Câu hỏi</th><th>Mệnh đề phụ (động từ cuối)</th><th>Trạng từ nối (V2)</th><th>Giới từ + danh từ</th></tr>
+<tr style="background:var(--k)"><td><b>Kausal</b> (nguyên nhân)</td><td>Warum?</td><td>weil, da, zumal</td><td>deshalb, deswegen, daher, darum; nämlich; <i>denn</i> (vị trí 0)</td><td>wegen, aufgrund (+G), aus, vor (+D), dank</td></tr>
+<tr style="background:var(--f)"><td><b>Final</b> (mục đích)</td><td>Wozu?</td><td>damit; um … zu</td><td>dazu, dafür</td><td>zu (+D), für (+A), zwecks (+G)</td></tr>
+<tr style="background:var(--z)"><td><b>Konzessiv</b> (nhượng bộ)</td><td>Trotz welchen Umstands?</td><td>obwohl, obgleich, wenngleich; auch wenn</td><td>trotzdem, dennoch; zwar … aber</td><td>trotz (+G)</td></tr>
+<tr style="background:var(--s)"><td><b>Konsekutiv</b> (hệ quả)</td><td>Mit welcher Folge?</td><td>sodass, so … dass; zu …, als dass</td><td>folglich, also, infolgedessen</td><td>infolge (+G)</td></tr>
+<tr style="background:var(--c)"><td><b>Konditional</b> (điều kiện)</td><td>Unter welcher Bedingung?</td><td>wenn, falls, sofern; động từ đầu câu</td><td>sonst, andernfalls; dann</td><td>bei (+D), im Falle (+G), ohne (+A)</td></tr>
+<tr style="background:var(--m)"><td><b>Modal</b> (cách thức)</td><td>Wie? Auf welche Weise?</td><td>indem, dadurch dass, ohne dass/zu, (an)statt dass/zu, als ob, je … desto</td><td>dadurch, so, stattdessen</td><td>durch (+A), mit (+D), ohne (+A), statt (+G)</td></tr>
+<tr style="background:var(--t)"><td><b>Temporal</b> (thời gian)</td><td>Wann? Seit wann? Wie lange?</td><td>als, wenn, während, nachdem, bevor, seit(dem), bis, sobald, solange</td><td>danach, vorher, inzwischen, seitdem</td><td>bei, nach, vor, seit, während, bis zu</td></tr>
+</table></div>
+<div class="tip">Học viên ở trình độ B2/C1 thường phải chuyển qua lại giữa <b>mệnh đề phụ</b> và <b>cụm giới từ</b> (Nominalisierung, trong sách Đức gọi là <i>Nominal- und Verbalstil</i>). Vì thế mỗi phần dưới đây đều có một câu viết theo cả ba cách.</div>
+</section>
+
+<!-- ===== Sections generated by JS ===== -->
+<div id="secs"></div>
+
+<section id="ges">
+<h2>IX. Gesamtübungen: bài tập tổng hợp</h2>
+
+<h3>A. Câu này thuộc loại mệnh đề nào?</h3>
+<div id="qType"></div>
+
+<h3>B. Xếp từ cho đúng trật tự</h3>
+<p class="mini">Bấm vào từng từ theo đúng thứ tự. Bấm vào ô kết quả để xóa làm lại.</p>
+<div id="builder"></div>
+
+<h3>C. Chuyển cụm giới từ thành mệnh đề phụ (và ngược lại)</h3>
+<p class="mini">Em tự viết vào ô, rồi bấm "Xem đáp án mẫu" để so sánh. Thường có nhiều cách viết đúng.</p>
+<div id="transf"></div>
+</section>
+
+<section id="merk">
+<h2>Mẹo nhớ và lỗi hay gặp</h2>
+<div class="grid">
+<div class="box"><h4>🧭 Bảy câu hỏi W</h4>Warum → Kausal · Wozu → Final · Trotz wessen → Konzessiv · Mit welcher Folge → Konsekutiv · Unter welcher Bedingung → Konditional · Wie → Modal · Wann → Temporal.</div>
+<div class="box"><h4>🕰️ als hay wenn?</h4><b>„Als war einmal, wenn ist immer."</b><br>als: một lần trong quá khứ. wenn: lặp lại (immer/jedes Mal), hoặc ở hiện tại/tương lai.</div>
+<div class="box"><h4>🔗 weil / denn / deshalb</h4>Cùng một nghĩa, ba trật tự khác nhau: <i>weil</i> đẩy động từ xuống cuối, <i>denn</i> để nguyên trật tự (vị trí 0), <i>deshalb</i> đảo động từ lên ngay sau nó.<br>Thêm nữa: <i>deshalb</i> đứng trước <b>hệ quả</b>, còn <i>weil/denn</i> đứng trước <b>nguyên nhân</b>.</div>
+<div class="box"><h4>🎯 um…zu hay damit?</h4>Cùng chủ ngữ → <b>um…zu</b> (gọn hơn). Khác chủ ngữ → bắt buộc <b>damit</b>.<br>Không dùng <i>wollen/möchten</i> trong mệnh đề <i>damit</i>, vì <i>damit</i> đã mang nghĩa mục đích rồi.</div>
+<div class="box"><h4>⏳ nachdem: lùi một thì</h4>Mệnh đề chính ở Präteritum/Perfekt → mệnh đề nachdem ở <b>Plusquamperfekt</b>.<br>Mệnh đề chính ở Präsens/Futur → mệnh đề nachdem ở <b>Perfekt</b>.</div>
+<div class="box"><h4>⚖️ obwohl và trotzdem</h4><i>obwohl</i> đứng trước điều <b>gây trở ngại</b>: Obwohl es regnet… <i>trotzdem</i> đứng trước điều <b>vẫn xảy ra</b>: Es regnet. Trotzdem gehen wir.<br>Lỗi hay gặp: <s>Obwohl es regnet, trotzdem gehen wir</s> (dùng cả hai cùng lúc là sai).</div>
+<div class="box"><h4>🧩 Cặp từ phải nhớ cả cặp</h4>so … dass · zu …, als dass (+ Konj. II) · zwar … aber · je … desto/umso · wenn … dann · nicht nur … sondern auch.</div>
+<div class="box"><h4>📐 Danh từ hóa: mẹo đổi nhanh</h4>Động từ thành danh từ (<i>essen → das Essen</i>), chủ ngữ thành Genitiv (<i>der Zug kommt an → die Ankunft des Zuges</i>), tính từ đi kèm danh từ (<i>es regnet stark → bei starkem Regen</i>).</div>
+</div>
+<div class="warn"><b>Những chỗ dễ nhầm:</b>
+<ul>
+<li><b>wann</b> chỉ là từ để hỏi (Wann kommst du? / Ich weiß nicht, wann…), <b>không</b> phải liên từ "khi".</li>
+<li><b>seit</b> + thì hiện tại cho việc vẫn còn tiếp diễn: <i>Seit er hier <b>wohnt</b>, …</i> (tiếng Anh dùng Present Perfect, tiếng Đức thì không).</li>
+<li><b>während</b> có hai nghĩa: "trong khi" (thời gian) và "còn, trong khi đó" (đối lập: Er ist fleißig, während sein Bruder faul ist).</li>
+<li><b>sodass</b> cũng viết được là <b>so dass</b>. Khi <i>so</i> đứng trước tính từ (<i>so müde, dass</i>) thì phải tách.</li>
+<li><b>da</b> (kausal) thường đứng đầu câu và nêu lý do người nghe đã biết. <b>weil</b> dùng được ở mọi vị trí và là từ duy nhất trả lời trực tiếp câu hỏi <i>Warum?</i>.</li>
+</ul></div>
+</section>
+</main>
+<footer>Mỗi ngày em làm một phần, đừng ôm cả chương một lúc. Lớp mình đang đi đúng tiến độ!</footer>
+
+<script>
+const SECS=[
+{id:"kausal",n:"II",t:"Kausalsätze",vi:"mệnh đề nguyên nhân",q:"Warum? Weshalb?",col:"--k",
+ intro:"Nêu <b>lý do, nguyên nhân</b> của sự việc trong mệnh đề chính.",
+ rows:[
+  ["weil","liên từ phụ thuộc","Phổ biến nhất, trả lời trực tiếp <i>Warum?</i>, đứng trước hoặc sau mệnh đề chính.","Ich bleibe zu Hause, <span class=cj>weil</span> ich krank <span class=vb>bin</span>."],
+  ["da","liên từ phụ thuộc","Thường đứng đầu câu, lý do đã biết hoặc hiển nhiên.","<span class=cj>Da</span> es spät <span class=vb>ist</span>, gehen wir."],
+  ["zumal","liên từ phụ thuộc","Thêm một lý do bổ sung (\"nhất là vì\").","Ich gehe nicht mit, <span class=cj>zumal</span> ich müde <span class=vb>bin</span>."],
+  ["denn","vị trí 0","Chỉ đứng <b>sau</b> mệnh đề chính, trật tự bình thường.","Ich bleibe zu Hause, <span class=cj>denn</span> ich <span class=vb>bin</span> krank."],
+  ["nämlich","trạng từ (giữa câu)","\"Vì là\", không bao giờ đứng đầu câu.","Ich bleibe zu Hause. Ich <span class=vb>bin</span> <span class=cj>nämlich</span> krank."],
+  ["deshalb / deswegen / daher / darum","trạng từ nối (V2)","Đứng trước <b>hệ quả</b>, lý do nằm ở câu trước.","Ich bin krank, <span class=cj>deshalb</span> <span class=vb>bleibe</span> ich zu Hause."],
+  ["wegen / aufgrund (+G)","giới từ","Văn viết. Khẩu ngữ hay dùng wegen + Dativ.","<span class=cj>Wegen</span> meiner Krankheit bleibe ich zu Hause."],
+  ["aus / vor (+D)","giới từ","<i>aus</i>: lý do có ý thức (aus Angst, aus Liebe). <i>vor</i>: phản ứng không kiểm soát được (vor Kälte zittern).","Er zittert <span class=cj>vor</span> Kälte."]
+ ],
+ three:["Weil es stark regnet, fällt das Spiel aus.","Es regnet stark, deshalb fällt das Spiel aus.","Wegen des starken Regens fällt das Spiel aus."],
+ notes:["<b>weil</b> và <b>denn</b> cùng nghĩa nhưng khác trật tự từ. <b>denn</b> không đứng đầu câu được: <s>Denn ich krank bin…</s>","Khi được hỏi <i>Warum?</i>, ta trả lời bằng <b>Weil…</b>, không dùng <i>Da…</i> hay <i>Denn…</i>."],
+ quiz:[
+  ["Er kommt heute nicht, ___ er krank ist.",["weil","denn","deshalb"],"weil","Động từ <i>ist</i> đứng cuối → cần liên từ phụ thuộc."],
+  ["Er kommt heute nicht, ___ er ist krank.",["weil","denn","da"],"denn","Động từ <i>ist</i> ở vị trí 2 sau chủ ngữ → liên từ vị trí 0."],
+  ["Er ist krank, ___ kommt er heute nicht.",["deshalb","weil","denn"],"deshalb","Sau chỗ trống là động từ rồi mới đến chủ ngữ (đảo) → trạng từ nối, và vế sau là hệ quả."],
+  ["___ des Regens fiel das Spiel aus.",["Wegen","Weil","Denn"],"Wegen","<i>des Regens</i> là Genitiv, không có động từ → giới từ."]
+ ]},
+{id:"final",n:"III",t:"Finalsätze",vi:"mệnh đề mục đích",q:"Wozu? Mit welchem Ziel?",col:"--f",
+ intro:"Nêu <b>mục đích, ý định</b> của hành động.",
+ rows:[
+  ["um … zu + Infinitiv","cụm nguyên mẫu","<b>Chỉ khi cùng chủ ngữ</b>, không có chủ ngữ riêng.","Ich lerne Deutsch, <span class=cj>um</span> in Wien <span class=cj>zu</span> <span class=vb>studieren</span>."],
+  ["damit","liên từ phụ thuộc","Dùng được với mọi chủ ngữ, <b>bắt buộc</b> khi khác chủ ngữ.","Ich spreche langsam, <span class=cj>damit</span> du mich <span class=vb>verstehst</span>."],
+  ["dazu / dafür","trạng từ nối","Hướng tới mục đích nêu ở sau.","Ich will in Wien studieren. <span class=cj>Dafür</span> <span class=vb>lerne</span> ich Deutsch."],
+  ["zu (+D) / für (+A)","giới từ","<i>zu</i> + danh từ gốc động từ (zur Erholung), <i>für</i> (für die Prüfung).","<span class=cj>Zur</span> Erholung fährt sie ans Meer."],
+  ["zwecks (+G)","giới từ","Văn hành chính, rất trang trọng.","<span class=cj>Zwecks</span> Prüfung der Unterlagen…"]
+ ],
+ three:["Sie fährt ans Meer, um sich zu erholen.","Sie fährt ans Meer, damit sie sich erholt.","Sie fährt zur Erholung ans Meer."],
+ notes:["Mệnh đề <b>damit</b> không dùng <i>wollen/möchten</i>: <s>damit ich lernen will</s>. Từ <i>damit</i> đã chứa ý muốn rồi.","Đừng nhầm <b>damit</b> (để mà) với <b>sodass</b> (đến nỗi). Mục đích là thứ người ta <i>muốn</i>, còn hệ quả là thứ <i>xảy ra</i>."],
+ quiz:[
+  ["Ich lerne Deutsch, ___ in Berlin zu studieren.",["um","damit","dass"],"um","Có <i>zu</i> + nguyên mẫu, cùng chủ ngữ <i>ich</i>."],
+  ["Ich erkläre es noch einmal, ___ du es verstehst.",["damit","um","sodass"],"damit","Hai chủ ngữ khác nhau (ich / du) nên không dùng được um…zu. Đây là mục đích, không phải hệ quả."],
+  ["___ besseren Verständnis liest sie den Text zweimal.",["Zum","Für","Um"],"Zum","zu + dem = zum, theo sau là danh từ (Verständnis, giống trung)."]
+ ]},
+{id:"konz",n:"IV",t:"Konzessivsätze",vi:"mệnh đề nhượng bộ",q:"Trotz welchen Umstands?",col:"--z",
+ intro:"Nêu một <b>trở ngại không có tác dụng</b>: lẽ ra sự việc không xảy ra, nhưng nó vẫn xảy ra.",
+ rows:[
+  ["obwohl (obgleich, obschon, wenngleich)","liên từ phụ thuộc","\"Mặc dù\". obgleich/obschon/wenngleich trang trọng hơn.","<span class=cj>Obwohl</span> es <span class=vb>regnet</span>, gehen wir spazieren."],
+  ["auch wenn / selbst wenn","liên từ phụ thuộc","\"Ngay cả khi\", nhượng bộ kèm điều kiện (có thể không có thật).","<span class=cj>Auch wenn</span> du <span class=vb>schreist</span>, ändere ich nichts."],
+  ["trotzdem / dennoch","trạng từ nối (V2)","Đứng trước điều <b>vẫn xảy ra</b>.","Es regnet. <span class=cj>Trotzdem</span> <span class=vb>gehen</span> wir spazieren."],
+  ["zwar … aber","cặp từ","Thừa nhận một điều, rồi đối lập lại.","Das Hotel ist <span class=cj>zwar</span> teuer, <span class=cj>aber</span> sehr schön."],
+  ["trotz (+G)","giới từ","Khẩu ngữ đôi khi dùng + Dativ.","<span class=cj>Trotz</span> des Regens gehen wir spazieren."]
+ ],
+ three:["Obwohl er krank war, ging er zur Arbeit.","Er war krank. Trotzdem ging er zur Arbeit.","Trotz seiner Krankheit ging er zur Arbeit."],
+ notes:["Không dùng <b>obwohl</b> và <b>trotzdem</b> trong cùng một câu (lỗi hay gặp do dịch từ tiếng Việt \"mặc dù… nhưng vẫn\").","Cách nhớ: <b>trotz</b> + Genitiv = giới từ, <b>trotz-dem</b> = \"bất chấp điều đó\" = trạng từ nối."],
+ quiz:[
+  ["___ es regnet, gehen wir spazieren.",["Obwohl","Trotzdem","Trotz"],"Obwohl","<i>regnet</i> đứng cuối → liên từ phụ thuộc."],
+  ["Es regnet. ___ gehen wir spazieren.",["Trotzdem","Obwohl","Weil"],"Trotzdem","Sau chỗ trống là động từ <i>gehen</i> (đảo) → trạng từ nối."],
+  ["___ des Regens gehen wir spazieren.",["Trotz","Obwohl","Trotzdem"],"Trotz","<i>des Regens</i> là Genitiv → giới từ."],
+  ["Er ist ___ reich, aber nicht glücklich.",["zwar","obwohl","trotzdem"],"zwar","Cặp <i>zwar … aber</i>."]
+ ]},
+{id:"kons",n:"V",t:"Konsekutivsätze",vi:"mệnh đề hệ quả",q:"Mit welcher Folge?",col:"--s",
+ intro:"Nêu <b>kết quả, hệ quả</b> của sự việc trong mệnh đề chính. Mệnh đề này luôn đứng <b>sau</b> mệnh đề chính.",
+ rows:[
+  ["sodass / so dass","liên từ phụ thuộc","\"Cho nên, đến nỗi\" (nhấn vào hệ quả).","Es schneite stark, <span class=cj>sodass</span> die Schule geschlossen <span class=vb>blieb</span>."],
+  ["so + Adj …, dass","cặp từ","Nhấn vào <b>mức độ</b>: <i>so</i> đứng trước tính từ/trạng từ.","Er sprach <span class=cj>so</span> leise, <span class=cj>dass</span> ihn niemand <span class=vb>verstand</span>."],
+  ["solch- / derart …, dass","cặp từ","solch- + danh từ: <i>einen solchen Hunger, dass…</i>","Ich hatte <span class=cj>solchen</span> Hunger, <span class=cj>dass</span> ich alles <span class=vb>aß</span>."],
+  ["zu + Adj …, als dass + Konj. II","cặp từ","Hệ quả <b>không xảy ra</b> (\"quá… đến mức không thể\").","Der Text ist <span class=cj>zu</span> schwer, <span class=cj>als dass</span> ich ihn verstehen <span class=vb>könnte</span>."],
+  ["folglich / also / infolgedessen / deshalb","trạng từ nối (V2)","\"Do đó\".","Es schneite stark; <span class=cj>folglich</span> <span class=vb>blieb</span> die Schule geschlossen."],
+  ["infolge (+G)","giới từ","Văn viết.","<span class=cj>Infolge</span> des Schneefalls blieb die Schule geschlossen."]
+ ],
+ three:["Es schneite stark, sodass die Schule geschlossen blieb.","Es schneite stark; folglich blieb die Schule geschlossen.","Infolge des starken Schneefalls blieb die Schule geschlossen."],
+ notes:["Kausal và Konsekutiv là <b>hai mặt của một quan hệ</b>: <i>weil</i> đứng trước nguyên nhân, <i>sodass</i> đứng trước kết quả.","Em đang học Hy Lạp cổ: <i>so … dass</i> chính là οὕτως … ὥστε, và tương ứng với <i>ita … ut</i> trong tiếng Latin."],
+ quiz:[
+  ["Er sprach so leise, ___ niemand ihn verstand.",["dass","damit","als"],"dass","Đã có <i>so</i> trước tính từ → <i>so … dass</i>."],
+  ["Es war sehr kalt, ___ wir zu Hause blieben.",["sodass","damit","obwohl"],"sodass","Ở nhà là kết quả xảy ra, không phải mục đích."],
+  ["Der Text ist zu schwierig, ___ ich ihn verstehen könnte.",["als dass","sodass","damit"],"als dass","<i>zu</i> + tính từ, kèm Konjunktiv II → hệ quả không xảy ra."],
+  ["___ des Unfalls war die Straße gesperrt.",["Infolge","Sodass","Folglich"],"Infolge","Genitiv <i>des Unfalls</i> → giới từ."]
+ ]},
+{id:"kond",n:"VI",t:"Konditionalsätze",vi:"mệnh đề điều kiện",q:"Unter welcher Bedingung?",col:"--c",
+ intro:"Nêu <b>điều kiện</b> để sự việc trong mệnh đề chính xảy ra, có thể là điều kiện có thật hoặc không có thật.",
+ rows:[
+  ["wenn","liên từ phụ thuộc","Phổ biến nhất. Dùng cho cả điều kiện có thật và không có thật (Konj. II).","<span class=cj>Wenn</span> ich Zeit <span class=vb>habe</span>, komme ich. / <span class=cj>Wenn</span> ich Zeit <span class=vb>hätte</span>, käme ich."],
+  ["falls / sofern","liên từ phụ thuộc","<i>falls</i>: \"trong trường hợp\" (ít chắc chắn hơn). <i>sofern</i>: \"miễn là\".","<span class=cj>Falls</span> es <span class=vb>regnet</span>, bleiben wir hier."],
+  ["không có liên từ","động từ đứng đầu","Động từ chia đứng đầu mệnh đề, mệnh đề chính hay có <i>dann/so</i>.","<span class=vb>Hast</span> du Zeit, (dann) ruf mich an. / <span class=vb>Hätte</span> ich das gewusst, …"],
+  ["es sei denn, … / außer wenn","nghĩa phủ định","\"Trừ khi\". Sau <i>es sei denn</i> có thể là V2 hoặc dass + động từ cuối.","Wir fahren morgen, <span class=cj>es sei denn</span>, es <span class=vb>regnet</span>."],
+  ["sonst / andernfalls","trạng từ nối (V2)","\"Nếu không thì\".","Beeil dich, <span class=cj>sonst</span> <span class=vb>verpasst</span> du den Zug."],
+  ["bei (+D) / im Falle (+G) / ohne (+A)","giới từ","<i>bei Regen</i> = wenn es regnet. <i>ohne Hilfe</i> = wenn man keine Hilfe hat.","<span class=cj>Bei</span> Regen fällt das Spiel aus."]
+ ],
+ three:["Wenn es regnet, fällt das Spiel aus.","Regnet es, (dann) fällt das Spiel aus.","Bei Regen fällt das Spiel aus."],
+ notes:["<b>wenn</b> vừa chỉ điều kiện vừa chỉ thời gian. <i>Wenn er kommt, …</i> có thể hiểu là \"nếu\" hoặc \"khi\". Muốn rõ là điều kiện thì dùng <i>falls</i>.","Câu điều kiện không có thật ở quá khứ: <i>Wenn ich das gewusst <b>hätte</b>, <b>wäre</b> ich gekommen.</i>"],
+ quiz:[
+  ["___ du Zeit hast, ruf mich an.",["Falls","Als","Obwohl"],"Falls","Điều kiện (chưa chắc em có thời gian)."],
+  ["___ du mehr gelernt, hättest du die Prüfung bestanden.",["Hättest","Wenn","Falls"],"Hättest","Không có liên từ, động từ đứng đầu. Nếu dùng <i>Wenn</i> thì phải viết <i>Wenn du mehr gelernt hättest</i>."],
+  ["___ Regen findet das Fest im Saal statt.",["Bei","Wenn","Falls"],"Bei","Danh từ <i>Regen</i>, không có động từ → giới từ."],
+  ["Wir machen morgen einen Ausflug, es sei ___, es regnet.",["denn","dann","doch"],"denn","Cụm cố định <i>es sei denn</i> = trừ khi."]
+ ]},
+{id:"modal",n:"VII",t:"Modalsätze",vi:"mệnh đề cách thức",q:"Wie? Auf welche Weise?",col:"--m",
+ intro:"Nói về <b>cách thức, phương tiện</b>, cũng như <b>so sánh</b>, <b>tương quan tỉ lệ</b>, hoặc hành động <b>không xảy ra kèm theo</b> / <b>thay thế</b>.",
+ rows:[
+  ["indem / dadurch, dass","liên từ phụ thuộc","<b>Phương tiện</b>: bằng cách nào (= durch).","Man spart Energie, <span class=cj>indem</span> man das Licht <span class=vb>ausschaltet</span>."],
+  ["ohne dass / ohne … zu","liên từ / cụm nguyên mẫu","Việc <b>lẽ ra đi kèm nhưng không xảy ra</b>. <i>ohne…zu</i> khi cùng chủ ngữ.","Er ging, <span class=cj>ohne</span> sich <span class=cj>zu</span> <span class=vb>verabschieden</span>."],
+  ["(an)statt dass / (an)statt … zu","liên từ / cụm nguyên mẫu","<b>Thay vì</b>.","<span class=cj>Statt</span> <span class=cj>zu</span> <span class=vb>lernen</span>, sieht er fern."],
+  ["als ob / als wenn / als + V1","liên từ phụ thuộc + Konj. II","So sánh không có thật: \"như thể là\".","Er tut so, <span class=cj>als ob</span> er nichts <span class=vb>wüsste</span>. / …, <span class=cj>als</span> <span class=vb>wüsste</span> er nichts."],
+  ["je … desto / umso","cặp từ","Tương quan: \"càng… càng\". Mệnh đề <i>je</i> có động từ cuối, vế <i>desto</i> đảo.","<span class=cj>Je</span> mehr du <span class=vb>übst</span>, <span class=cj>desto</span> besser <span class=vb>sprichst</span> du."],
+  ["wie / als (so sánh)","liên từ phụ thuộc","So sánh thật: <i>so … wie</i> (bằng), <i>-er … als</i> (hơn).","Es war schöner, <span class=cj>als</span> ich <span class=vb>dachte</span>."],
+  ["dadurch / so / stattdessen","trạng từ nối","\"Nhờ đó\", \"thay vào đó\".","Er lernte nicht. <span class=cj>Stattdessen</span> <span class=vb>sah</span> er fern."],
+  ["durch (+A) / mit (+D) / ohne (+A) / statt (+G)","giới từ","","<span class=cj>Durch</span> tägliches Üben verbesserte sie ihr Deutsch."]
+ ],
+ three:["Sie verbesserte ihr Deutsch, indem sie täglich übte.","Sie übte täglich. Dadurch verbesserte sie ihr Deutsch.","Durch tägliches Üben verbesserte sie ihr Deutsch."],
+ notes:["<b>indem</b> (bằng cách) khác với <b>damit</b> (để mà): <i>indem</i> nói về <b>cách làm</b>, <i>damit</i> nói về <b>mục đích</b>.","<b>je … desto</b>: sau <i>je</i> và <i>desto</i> luôn là một <b>dạng so sánh hơn</b> (mehr, besser, schneller…)."],
+ quiz:[
+  ["Man kann Energie sparen, ___ man das Licht ausschaltet.",["indem","damit","sodass"],"indem","Tắt đèn là <i>cách</i> để tiết kiệm."],
+  ["Er ging weg, ___ sich zu verabschieden.",["ohne","statt","um"],"ohne","Việc chào lẽ ra phải có nhưng đã không xảy ra."],
+  ["___ zu arbeiten, sieht er den ganzen Tag fern.",["Statt","Ohne","Um"],"Statt","Xem TV <i>thay vì</i> làm việc."],
+  ["Er tut so, ___ er nichts wüsste.",["als ob","wie","dass"],"als ob","Konj. II <i>wüsste</i>, so sánh không có thật."],
+  ["Je mehr du übst, ___ besser sprichst du.",["desto","als","so"],"desto","Cặp <i>je … desto</i>."]
+ ]},
+{id:"temp",n:"VIII",t:"Temporalsätze",vi:"mệnh đề thời gian",q:"Wann? Seit wann? Bis wann? Wie lange?",col:"--t",
+ intro:"Quan hệ thời gian giữa hai sự việc: <b>đồng thời</b> (Gleichzeitigkeit), <b>xảy ra trước</b> (Vorzeitigkeit) hoặc <b>xảy ra sau</b> (Nachzeitigkeit) so với mệnh đề chính.",
+ rows:[
+  ["als","đồng thời, quá khứ","<b>Một lần</b> (hoặc một giai đoạn) trong quá khứ.","<span class=cj>Als</span> ich Kind <span class=vb>war</span>, wohnte ich in Hanoi."],
+  ["wenn","đồng thời","<b>Lặp lại</b> (jedes Mal, immer wenn), hoặc hiện tại/tương lai.","Immer <span class=cj>wenn</span> ich in Berlin <span class=vb>bin</span>, besuche ich sie."],
+  ["während","đồng thời","\"Trong khi\", hai việc diễn ra song song.","<span class=cj>Während</span> ich <span class=vb>koche</span>, deckt er den Tisch."],
+  ["solange","đồng thời","\"Chừng nào còn…\".","<span class=cj>Solange</span> du Fieber <span class=vb>hast</span>, bleibst du im Bett."],
+  ["nachdem","xảy ra trước","Mệnh đề nachdem lùi một thì so với mệnh đề chính.","<span class=cj>Nachdem</span> er gegessen <span class=vb>hatte</span>, ging er spazieren."],
+  ["sobald","xảy ra trước, ngay sau đó","\"Ngay khi\".","<span class=cj>Sobald</span> ich angekommen <span class=vb>bin</span>, rufe ich an."],
+  ["bevor / ehe","xảy ra sau","\"Trước khi\".","<span class=cj>Bevor</span> du <span class=vb>gehst</span>, mach das Licht aus."],
+  ["bis","xảy ra sau, điểm kết thúc","\"Cho đến khi\".","Warte hier, <span class=cj>bis</span> ich <span class=vb>zurückkomme</span>."],
+  ["seit / seitdem","điểm bắt đầu","\"Từ khi\". Nếu vẫn còn tiếp diễn thì dùng thì hiện tại.","<span class=cj>Seit</span> er in Wien <span class=vb>lebt</span>, spricht er besser Deutsch."],
+  ["danach / vorher / inzwischen / gleichzeitig","trạng từ nối (V2)","\"Sau đó\", \"trước đó\", \"trong lúc ấy\", \"đồng thời\".","Er aß. <span class=cj>Danach</span> <span class=vb>ging</span> er spazieren."],
+  ["bei / während / nach / vor / seit / bis zu","giới từ","bei/nach/vor/seit + D, während + G, bis zu + D.","<span class=cj>Nach</span> dem Essen ging er spazieren."]
+ ],
+ three:["Nachdem er gegessen hatte, ging er spazieren.","Er aß. Danach ging er spazieren.","Nach dem Essen ging er spazieren."],
+ notes:["<b>Bảng thì với nachdem:</b> mệnh đề chính Präteritum/Perfekt → nachdem + <b>Plusquamperfekt</b>; mệnh đề chính Präsens/Futur → nachdem + <b>Perfekt</b>.","<b>als / wenn / wann</b>: als = một lần trong quá khứ; wenn = lặp lại hoặc ở hiện tại/tương lai; wann = chỉ dùng để hỏi.","<b>nachdem</b> (liên từ) khác <b>nach</b> (giới từ) và <b>danach</b> (trạng từ). Tương tự: bevor / vor / vorher."],
+ quiz:[
+  ["___ ich ein Kind war, wohnte ich in Hanoi.",["Als","Wenn","Wann"],"Als","Một giai đoạn trong quá khứ, chỉ xảy ra một lần."],
+  ["Immer ___ ich nach Berlin fahre, besuche ich meine Tante.",["wenn","als","wann"],"wenn","Lặp lại (immer)."],
+  ["___ er gegessen hatte, ging er spazieren.",["Nachdem","Während","Bevor"],"Nachdem","Plusquamperfekt <i>hatte gegessen</i> + Präteritum <i>ging</i> → việc ăn xảy ra trước."],
+  ["___ ich koche, deckt mein Mann den Tisch.",["Während","Nachdem","Seitdem"],"Während","Hai việc diễn ra song song."],
+  ["Warte hier, ___ ich zurückkomme.",["bis","bevor","seit"],"bis","Chờ cho đến thời điểm quay lại."],
+  ["Wir gehen ins Kino, nachdem wir gegessen ___.",["haben","hatten","hätten"],"haben","Mệnh đề chính ở Präsens → nachdem + Perfekt."]
+ ]}
+];
+
+/* ---- render sections ---- */
+const secs=document.getElementById("secs");
+let quizCount=0;
+function quizHTML(items,key){
+  return items.map((q,i)=>{
+    const id=key+"_"+i;
+    return `<div class="qi" data-ans="${q[2]}" id="${id}"><div class="s">${(i+1)}. ${q[0].replace("___",'<b class="gap">___</b>')}</div>
+      <div class="opts">${q[1].map(o=>`<button data-o="${o}">${o}</button>`).join("")}</div>
+      <div class="fb" data-ex="${q[3].replace(/"/g,'&quot;')}"></div></div>`;
+  }).join("");
+}
+SECS.forEach(s=>{
+  const el=document.createElement("section");el.id=s.id;
+  el.style.borderTop=`6px solid var(${s.col})`;
+  el.innerHTML=`<h2>${s.n}. ${s.t} <span class="q">${s.q}</span></h2>
+  <p class="mini" style="margin-top:0">${s.vi}</p><p>${s.intro}</p>
+  <div class="tblwrap"><table><tr><th>Từ nối</th><th>Loại</th><th>Cách dùng</th><th>Ví dụ</th></tr>
+  ${s.rows.map(r=>`<tr><td class="cj">${r[0]}</td><td><small>${r[1]}</small></td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</table></div>
+  <h3>Một ý, ba cách nói</h3>
+  <table><tr><th style="width:170px">Mệnh đề phụ</th><td>${s.three[0]}</td></tr>
+  <tr><th>Trạng từ nối</th><td>${s.three[1]}</td></tr><tr><th>Giới từ</th><td>${s.three[2]}</td></tr></table>
+  ${s.notes.map(n=>`<div class="note">${n}</div>`).join("")}
+  <div class="quiz"><b>✍️ Bài tập: chọn từ đúng</b> <span class="score" id="sc_${s.id}"></span>${quizHTML(s.quiz,s.id)}</div>`;
+  secs.appendChild(el);
+});
+const tally={};
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".opts button");if(!b)return;
+  const qi=b.closest(".qi");if(qi.dataset.done)return;qi.dataset.done=1;
+  const ok=b.dataset.o===qi.dataset.ans;
+  b.classList.add(ok?"ok":"bad");
+  if(!ok)qi.querySelectorAll("button").forEach(x=>{if(x.dataset.o===qi.dataset.ans)x.classList.add("ok")});
+  const fb=qi.querySelector(".fb");fb.className="fb "+(ok?"ok":"bad");
+  fb.innerHTML=(ok?"✓ Đúng rồi! ":"✗ Đáp án: <b>"+qi.dataset.ans+"</b>. ")+fb.dataset.ex;
+  const sec=qi.parentElement;const key=qi.id.split("_")[0];
+  tally[key]=tally[key]||[0,0];tally[key][1]++;if(ok)tally[key][0]++;
+  const sc=document.getElementById("sc_"+key);if(sc)sc.textContent=`${tally[key][0]}/${tally[key][1]}`;
+});
+
+/* ---- Gesamt A: type ---- */
+const TYPES=["Kausal","Final","Konzessiv","Konsekutiv","Konditional","Modal","Temporal"];
+const TQ=[
+ ["Ich ging früh ins Bett, weil ich müde war.","Kausal","weil → nguyên nhân."],
+ ["Er spart Geld, damit er sich ein Auto kaufen kann.","Final","damit → mục đích."],
+ ["Obwohl er müde war, arbeitete er weiter.","Konzessiv","obwohl → trở ngại không có tác dụng."],
+ ["Es schneite so stark, dass die Schule geschlossen blieb.","Konsekutiv","so … dass → hệ quả."],
+ ["Falls es regnet, bleiben wir zu Hause.","Konditional","falls → điều kiện."],
+ ["Er hat abgenommen, indem er jeden Tag Sport gemacht hat.","Modal","indem → phương tiện, cách thức."],
+ ["Nachdem der Film zu Ende war, gingen wir essen.","Temporal","nachdem → việc xảy ra trước."],
+ ["Wenn ich Zeit hätte, würde ich dich besuchen.","Konditional","wenn + Konj. II → điều kiện không có thật."],
+ ["Jedes Mal, wenn der Wecker klingelte, stand ich sofort auf.","Temporal","jedes Mal, wenn → thời gian lặp lại. <i>wenn</i> ở đây không mang nghĩa điều kiện."],
+ ["Statt zu lernen, spielt er Computerspiele.","Modal","(an)statt … zu → hành động thay thế."],
+ ["Bei Glatteis fahren wir langsam.","Konditional","bei Glatteis = wenn es Glatteis gibt. Bẫy: <i>bei</i> cũng có thể chỉ thời gian, nhưng ở đây nghĩa là \"nếu có\"."],
+ ["Das Hotel ist zwar teuer, aber es ist sehr schön.","Konzessiv","zwar … aber → nhượng bộ."],
+ ["Er war so müde, dass er sofort einschlief.","Konsekutiv","so + Adj …, dass → hệ quả."],
+ ["Aus Angst sagte sie nichts.","Kausal","aus + Dativ → nguyên nhân (động cơ bên trong)."]
+];
+document.getElementById("qType").innerHTML=quizHTML(TQ.map(t=>[t[0]+"  → ___",TYPES,t[1],t[2]]),"ges");
+document.getElementById("qType").insertAdjacentHTML("afterbegin",'<span class="score" id="sc_ges"></span>');
+
+/* ---- Gesamt B: builder ---- */
+const BLD=[
+ ["Ich lerne Deutsch, weil","ich in Deutschland arbeiten möchte","."],
+ ["Obwohl er müde war,","arbeitete er weiter","."],
+ ["Er ist krank, deshalb","kommt er heute nicht","."],
+ ["Ich rufe dich an, sobald","ich angekommen bin","."],
+ ["Nachdem","wir gegessen hatten",", gingen wir ins Kino."],
+ ["Je länger ich in Wien wohne,","desto besser gefällt mir die Stadt","."],
+ ["Wenn ich das gewusst hätte,","wäre ich früher gekommen","."]
+];
+function shuffle(orig){let a;do{a=orig.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}}
+  while(a.length>1&&a.join(" ")===orig.join(" "));return a;}
+const bdiv=document.getElementById("builder");
+BLD.forEach((b,i)=>{
+  const words=b[1].split(" ");let picked=[];
+  const d=document.createElement("div");d.className="qi";
+  d.innerHTML=`<div class="s">${i+1}. ${b[0]} <span class="built" style="display:inline-block;min-width:200px" id="bt${i}"></span> ${b[2]}</div>
+    <div class="chips" id="bc${i}"></div><div class="fb" id="bf${i}"></div>`;
+  bdiv.appendChild(d);
+  const chips=d.querySelector("#bc"+i),built=d.querySelector("#bt"+i),fb=d.querySelector("#bf"+i);
+  function draw(){
+    chips.innerHTML="";
+    shuffled.forEach((w,k)=>{if(picked.includes(k))return;const c=document.createElement("button");c.textContent=w;
+      c.onclick=()=>{picked.push(k);draw();};chips.appendChild(c);});
+    built.textContent=picked.map(k=>shuffled[k]).join(" ");
+    fb.textContent="";fb.className="fb";
+    if(picked.length===words.length){
+      const ok=built.textContent===b[1];
+      fb.className="fb "+(ok?"ok":"bad");
+      fb.innerHTML=ok?"✓ Chính xác!":"✗ Chưa đúng. Đáp án: <b>"+b[1]+"</b>. Em xem lại vị trí động từ nhé.";
+    }
+  }
+  const shuffled=shuffle(words);
+  built.onclick=()=>{picked=[];draw();};
+  draw();
+});
+
+/* ---- Gesamt C: transformations ---- */
+const TR=[
+ ["Wegen seiner Krankheit konnte er nicht kommen. (weil)","Weil er krank war, konnte er nicht kommen."],
+ ["Trotz des schlechten Wetters fand das Konzert statt. (obwohl)","Obwohl das Wetter schlecht war, fand das Konzert statt."],
+ ["Nach dem Essen machen wir einen Spaziergang. (nachdem)","Nachdem wir gegessen haben, machen wir einen Spaziergang. (Präsens → Perfekt!)"],
+ ["Bei Regen fällt das Spiel aus. (wenn/falls)","Wenn (Falls) es regnet, fällt das Spiel aus."],
+ ["Zur Verbesserung seiner Aussprache hört er Podcasts. (um … zu)","Um seine Aussprache zu verbessern, hört er Podcasts."],
+ ["Durch regelmäßiges Üben hat sie Deutsch gelernt. (indem)","Indem sie regelmäßig geübt hat, hat sie Deutsch gelernt."],
+ ["Während des Studiums arbeitete er in einem Café. (während)","Während er studierte, arbeitete er in einem Café."],
+ ["Infolge des starken Schneefalls blieb die Schule geschlossen. (sodass)","Es schneite stark, sodass die Schule geschlossen blieb."],
+ ["Obwohl er wenig Geld hat, reist er viel. (→ Präposition trotz)","Trotz seines geringen Einkommens (seines wenigen Geldes) reist er viel."],
+ ["Bevor die Gäste ankommen, räumen wir auf. (→ Präposition vor)","Vor der Ankunft der Gäste räumen wir auf."]
+];
+document.getElementById("transf").innerHTML=TR.map((t,i)=>`<div class="qi"><div class="s">${i+1}. ${t[0]}</div>
+ <textarea placeholder="Em viết câu của mình ở đây…"></textarea>
+ <button class="btn" onclick="this.nextElementSibling.classList.toggle('show')">Xem đáp án mẫu</button>
+ <div class="reveal">${t[1]}</div></div>`).join("");
+</script>
+</body>
+</html>

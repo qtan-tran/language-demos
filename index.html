@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Language Demos – Mục lục bài học</title>
+<meta name="description" content="Mục lục các bài học ngữ pháp và bài tập tương tác: tiếng Đức, tiếng Hy Lạp cổ, tiếng Ý, tiếng Pháp. Giải thích bằng tiếng Việt.">
+<link href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Noto+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fcfbf8,#0f1519);--ink:light-dark(#18232b,#e7eef1);--mute:light-dark(#55636d,#9fb0ba);--sea:light-dark(#0f4c5c,#5fb3c7);--seaBg:light-dark(#e6f1f3,#132a31);--clay:light-dark(#b24a2f,#ef8f71);--clayBg:light-dark(#fbece7,#33201b);--gold:light-dark(#9a6b00,#e0b64a);--goldBg:light-dark(#fdf3d7,#3a3110);--line:light-dark(#d6dfe3,#2a3940);--card:light-dark(#ffffff,#151f24)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Noto Sans",system-ui,sans-serif}
+.gr{font-family:"Gentium Book Plus","Gentium Plus","Noto Serif","Times New Roman",serif}
+.wrap{max-width:960px;margin:0 auto;padding:48px 24px 72px}
+header.top h1{font-size:clamp(30px,4.6vw,44px);line-height:1.08;margin:0 0 10px;font-weight:800;letter-spacing:-.01em}
+header.top h1 .gr{font-weight:400;font-style:italic;color:var(--sea)}
+header.top p{margin:0;color:var(--mute);font-size:17px;max-width:60ch}
+.count{display:inline-block;margin-top:14px;font-size:13.5px;font-weight:600;color:var(--sea);background:var(--seaBg);border:1px solid var(--line);border-radius:999px;padding:3px 12px}
+h2.lang{display:flex;align-items:center;gap:12px;font-size:clamp(21px,3vw,27px);margin:52px 0 6px;font-weight:800}
+h2.lang .flag{font-size:1.15em;font-weight:400}
+h2.lang small{font-weight:400;color:var(--mute);font-size:.62em;letter-spacing:.02em}
+.lang-desc{margin:0 0 18px;color:var(--mute);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+a.card{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;text-decoration:none;color:inherit;transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
+a.card:hover{transform:translateY(-2px);border-color:var(--sea);box-shadow:0 6px 18px rgba(15,76,92,.12)}
+a.card .t{font-weight:600;font-size:16.5px;line-height:1.35}
+a.card .d{color:var(--mute);font-size:14px;line-height:1.5;flex:1}
+a.card .meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.badge{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--seaBg);color:var(--sea);border:1px solid transparent}
+.badge.l{background:var(--goldBg);color:var(--gold)}
+.badge.lv{background:var(--clayBg);color:var(--clay)}
+a.card .open{font-size:13px;font-weight:600;color:var(--sea)}
+footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer a{color:var(--sea)}
+@media (max-width:600px){.wrap{padding:36px 16px 56px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>Language <span class="gr">Demos</span></h1>
+  <p>Tóm lược ngữ pháp &amp; bài tập tương tác, giải thích bằng tiếng Việt. Mỗi bài là một trang HTML độc lập, mở và học trực tiếp trên trình duyệt.</p>
+  <span class="count">10 bài · 4 ngôn ngữ</span>
+</header>
+
+<section id="german">
+  <h2 class="lang"><span class="flag">🇩🇪</span> Tiếng Đức <small>Deutsch</small></h2>
+  <p class="lang-desc">Ngữ pháp và exercises cho trình độ trung – cao cấp.</p>
+  <div class="grid">
+    <a class="card" href="german/adjective-declination.html">
+      <span class="t">Đuôi tính từ tiếng Đức – Adjektivdeklination</span>
+      <span class="d">Tổng hợp cách thêm đuôi tính từ định ngữ sau der/die/das, ein- và khi không có mạo từ.</span>
+      <span class="meta"><span class="badge">Ngữ pháp</span><span class="open">Mở bài →</span></span>
+    </a>
+    <a class="card" href="german/adverbialsaetze.html">
+      <span class="t">Adverbialsätze – Mệnh đề trạng ngữ tiếng Đức</span>
+      <span class="d">Các loại mệnh đề trạng ngữ: temporal, kausal, konditional, konzessiv… và từ nối tương ứng.</span>
+      <span class="meta"><span class="badge">Ngữ pháp</span><span class="open">Mở bài →</span></span>
+    </a>
+    <a class="card" href="german/nominalisierung-c1-c2.html">
+      <span class="t">Nominalisierung C1–C2: Nominalstil und Verbalstil</span>
+      <span class="d">Danh hóa và chuyển đổi giữa lối văn danh từ với lối văn động từ ở trình độ nâng cao.</span>
+      <span class="meta"><span class="badge lv">C1–C2</span><span class="open">Mở bài →</span></span>
+    </a>
+  </div>
+</section>
+
+<section id="greek">
+  <h2 class="lang"><span class="flag">🏛️</span> Tiếng Hy Lạp cổ <small class="gr">Ἑλληνική</small></h2>
+  <p class="lang-desc">Theo tiến độ Lektion của giáo trình (gloss tiếng Đức kèm theo).</p>
+  <div class="grid">
+    <a class="card" href="greek/bien-cach-thu-ba.html">
+      <span class="t">Biến cách thứ ba</span>
+      <span class="d">Danh từ biến cách thứ ba: các nhóm chữ đuôi, chủ cách – đối cách và cách nhận diện gốc từ.</span>
+      <span class="meta"><span class="badge">Ngữ pháp</span><span class="open">Mở bài →</span></span>
+    </a>
+    <a class="card" href="greek/l11-luyen-dich-danh-hoa.html">
+      <span class="t">Luyện dịch danh hóa</span>
+      <span class="d">Dịch Hy Lạp → Đức với cấu trúc danh hóa (Substantivierung), theo Lektion 11.</span>
+      <span class="meta"><span class="badge l">Lektion 11</span><span class="open">Mở bài →</span></span>
+    </a>
+    <a class="card" href="greek/l12-luyen-tap-tinh-tu-dinh-ngu-vi-ngu.html">
+      <span class="t">Tính từ định ngữ và vị ngữ</span>
+      <span class="d">Ba chức năng của tính từ trong Lektion 12: định ngữ, biểu ngữ (Prädikatsnomen) và vị ngữ phụ (prädikativ).</span>
+      <span class="meta"><span class="badge l">Lektion 12</span><span class="open">Mở bài →</span></span>
+    </a>
+    <a class="card" href="greek/l12-luyen-dich-phan-tu-lien-ket.html">
+      <span class="t">Luyện dịch phân từ liên kết</span>
+      <span class="d">Participium coniunctum: 18 câu dịch Hy Lạp → Đức, từ đơn giản đến sơ trung cấp.</span>
+      <span class="meta"><span class="badge l">Lektion 12</span><span class="open">Mở bài →</span></span>
+    </a>
+    <a class="card" href="greek/l12-giai-thich-praedikativ.html">
+      <span class="t">Prädikativ nghĩa là gì</span>
+      <span class="d">Vì sao thuật ngữ prädikativ không nên dịch cứng là “vị ngữ”: ba tầng vị trí – chức năng – cách dịch.</span>
+      <span class="meta"><span class="badge l">Lektion 12</span><span class="open">Mở bài →</span></span>
+    </a>
+  </div>
+</section>
+
+<section id="italian">
+  <h2 class="lang"><span class="flag">🇮🇹</span> Tiếng Ý <small>Italiano</small></h2>
+  <p class="lang-desc">Ngữ pháp căn bản kèm ví dụ và bài tập.</p>
+  <div class="grid">
+    <a class="card" href="italian/condizionale-presente-a2.html">
+      <span class="t">Condizionale presente – A2</span>
+      <span class="d">Thì điều kiện hiện tại: chia động từ, cách dùng và bài tập ví dụ.</span>
+      <span class="meta"><span class="badge lv">A2</span><span class="open">Mở bài →</span></span>
+    </a>
+  </div>
+</section>
+
+<section id="french">
+  <h2 class="lang"><span class="flag">🇫🇷</span> Tiếng Pháp <small>Français</small></h2>
+  <p class="lang-desc">Điểm ngữ pháp khó, luyện cho trình độ trung – cao.</p>
+  <div class="grid">
+    <a class="card" href="french/accord-participe-passe.html">
+      <span class="t">Accord du participe passé</span>
+      <span class="d">Hợp giống – số của phân từ quá khứ: với avoir/être, đại từ đặt trước và các trường hợp đặc biệt.</span>
+      <span class="meta"><span class="badge lv">B2/C1</span><span class="open">Mở bài →</span></span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  Bài mới sẽ được thêm dần vào các thư mục tương ứng. Cách thêm bài: xem <a href="README.md">README.md</a>.
+</footer>
+
+</div>
+</body>
+</html>
