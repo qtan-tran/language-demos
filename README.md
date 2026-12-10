@@ -22,7 +22,7 @@ language-demos/
 - Tên file: **kebab-case, không dấu, không khoảng trắng**, phần mở rộng `.html`.
 - Tên gọi **thuật ngữ ngữ pháp bằng ngôn ngữ đích**, ngắn gọn (ví dụ: `adjektivdeklination`, `articles-partitifs`).
 - Bài gắn với giáo trình có tiền tố số bài: `l11-substantivierung.html`.
-- Bài theo trình độ CEPR ghi sau tên: `condizionale-presente-a2.html`, `nominalisierung-c1-c2.html`.
+- Bài theo trình độ CEFR ghi sau tên: `condizionale-presente-a2.html`, `nominalisierung-c1-c2.html`.
 
 ## Cách thêm bài mới
 
@@ -51,6 +51,7 @@ Badge tùy chọn: `badge` (chung), `badge l` (Lektion), `badge lv` (trình đ�
 | 🏛️ Hy Lạp cổ | Tính từ định ngữ và vị ngữ (L12) | [`ancient-greek/l12-adjektive.html`](ancient-greek/l12-adjektive.html) |
 | 🏛️ Hy Lạp cổ | Luyện dịch phân từ liên kết (L12) | [`ancient-greek/l12-participium-coniunctum.html`](ancient-greek/l12-participium-coniunctum.html) |
 | 🏛️ Hy Lạp cổ | Prädikativ nghĩa là gì (L12) | [`ancient-greek/l12-praedikativ.html`](ancient-greek/l12-praedikativ.html) |
+| 🏛️ Hy Lạp cổ | Đối cách chỉ phương diện (L12) | [`ancient-greek/l12-akkusativ-der-beziehung.html`](ancient-greek/l12-akkusativ-der-beziehung.html) |
 | 🇮🇹 Ý | Condizionale presente A2 | [`italian/condizionale-presente-a2.html`](italian/condizionale-presente-a2.html) |
 | 🇫🇷 Pháp | Accord du participe passé | [`french/accord-participe-passe.html`](french/accord-participe-passe.html) |
 | 🇫🇷 Pháp | Si, conditionnel et imparfait | [`french/si-conditionnel-imparfait.html`](french/si-conditionnel-imparfait.html) |

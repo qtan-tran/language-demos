@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="claude:search" content="Đối cách chỉ phương diện (Accusativus respectus / Graecus, Akkusativ der Beziehung) tiếng Hy Lạp cổ: nhận diện, lưu ý, mẹo nhớ, tám cách dịch sang tiếng Đức, bài tập tương tác. Lektion 12A–12B, lớp Graecum.">
+<title>Đối cách chỉ phương diện · Akkusativ der Beziehung</title>
+<style>
+/* VOICE: cô giáo ấm áp; hỏi trước, giải thích sau.
+   IDEA: một câu hỏi duy nhất mở khóa cấu trúc: "xét về mặt nào?". Mỗi đối cách được dán nhãn bằng câu hỏi đó.
+   COLOUR: xanh biển (chủ thể + tính chất) + đất nung (phương diện); Gentium cho chữ Hy Lạp. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1519);--ink:light-dark(#18232b,#e7eef1);--mute:light-dark(#55636d,#9fb0ba);--sea:light-dark(#0f4c5c,#5fb3c7);--seaBg:light-dark(#e6f1f3,#132a31);--clay:light-dark(#b24a2f,#ef8f71);--clayBg:light-dark(#fbece7,#33201b);--mark:light-dark(#fff1b8,#4a3f12);--line:light-dark(#d6dfe3,#2a3940);--card:light-dark(#f6f9fa,#151f24);--ok:light-dark(#e3f4e6,#173322);--okb:#3a8f50}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+.gr,[lang=grc]{font-family:"Gentium Book Plus","Gentium Plus","Noto Serif","Times New Roman",serif;font-size:1.12em}
+h2{font-size:clamp(25px,3.3vw,33px);line-height:1.12;margin:0 0 .4em;text-wrap:balance}
+h3{font-size:19px;margin:1.5em 0 .4em}
+.band{padding:clamp(28px,4vw,52px) max(5vw,16px)}.wrap{max-width:900px;margin:0 auto}
+.alt{background:var(--card)}
+.scroll{overflow-x:auto}html{scroll-padding-top:64px;scroll-behavior:smooth}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.hero{background:#0f4c5c;color:#fff;padding:clamp(28px,5vw,60px) max(5vw,16px)}
+@media (prefers-color-scheme:dark){.hero,.sum{background:#0b3540!important}}
+.hero .wrap{max-width:1100px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero h1{font-size:clamp(30px,4.4vw,48px);line-height:1.06;margin:0 0 12px;text-wrap:balance}
+.hero p{margin:0 0 10px;opacity:.92;max-width:46ch}
+.board{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:20px}
+.board .big{font-size:clamp(30px,4.6vw,46px);line-height:1.25;display:block}
+.board .rs{background:rgba(239,143,113,.42);border-radius:6px;padding:0 6px}
+.board .askq{display:inline-block;margin-top:12px;background:#ffe58a;color:#1b1b1b;border-radius:999px;padding:4px 14px;font-weight:700}
+.board small{display:block;margin-top:10px;font-size:15px;opacity:.92}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:4px;padding:8px max(4vw,12px);max-width:1100px;margin:0 auto}
+nav.toc a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:999px;min-height:40px;display:flex;align-items:center}
+nav.toc a:hover,nav.toc a.on{background:var(--seaBg);color:var(--sea)}
+@media(max-width:900px){nav.toc{position:static}}
+.de,.vi,.la{display:inline-block;font-size:12px;font-weight:800;padding:1px 7px;border-radius:5px;margin-right:6px;vertical-align:1px}
+.de{background:var(--seaBg);color:var(--sea)}.vi{background:var(--clayBg);color:var(--clay)}.la{background:var(--mark);color:var(--ink)}
+.tl p{margin:.35em 0}
+.rs{color:var(--clay);font-weight:700}
+.hd{color:var(--sea);font-weight:700}
+details{border:1px solid var(--line);border-radius:10px;padding:0 14px;margin:12px 0;background:var(--bg)}
+details>summary{cursor:pointer;padding:12px 0;font-weight:600;color:var(--sea);min-height:44px;list-style-position:inside}
+details[open]{padding-bottom:12px}
+.memo{background:var(--seaBg);border-radius:12px;padding:14px 18px;margin:16px 0}
+.memo>b:first-child{color:var(--sea)}
+.warn{background:var(--clayBg);border-radius:12px;padding:14px 18px;margin:14px 0}
+.warn>b:first-child{color:var(--clay)}
+.note{font-size:14px;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--seaBg);font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:12px 0}
+.cards>div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
+.cards .big{font-size:22px;display:block;margin:4px 0}
+.cards .t1{border-top:4px solid var(--sea)}.cards .t2{border-top:4px solid var(--clay)}.cards .t3{border-top:4px solid #c9a227}
+/* flow */
+.flow{display:grid;gap:8px;margin:14px 0;counter-reset:f}
+.flow>div{display:grid;grid-template-columns:36px 1fr;gap:10px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--bg)}
+.flow>div::before{counter-increment:f;content:counter(f);width:30px;height:30px;border-radius:50%;background:var(--sea);color:#fff;display:grid;place-items:center;font-weight:700}
+.flow>div.last::before{background:var(--clay);content:"✓"}
+/* translator */
+.tr{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:12px 0;background:var(--bg)}
+.tr .gq{font-size:22px;margin:0 0 4px}
+.lvl{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:6px 0}
+.lvl button{border:0;background:none;color:var(--ink);padding:8px 14px;min-height:42px;font-size:14px}
+.lvl button[aria-pressed=true]{background:var(--clay);color:#fff}
+.tr .rows p{margin:.35em 0}
+/* quiz */
+.q{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:12px 0;background:var(--bg)}
+.q .p{margin:0 0 6px}.q .p .gr{font-size:1.25em}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.pick button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 14px;min-height:44px;font-size:15px;text-align:left}
+.pick button.ok{background:var(--ok);border-color:var(--okb)}
+.pick button.no{background:var(--clayBg);border-color:var(--clay)}
+.fb{min-height:1.4em;font-size:15px}
+.score{font-weight:700;color:var(--sea)}
+.ex{border:1px solid var(--line);border-radius:12px;padding:6px 16px 8px;margin:12px 0;background:var(--bg)}
+.ex .gq{font-size:21px;margin:8px 0}
+.sum{background:#0f4c5c;color:#fff}
+.sum h2{color:#fff}.sum ol{padding-left:1.3em}.sum li{margin:.5em 0}
+@media print{nav.toc,.lvl,.pick{display:none}details>summary{display:none}details>*{display:block!important}.hero,.sum{background:#fff!important;color:#000!important}.sum h2{color:#000!important}}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+<div>
+<p style="font-size:14px;letter-spacing:.06em;text-transform:uppercase;opacity:.8">Graecum · Xenia · ôn Lektion 12A–12B</p>
+<h1>Đối cách chỉ phương diện</h1>
+<p><i>Accusativus respectus / Graecus</i> · <i>Akkusativ der Beziehung</i></p>
+<p>Một đối cách không làm tân ngữ, mà khoanh vùng: câu nói đúng <b>xét về mặt nào</b>. Trang này gom lại 12A và bài 6 của 12B, thêm mẹo nhớ, tám cách dịch sang tiếng Đức và bài tập.</p>
+</div>
+<div class="board">
+<span class="big gr" lang="grc">κάμνω <span class="rs">τὴν κεφαλήν</span>.</span>
+<span class="askq">Đau xét về mặt nào? → cái đầu</span>
+<small><b>DE</b> Ich habe Kopfschmerzen. · <b>VI</b> Tôi đau <b>đầu</b>.<br>Để ý: tiếng Việt nói “đau đầu” y như tiếng Hy Lạp: tính chất trước, phương diện sau.</small>
+</div>
+</div></header>
+
+<nav class="toc" aria-label="Mục lục"><div class="scroll">
+<a href="#s1">1 · Là gì</a><a href="#s2">2 · Nhận diện</a><a href="#s3">3 · Mẹo nhớ</a><a href="#s4">4 · Dịch sang tiếng Đức</a><a href="#s5">5 · Ví dụ ba mức</a><a href="#s6">6 · Lưu ý</a><a href="#s7">7 · Bài tập</a><a href="#s8">Tóm tắt</a>
+</div></nav>
+
+<main>
+
+<section class="band" id="s1"><div class="wrap">
+<h2>1 · Là gì? Hình thức và chức năng</h2>
+<p>Nhắc lại cách cô hay dạy: <b>hình thức</b> là đối cách, nhưng <b>chức năng</b> thì nhiều. Đối cách chỉ phương diện là một <b>trạng ngữ</b> (<em>adverbiale Bestimmung</em>): nó không nhận hành động, mà giới hạn phạm vi của một tính từ hay động từ.</p>
+<div class="cards">
+<div class="t1"><b>Tân ngữ đối cách</b><span class="big gr" lang="grc">γράφω <span class="hd">τὴν ἐπιστολήν</span>.</span>Tôi viết <b>lá thư</b>. Lá thư <i>chịu</i> hành động viết.</div>
+<div class="t2"><b>Đối cách chỉ phương diện</b><span class="big gr" lang="grc">κάμνω <span class="rs">τὴν κεφαλήν</span>.</span>Tôi đau, <b>xét về mặt</b> cái đầu. Cái đầu không “bị đau” bởi tôi; nó chỉ cho biết đau ở đâu.</div>
+</div>
+<h3>Tên gọi</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Ngôn ngữ</th><th>Tên</th><th>Ghi chú</th></tr></thead>
+<tbody>
+<tr><td data-l="Ngôn ngữ">Tiếng Việt (lớp mình)</td><td data-l="Tên">đối cách chỉ phương diện</td><td data-l="Ghi chú">theo giáo trình r3</td></tr>
+<tr><td data-l="Ngôn ngữ">Tiếng Đức</td><td data-l="Tên"><i>Akkusativ der Beziehung</i>, <i>Akkusativ der Hinsicht</i></td><td data-l="Ghi chú">“Beziehung” = quan hệ, phương diện</td></tr>
+<tr><td data-l="Ngôn ngữ">Latin</td><td data-l="Tên"><i>accusativus respectus</i>, <i>accusativus Graecus</i></td><td data-l="Ghi chú">“Graecus” vì đây là lối nói Hy Lạp mà thơ Latin mượn</td></tr>
+<tr><td data-l="Ngôn ngữ">Tiếng Anh</td><td data-l="Tên"><i>accusative of respect / specification</i></td><td data-l="Ghi chú">Smyth §1600 trở đi</td></tr>
+</tbody></table></div>
+<p>Tiếng Latin văn xuôi dùng ablativ cho việc này (<i>ablativus limitationis</i>: <i>pede claudus</i>, “què chân”). Các nhà thơ mượn đối cách Hy Lạp, vì thế mới có tên <i>Graecus</i>:</p>
+<div class="tl">
+<p><span class="la">LA</span><i>os umerosque deo similis</i> (Vergil, Aeneis 1.589): Aeneas giống thần ở khuôn mặt và đôi vai.</p>
+<p><span class="la">LA</span><i>nuda pedem</i> (Ovid): chân trần, tức “trần xét về bàn chân”.</p>
+</div>
+<p class="note">Phần Latin để hiểu tên gọi, không cần thuộc.</p>
+</div></section>
+
+<section class="band alt" id="s2"><div class="wrap">
+<h2>2 · Nhận diện: loại trừ dần</h2>
+<p>Gặp một đối cách, các em đi qua năm câu hỏi. Đối cách chỉ phương diện là cái còn lại sau khi loại trừ.</p>
+<div class="flow">
+<div><span>Đứng sau <b>giới từ</b> (<span class="gr" lang="grc">εἰς, πρός, διά…</span>)? → đối cách sau giới từ.</span></div>
+<div><span>Là <b>chủ ngữ của nguyên mẫu / phân từ</b> sau động từ kích hoạt? → AcI / AcP.</span></div>
+<div><span>Chỉ <b>khoảng thời gian</b> (<span class="gr" lang="grc">πολλὰς ἡμέρας</span>)? → đối cách chỉ thời lượng.</span></div>
+<div><span>Động từ là <b>ngoại động</b> và cái đối cách này <b>chịu</b> hành động? → tân ngữ (cả đối cách kép: <span class="gr" lang="grc">διδάσκω τοὺς παῖδας τὰ γράμματα</span>).</span></div>
+<div class="last"><span>Còn lại, nhất là đi với <b>tính từ</b> hoặc <b>động từ chỉ trạng thái</b> → hỏi “<b>xét về mặt nào?</b>”. Trả lời được → đối cách chỉ phương diện.</span></div>
+</div>
+<h3>Những “khách quen” của cấu trúc này</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Nhóm</th><th>Từ hay đi kèm</th><th>Ví dụ</th></tr></thead>
+<tbody>
+<tr><td data-l="Nhóm">thân thể</td><td data-l="Từ"><span class="gr" lang="grc">τὸ σῶμα, ἡ κεφαλή, ὁ πούς, ὁ ὀφθαλμός</span></td><td data-l="Ví dụ"><span class="gr" lang="grc">κάμνει τὸν πόδα</span> · đau chân</td></tr>
+<tr><td data-l="Nhóm">tâm hồn, trí tuệ</td><td data-l="Từ"><span class="gr" lang="grc">ἡ ψυχή, ὁ νοῦς</span></td><td data-l="Ví dụ"><span class="gr" lang="grc">ταράττομαι τὴν ψυχήν</span> · rối lòng</td></tr>
+<tr><td data-l="Nhóm">phẩm chất, năng lực</td><td data-l="Từ"><span class="gr" lang="grc">ἡ ῥώμη, ἡ σοφία, ἡ ἀρετή, ἡ δόξα</span></td><td data-l="Ví dụ"><span class="gr" lang="grc">κακὸς τὴν δόξαν</span> · mang tiếng xấu</td></tr>
+<tr><td data-l="Nhóm">tên, dòng dõi</td><td data-l="Từ"><span class="gr" lang="grc">τὸ ὄνομα, τὸ γένος</span></td><td data-l="Ví dụ"><span class="gr" lang="grc">Ἀθηναῖος τὸ γένος</span> · người Athen gốc</td></tr>
+<tr><td data-l="Nhóm">kích thước</td><td data-l="Từ"><span class="gr" lang="grc">τὸ εὖρος, τὸ μῆκος</span></td><td data-l="Ví dụ">“một con sông, rộng hai plethron” (kiểu câu Xenophon hay viết trong Anabasis)</td></tr>
+<tr><td data-l="Nhóm">đại từ giống trung</td><td data-l="Từ"><span class="gr" lang="grc">ταῦτα, ἅ, πάντα, τὰ ἄλλα, οὐδέν</span></td><td data-l="Ví dụ"><span class="gr" lang="grc">ταῦτα ἀγαθός</span> · giỏi những điều này</td></tr>
+</tbody></table></div>
+<div class="memo"><b>Để hiểu, không cần thuộc:</b> vài “trạng từ” quen thuộc vốn là đối cách chỉ phương diện đã đông cứng: <span class="gr" lang="grc">τί;</span> “vì sao?” (xét về cái gì?), <span class="gr" lang="grc">οὐδέν</span> “chẳng chút nào”, <span class="gr" lang="grc">τὰ ἄλλα</span> “ngoài ra, về những mặt khác”.</div>
+</div></section>
+
+<section class="band" id="s3"><div class="wrap">
+<h2>3 · Mẹo dễ nhớ</h2>
+<div class="cards">
+<div class="t2"><b>Mẹo 1 · Tiếng Việt đã có sẵn</b>
+<p>Tiếng Việt ghép <b>tính từ + bộ phận/phương diện</b> y như tiếng Hy Lạp:</p>
+<p>đau <b>đầu</b> · <span class="gr" lang="grc">κάμνω τὴν κεφαλήν</span><br>đẹp <b>người</b> · <span class="gr" lang="grc">καλὸς τὸ σῶμα</span><br>tốt <b>bụng</b> · <span class="gr" lang="grc">ἀγαθὸς τὴν ψυχήν</span><br>xấu <b>tiếng</b> · <span class="gr" lang="grc">κακὸς τὴν δόξαν</span></p>
+<p class="note">Người Việt đọc đối cách chỉ phương diện gần như “miễn phí”. Khó là ở chỗ chuyển sang tiếng Đức.</p></div>
+<div class="t1"><b>Mẹo 2 · Một câu hỏi thần kỳ</b>
+<p>Đặt câu hỏi “<b>…, xét về mặt nào?</b>” ngay sau tính từ/động từ:</p>
+<p><span class="gr" lang="grc">δεινοί</span> ghê gớm, xét về mặt nào? → <span class="gr" lang="grc">σώματα</span>, thân thể.<br><span class="gr" lang="grc">ταράττομαι</span> tôi rối, xét về mặt nào? → <span class="gr" lang="grc">τὴν ψυχήν</span>, tâm hồn.</p>
+<p>Trả lời trơn tru được thì đúng là phương diện. Nếu câu hỏi tự nhiên hơn là “<b>cái gì?</b>” thì đó là tân ngữ.</p></div>
+<div class="t3"><b>Mẹo 3 · Ba nhịp dịch</b>
+<p><b>Hỏi</b> (xét về mặt nào?) → <b>Nháp</b> (<i>in Bezug auf …</i>) → <b>Đánh bóng</b> (một trong tám cách ở mục 4).</p>
+<p>Cô dạy đúng thứ tự này trên lớp, ở 12A lẫn bài 6 của 12B. Nháp nghe vụng là bình thường: nó chứng minh em đã hiểu đúng cấu trúc.</p></div>
+</div>
+</div></section>
+
+<section class="band alt" id="s4"><div class="wrap">
+<h2>4 · Tám cách dịch sang tiếng Đức</h2>
+<p>Đối cách tiếng Đức không làm được việc này (<i>*Ich leide den Kopf</i> là sai). Đây là hộp đồ nghề, từ sát chữ đến tự do:</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Cách</th><th>Khuôn</th><th>Ví dụ Hy Lạp</th><th>Tiếng Đức</th></tr></thead>
+<tbody>
+<tr><td data-l="Cách">1 · nháp</td><td data-l="Khuôn"><i>in Bezug auf, hinsichtlich</i> + danh từ</td><td data-l="Hy Lạp"><span class="gr" lang="grc">δεινοὶ σώματα</span></td><td data-l="Đức"><i>gewaltig in Bezug auf ihre Körper</i></td></tr>
+<tr><td data-l="Cách">2 · <i>an</i></td><td data-l="Khuôn">tính từ/động từ + <i>an</i> + tặng cách</td><td data-l="Hy Lạp"><span class="gr" lang="grc">κάμνω τὸν πόδα</span></td><td data-l="Đức"><i>Ich leide am Fuß.</i> · <i>krank am Herzen</i></td></tr>
+<tr><td data-l="Cách">3 · <i>von</i></td><td data-l="Khuôn">tính từ + <i>von</i> + danh từ (văn hơi trang trọng)</td><td data-l="Hy Lạp"><span class="gr" lang="grc">καλὸς τὸ σῶμα</span></td><td data-l="Đức"><i>schön von Gestalt</i> · <i>Athener von Geburt</i></td></tr>
+<tr><td data-l="Cách">4 · <i>in</i></td><td data-l="Khuôn">tính từ + <i>in</i> + tặng cách (năng lực, lĩnh vực)</td><td data-l="Hy Lạp"><span class="gr" lang="grc">ἀγαθὸς ταῦτα</span></td><td data-l="Đức"><i>gut in diesen Dingen</i> · <i>Jeder ist in dem gut, worin er sich auskennt.</i></td></tr>
+<tr><td data-l="Cách">5 · trạng từ</td><td data-l="Khuôn">tính từ có đuôi <i>-lich, -isch, -ig</i> làm trạng từ</td><td data-l="Hy Lạp"><span class="gr" lang="grc">ταράττομαι τὴν ψυχήν</span></td><td data-l="Đức"><i>seelisch aufgewühlt</i> · <i>körperlich stark</i> · <i>geistig verwirrt</i></td></tr>
+<tr><td data-l="Cách">6 · từ ghép</td><td data-l="Khuôn">danh từ + tính từ thành một chữ</td><td data-l="Hy Lạp"><span class="gr" lang="grc">δεινοὶ σώματα</span></td><td data-l="Đức"><i>kampfstark</i> · <i>herzkrank</i> · <i>großgewachsen</i></td></tr>
+<tr><td data-l="Cách">7 · đổi cấu trúc</td><td data-l="Khuôn"><i>haben</i> + tính từ định ngữ, hoặc <i>mir tut … weh</i></td><td data-l="Hy Lạp"><span class="gr" lang="grc">κακὸς τὴν δόξαν</span></td><td data-l="Đức"><i>hat einen schlechten Ruf</i> · <i>Mir tun die Füße weh.</i> · <i>Ich habe Kopfschmerzen.</i></td></tr>
+<tr><td data-l="Cách">8 · cụm cố định</td><td data-l="Khuôn"><span class="gr" lang="grc">ὄνομα</span> → <i>namens, mit Namen</i>; <span class="gr" lang="grc">γένος</span> → <i>gebürtig, der Herkunft nach</i></td><td data-l="Hy Lạp"><span class="gr" lang="grc">ἀνὴρ ὄνομα Σωκράτης</span></td><td data-l="Đức"><i>ein Mann namens Sokrates</i></td></tr>
+</tbody></table></div>
+<div class="memo"><b>Chọn cách nào?</b> Thân thể → thường cách 2 hoặc 7. Tâm hồn, trí tuệ → cách 5. Năng lực, lĩnh vực → cách 4. Tên, gốc gác → cách 8. Muốn văn hay mà gọn → thử cách 6. Còn phân vân → cứ để nháp (cách 1), không sai.</div>
+</div></section>
+
+<section class="band" id="s5"><div class="wrap">
+<h2>5 · Ví dụ: tự dịch, rồi mở từng mức</h2>
+<p>Mỗi câu: dịch nháp với <i>in Bezug auf</i> trước, rồi bấm để so. Câu 1–6 là câu của lớp (12A, bài 6 của 12B); câu 7–10 cô thêm.</p>
+<div id="trs"></div>
+</div></section>
+
+<section class="band alt" id="s6"><div class="wrap">
+<h2>6 · Lưu ý, chỗ hay vấp</h2>
+<div class="warn"><b>1 · Mạo từ Hy Lạp = đại từ sở hữu tiếng Đức</b><br><span class="gr" lang="grc">κάμνω τὴν κεφαλήν</span>: tiếng Hy Lạp nói “cái đầu”, tiếng Đức phải nói <i>meinen Kopf</i> hoặc dùng <i>mir</i>. Bộ phận cơ thể thì hiểu là của chính chủ ngữ.</div>
+<div class="warn"><b>2 · Tính từ có thể phải “đổi chỗ bám”</b><br><span class="gr" lang="grc">ὁ διδάσκαλός ἐστι κακὸς τὴν δόξαν</span>: trong tiếng Hy Lạp, <span class="gr" lang="grc">κακός</span> hợp với thầy giáo. Trong bản dịch hay (<i>hat einen schlechten Ruf</i>), “schlecht” chuyển sang bổ nghĩa cho danh tiếng. Một bạn đã hỏi chuyện này ở 12A; cô xác nhận: muốn tiếng Đức tự nhiên thì không có cách khác.</div>
+<div class="warn"><b>3 · Đại từ quan hệ cũng có thể là phương diện</b><br><span class="gr" lang="grc">Ἕκαστος ταῦτα ἀγαθός ἐστιν, ἃ σοφός ἐστιν.</span> Cả <span class="gr" lang="grc">ταῦτα</span> lẫn <span class="gr" lang="grc">ἅ</span> đều là đối cách chỉ phương diện, nên trong bản nháp phải lặp “in Bezug auf” hai lần, rồi bản hay dùng <i>in … in denen</i>.</div>
+<div class="warn"><b>4 · Đừng nhầm với tân ngữ ở động từ có hai nghĩa</b><br><span class="gr" lang="grc">κάμνω</span> có thể là “mệt, đau” (nội động, đi với phương diện). <span class="gr" lang="grc">ταράττω</span> chủ động là “làm rối” và có tân ngữ: <span class="gr" lang="grc">ταράττει τὴν πόλιν</span>, nó làm rối loạn thành phố. Sang trung-bị động (<span class="gr" lang="grc">ταράττομαι</span>, tôi bị rối) thì đối cách còn lại mới là phương diện.</div>
+<div class="warn"><b>5 · Số ít hay số nhiều không quan trọng như mình tưởng</b><br><span class="gr" lang="grc">οἱ Σπαρτιᾶται σώματα δεινοί</span>: số nhiều vì nhiều người, mỗi người một thân. Câu khác có thể dùng số ít cho cả nhóm. Dịch theo cái tự nhiên trong tiếng Đức.</div>
+<div class="warn"><b>6 · Ghi chép 12a có một chỗ nhầm</b><br>Mục lục ghi “Sở hữu cách chỉ quan hệ (Akkusativ der Beziehung)”. Phải là <b>đối cách</b>: <i>Akkusativ</i>, không phải <i>Genitiv</i>.</div>
+</div></section>
+
+<section class="band" id="s7"><div class="wrap">
+<h2>7 · Bài tập</h2>
+
+<h3>A · Đối cách này làm chức năng gì?</h3>
+<p>Nhìn cụm in đậm trong mỗi câu, chọn chức năng.</p>
+<div id="qa"></div>
+<p class="score" id="scA"></p>
+
+<h3>B · Bản dịch nào tự nhiên nhất?</h3>
+<div id="qb"></div>
+<p class="score" id="scB"></p>
+
+<h3>C · Dịch hai lần: nháp rồi tự nhiên</h3>
+<p>Phỏng theo BT 18.8 của giáo trình. Từ mới: <span class="gr" lang="grc">ὁ βίος</span> cuộc đời; <span class="gr" lang="grc">εὐδαίμων</span> hạnh phúc; <span class="gr" lang="grc">διαφέρω</span> + sở hữu cách: vượt hơn ai.</p>
+<div id="qc"></div>
+
+<h3>D · Đi ngược: từ tiếng Đức sang tiếng Hy Lạp</h3>
+<p>Dùng từ đã biết. Mấu chốt: tìm tính từ/động từ chính, rồi đặt phương diện ở đối cách.</p>
+<div id="qd"></div>
+</div></section>
+
+<section class="band sum" id="s8"><div class="wrap">
+<h2>Tóm tắt: điều cần nhớ</h2>
+<ol>
+<li>Đối cách chỉ phương diện = một <b>trạng ngữ</b> giới hạn phạm vi: câu nói đúng <b>xét về mặt nào</b>.</li>
+<li>Hay đi với <b>tính từ</b> và <b>động từ trạng thái</b>; danh từ thường là thân thể, tâm hồn, phẩm chất, tên, dòng dõi, hoặc đại từ giống trung.</li>
+<li>Nhận diện bằng loại trừ: không giới từ, không AcI/AcP, không thời lượng, không chịu hành động → hỏi “xét về mặt nào?”.</li>
+<li>Tiếng Việt có sẵn khuôn này: <b>đau đầu, đẹp người, tốt bụng</b>.</li>
+<li>Dịch ba nhịp: hỏi → nháp <i>in Bezug auf</i> → đánh bóng bằng <i>an / von / in</i>, trạng từ <i>-lich</i>, từ ghép, <i>haben</i>, <i>namens</i>.</li>
+<li>Mạo từ Hy Lạp thường thành đại từ sở hữu tiếng Đức; tính từ có thể phải đổi chỗ bám.</li>
+</ol>
+<p class="note" style="color:#fff;opacity:.8">Tra thêm: Smyth §1600 trở đi (Accusative of Respect); Bornemann–Risch, phần cú pháp đối cách.</p>
+</div></section>
+
+</main>
+
+<script>
+(function(){
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+/* 5. ví dụ ba mức */
+var T=[
+ ['κάμνω τὴν κεφαλήν.','Ich leide in Bezug auf den Kopf.','Ich habe Kopfschmerzen. / Mir tut der Kopf weh.','Tôi đau đầu.','12A. Cách 7. κάμνω: mệt, đau; τὴν κεφαλήν: phương diện.'],
+ ['ὁ διδάσκαλός ἐστι κακὸς τὴν δόξαν.','Der Lehrer ist schlecht in Bezug auf seinen Ruf.','Der Lehrer hat einen schlechten Ruf.','Ông thầy ấy mang tiếng xấu.','12A. Cách 7; κακός phải chuyển sang bổ nghĩa cho Ruf.'],
+ ['ἡ θεά ἐστι φοβερὰ τὴν ῥώμην.','Die Göttin ist furchtbar in Bezug auf ihre Stärke.','Die Göttin ist furchtbar stark. / … hat eine furchterregende Stärke.','Nữ thần mạnh khủng khiếp.','12A. φοβερά hợp với θεά (chủ cách số ít giống cái).'],
+ ['Οἱ Σπαρτιᾶται σώματα δεινοὶ ἦσαν.','Die Spartaner waren gewaltig in Bezug auf ihre Körper.','Die Spartaner hatten gewaltige Körper. / … waren körperlich kampfstark.','Người Sparta có thân hình ghê gớm.','12B, bài 6.1. Cách 7, 5 hoặc 6. δεινός: ghê gớm; cũng: giỏi.'],
+ ['Ταράττομαι τὴν ψυχήν.','Ich bin verwirrt in Bezug auf meine Seele.','Ich bin seelisch aufgewühlt. / … geistig verwirrt.','Tâm hồn tôi rối bời.','12B, bài 6.2. Cách 5. Cùng gốc với ἀταραξία, sự bình thản của tâm hồn.'],
+ ['Ἕκαστος ταῦτα ἀγαθός ἐστιν, ἃ σοφός ἐστιν.','Jeder ist in Bezug auf diese Dinge gut, in Bezug auf die er weise ist.','Jeder ist in den Dingen gut, in denen er kundig ist. / Jeder ist in dem gut, worin er sich auskennt.','Ai cũng giỏi ở những điều mình am tường.','12B, bài 6.3. Cách 4. Cả ταῦτα và ἅ đều là phương diện.'],
+ ['ἡ παρθένος καλή ἐστι τοὺς ὀφθαλμούς.','Das Mädchen ist schön in Bezug auf die Augen.','Das Mädchen hat schöne Augen.','Cô gái có đôi mắt đẹp.','Cách 7. ὁ ὀφθαλμός: con mắt. Cùng kiểu với “đẹp người” trong tiếng Việt.'],
+ ['ἀνὴρ Ἀθηναῖος τὸ γένος','ein Mann, ein Athener in Bezug auf die Herkunft','ein gebürtiger Athener / ein Athener von Geburt','một người đàn ông gốc Athen','Cách 3 hoặc 8. τὸ γένος (biến cách thứ ba, giống trung): dòng dõi, xuất thân.'],
+ ['ἀνὴρ ὄνομα Σωκράτης','ein Mann, Sokrates in Bezug auf den Namen','ein Mann namens Sokrates','một người tên là Sokrates','Cách 8. Không có mạo từ; rất hay gặp khi giới thiệu nhân vật.'],
+ ['Σωκράτης τῶν ἄλλων διαφέρει τὴν σοφίαν.','Sokrates unterscheidet sich von den anderen in Bezug auf die Weisheit.','Sokrates übertrifft die anderen an Weisheit.','Sokrates hơn người khác về trí tuệ.','Cách 2 (übertreffen an). διαφέρω + sở hữu cách (τῶν ἄλλων): vượt hơn ai.']
+];
+var box=document.getElementById('trs');
+T.forEach(function(t,i){
+ var d=document.createElement('div');d.className='tr';
+ d.innerHTML='<p class="gq gr" lang="grc"></p><div class="lvl" role="group" aria-label="Mức dịch"><button data-l="0" aria-pressed="true">Tự dịch</button><button data-l="1" aria-pressed="false">Nháp</button><button data-l="2" aria-pressed="false">Tự nhiên</button></div><div class="rows"></div>';
+ d.querySelector('.gq').textContent=(i+1)+'. '+t[0];
+ var rows=d.querySelector('.rows');
+ function show(l){d.querySelectorAll('.lvl button').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.l===l)});
+  if(l===0){rows.innerHTML='<p class="note">Hỏi “xét về mặt nào?”, rồi dịch nháp trước khi bấm.</p>';return}
+  rows.innerHTML='<p><span class="de">DE</span><i></i></p>'+(l===2?'<p><span class="vi">VI</span><span class="v"></span></p><p class="note"></p>':'<p class="note">Đúng ngữ pháp, nhưng chưa ai nói vậy.</p>');
+  rows.querySelector('i').textContent=l===1?t[1]:t[2];
+  if(l===2){rows.querySelector('.v').textContent=t[3];rows.querySelectorAll('.note')[0].textContent=t[4];}
+ }
+ d.querySelectorAll('.lvl button').forEach(function(b){b.addEventListener('click',function(){show(+b.dataset.l)})});
+ show(0);box.appendChild(d);
+});
+/* quiz builder */
+function build(id,sc,items,label){
+ var root=document.getElementById(id),scEl=document.getElementById(sc),done={},right=0;
+ items.forEach(function(it,i){
+  var q=document.createElement('div');q.className='q';
+  var p=document.createElement('p');p.className='p';p.innerHTML='<b>'+(i+1)+'.</b> ';
+  var g=document.createElement('span');
+  if(it.g){g.className='gr';g.lang='grc';g.innerHTML=it.g;}else{g.innerHTML=it.t;}
+  p.appendChild(g);q.appendChild(p);
+  var pk=document.createElement('div');pk.className='pick';var fb=document.createElement('p');fb.className='fb';
+  it.o.forEach(function(o,j){var b=document.createElement('button');b.textContent=o;b.addEventListener('click',function(){
+   pk.querySelectorAll('button').forEach(function(x){x.classList.remove('ok','no')});
+   var ok=j===it.a;b.classList.add(ok?'ok':'no');fb.textContent=(ok?'Đúng. ':'Chưa đúng. ')+it.e;
+   if(!(i in done)){done[i]=ok;if(ok)right++;}
+   if(Object.keys(done).length===items.length)scEl.textContent=label+': lần chọn đầu đúng '+right+'/'+items.length+'.';
+  });pk.appendChild(b);});
+  q.appendChild(pk);q.appendChild(fb);root.appendChild(q);
+ });
+}
+var F=['tân ngữ','phương diện','thời lượng','chủ ngữ AcI','sau giới từ'];
+build('qa','scA',[
+ {g:'ὁ παῖς κάμνει <b>τοὺς ὀφθαλμούς</b>.',o:F,a:1,e:'κάμνω “đau” là trạng thái; đau xét về mặt nào? → mắt. Đứa trẻ đau mắt.'},
+ {g:'ὁ παῖς γράφει <b>τὴν ἐπιστολήν</b>.',o:F,a:0,e:'γράφω ngoại động; lá thư chịu hành động viết.'},
+ {g:'<b>πολλὰς ἡμέρας</b> μένομεν.',o:F,a:2,e:'Chỉ khoảng thời gian: chúng tôi ở lại nhiều ngày.'},
+ {g:'δεῖ <b>τοὺς παῖδας</b> τὰ γράμματα μανθάνειν.',o:F,a:3,e:'δεῖ kích hoạt AcI; τοὺς παῖδας là chủ ngữ của μανθάνειν. (τὰ γράμματα là tân ngữ của nguyên mẫu.)'},
+ {g:'ἡ θεὰ φοβερά ἐστι <b>τὴν ῥώμην</b>.',o:F,a:1,e:'Tính từ φοβερά + đối cách: đáng sợ xét về sức mạnh.'},
+ {g:'ὁ ὄχλος τρέχει <b>εἰς τὴν ἀγοράν</b>.',o:F,a:4,e:'εἰς + đối cách: hướng tới đâu.'},
+ {g:'διδάσκω τοὺς παῖδας <b>τὰ γράμματα</b>.',o:F,a:0,e:'Bẫy! διδάσκω có đối cách kép: dạy ai (τοὺς παῖδας) cái gì (τὰ γράμματα). Cả hai là tân ngữ. Hỏi “cái gì?” tự nhiên hơn “xét về mặt nào?”.'},
+ {g:'οἱ Σπαρτιᾶται <b>σώματα</b> δεινοὶ ἦσαν.',o:F,a:1,e:'Không mạo từ vẫn là phương diện: ghê gớm xét về thân thể.'}
+],'Chức năng');
+build('qb','scB',[
+ {g:'κάμνω τοὺς πόδας.',o:['Ich leide die Füße.','Mir tun die Füße weh.','Ich mache die Füße müde.'],a:1,e:'Bản 1 dùng đối cách tiếng Đức (sai); bản 3 biến phương diện thành tân ngữ. “Mir tun die Füße weh” là cách 7.'},
+ {g:'ταράττομαι τὸν νοῦν.',o:['Ich bin geistig verwirrt.','Ich verwirre den Verstand.','Ich bin verwirrt mit dem Verstand.'],a:0,e:'Cách 5: trạng từ -ig/-lich. Bản 2 đọc nhầm thành chủ động có tân ngữ.'},
+ {g:'ὁ στρατηγὸς Πέρσης ἐστὶ τὸ γένος.',o:['Der Feldherr ist ein Perser die Herkunft.','Der Feldherr ist ein gebürtiger Perser.','Der Feldherr gebiert einen Perser.'],a:1,e:'Cách 8: gebürtig / von Geburt. (Πέρσης: người Ba Tư.)'},
+ {g:'ἡ κόρη σοφή ἐστι τὴν μουσικήν.',o:['Das Mädchen ist weise die Musik.','Das Mädchen ist in der Musik kundig.','Das Mädchen macht die Musik weise.'],a:1,e:'Cách 4: in + tặng cách cho lĩnh vực năng lực. (ἡ κόρη: cô gái; ἡ μουσική: âm nhạc.)'}
+],'Bản dịch');
+/* C, D: đáp án ẩn */
+function reveal(id,items){var r=document.getElementById(id);items.forEach(function(it,i){
+ var e=document.createElement('div');e.className='ex';
+ e.innerHTML='<p class="gq"><b>'+(i+1)+'.</b> <span></span></p><p class="note"></p><details><summary>Xem đáp án</summary><div class="tl"></div></details>';
+ var s=e.querySelector('.gq span');if(it.g){s.className='gr';s.lang='grc';}s.textContent=it.q;
+ e.querySelector('.note').textContent=it.h;
+ var tl=e.querySelector('.tl');it.a.forEach(function(x){var p=document.createElement('p');p.innerHTML='<span class="'+x[0]+'"></span><span></span>';p.firstChild.textContent=x[1];p.lastChild.textContent=x[2];tl.appendChild(p);});
+ r.appendChild(e);});}
+reveal('qc',[
+ {g:1,q:'ἀγαθὸς τὸ σῶμα',h:'Gợi ý: tiếng Việt nói gọn bằng hai chữ.',a:[['de','nháp','gut in Bezug auf den Körper'],['de','tự nhiên','körperlich gesund / kräftig, gut gebaut'],['vi','VI','khoẻ người, thân thể tốt']]},
+ {g:1,q:'κακὸς τὴν δόξαν',h:'Gợi ý: nhớ câu ông thầy ở 12A.',a:[['de','nháp','schlecht in Bezug auf den Ruf'],['de','tự nhiên','mit schlechtem Ruf / der einen schlechten Ruf hat'],['vi','VI','mang tiếng xấu']]},
+ {g:1,q:'σοφὸς τὸν λόγον',h:'Gợi ý: λόγος ở đây là lời nói, cách ăn nói.',a:[['de','nháp','weise in Bezug auf die Rede'],['de','tự nhiên','redegewandt / klug im Reden'],['vi','VI','khéo ăn nói']]},
+ {g:1,q:'εὐδαίμων τὸν βίον',h:'Gợi ý: cách 4 hoặc 5.',a:[['de','nháp','glücklich in Bezug auf das Leben'],['de','tự nhiên','glücklich in seinem Leben / ein glückliches Leben führend'],['vi','VI','sống hạnh phúc, có cuộc đời hạnh phúc']]},
+ {g:1,q:'Ὁ παῖς κάμνει τὸν πόδα.',h:'BT 18.4a. ὁ πούς, τοῦ ποδός: bàn chân.',a:[['de','nháp','Der Junge leidet in Bezug auf den Fuß.'],['de','tự nhiên','Dem Jungen tut der Fuß weh. / Der Junge hat Schmerzen am Fuß.'],['vi','VI','Đứa trẻ đau chân.']]},
+ {g:1,q:'Οἱ ἄνθρωποι κάμνουσι τὰς κεφαλάς.',h:'BT 18.4b. Để ý số nhiều: mỗi người một cái đầu.',a:[['de','nháp','Die Menschen leiden in Bezug auf die Köpfe.'],['de','tự nhiên','Die Menschen haben Kopfschmerzen.'],['vi','VI','Mọi người đau đầu.']]}
+]);
+reveal('qd',[
+ {q:'Der Junge hat Kopfschmerzen.',h:'Động từ: κάμνω.',a:[['de','Hy Lạp','ὁ παῖς κάμνει τὴν κεφαλήν.'],['vi','lưu ý','Không viết “τὴν κεφαλὴν αὐτοῦ”: mạo từ đã đủ nghĩa “của mình”.']]},
+ {q:'Die Göttin ist schön von Gestalt.',h:'Tính từ: καλός, -ή, -όν; hợp với θεά.',a:[['de','Hy Lạp','ἡ θεὰ καλή ἐστι τὸ σῶμα.'],['vi','lưu ý','καλή chủ cách số ít giống cái; τὸ σῶμα đối cách (trùng dạng chủ cách ở giống trung).']]},
+ {q:'Die Spartaner sind seelisch stark.',h:'Tính từ: ἀγαθός hoặc δεινός; phương diện: ἡ ψυχή.',a:[['de','Hy Lạp','οἱ Σπαρτιᾶται ἀγαθοί εἰσι τὰς ψυχάς. (hoặc τὴν ψυχήν)'],['vi','lưu ý','Số ít hay số nhiều ở phương diện đều chấp nhận được (lưu ý 5).']]},
+ {q:'Ich bin in diesen Dingen weise.',h:'Đại từ giống trung số nhiều làm phương diện.',a:[['de','Hy Lạp','ταῦτα σοφός εἰμι.'],['vi','lưu ý','ταῦτα: đối cách số nhiều giống trung, giống bài 6.3.']]}
+]);
+var links=[].slice.call(document.querySelectorAll('nav.toc a'));
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})})},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('main section[id]').forEach(function(s){io.observe(s)});}
+})();
+</script>
+</body>
+</html>
