@@ -55,7 +55,7 @@ details{border:1px solid var(--line);border-radius:12px;padding:4px 14px;margin:
 </style>
 <header class="hero band"><div class="wrap">
   <h1>Biến cách thứ ba: thân từ đa dạng, đuôi thống nhất</h1>
-  <p class="sub">Biến cách thứ ba (<i>dritte Deklination</i>): bảng chia, quy tắc ghép âm, bất quy tắc, mẹo nhớ và bài tập. Chọn một danh từ để xem nó chia thế nào, phần nào là thân, phần nào là đuôi.</p>
+  <p class="sub">Biến cách thứ ba (<i>dritte Deklination</i>): bảng chia, quy tắc ghép âm, bất quy tắc, mẹo nhớ và bài tập. Chọn một danh từ để xem nó chia thế nào, phần nào là thân, phần nào là đuôi. Gặp một dạng đã chia trong bài và chưa biết nó thuộc từ nào? Xem mục <a href="#tra-nguoc" style="color:#f0a36f">2. Tra ngược</a>.</p>
   <div class="mach">
     <div class="mtop">
       <div><label for="noun">Danh từ</label><br><select id="noun"></select></div>
@@ -67,7 +67,7 @@ details{border:1px solid var(--line);border-radius:12px;padding:4px 14px;margin:
   </div>
 </div></header>
 <div class="meander" aria-hidden="true"></div>
-<nav class="nav" aria-label="Mục lục"><a href="#toan-canh">1. Toàn cảnh</a><a href="#bat">2. Phụ âm bật</a><a href="#long">3. Âm lỏng</a><a href="#nu">4. Thân ν, ντ</a><a href="#nguyen-am">5. Thân σ, ι, ευ, υ</a><a href="#bqt">6. Bất quy tắc</a><a href="#meo">7. Mẹo nhớ</a><a href="#bt">8. Bài tập</a><a href="#tn">9. Thuật ngữ</a></nav>
+<nav class="nav" aria-label="Mục lục"><a href="#toan-canh">1. Toàn cảnh</a><a href="#tra-nguoc">2. Tra ngược</a><a href="#doan-gioong">2b. Đoán giống</a><a href="#bat">3. Phụ âm bật</a><a href="#long">4. Lưu âm</a><a href="#nu">5. Thân ν, ντ</a><a href="#nguyen-am">6. Thân σ, ι, ευ, υ</a><a href="#bqt">7. Bất quy tắc</a><a href="#meo">8. Mẹo nhớ</a><a href="#bt">9. Bài tập</a><a href="#tn">10. Thuật ngữ</a></nav>
 
 <section class="band" id="toan-canh"><div class="wrap">
   <h2>1. Bức tranh toàn cảnh</h2>
@@ -79,7 +79,7 @@ details{border:1px solid var(--line);border-radius:12px;padding:4px 14px;margin:
       <tr><th>sở hữu cách</th><td class="gr en">-ος</td><td class="gr en">-ος</td><td class="gr en">-ων</td><td class="gr en">-ων</td></tr>
       <tr><th>tặng cách</th><td class="gr en">-ι</td><td class="gr en">-ι</td><td class="gr en">-σι(ν)</td><td class="gr en">-σι(ν)</td></tr>
       <tr><th>đối cách</th><td><span class="gr en">-α</span> (đôi khi <span class="gr en">-ν</span>)</td><td>trần</td><td class="gr en">-ας</td><td class="gr en">-α</td></tr>
-      <tr><th>hô cách</th><td colspan="2">thường trùng chủ cách; một số nhóm dùng thân trần (mục 3, 6)</td><td colspan="2">trùng chủ cách</td></tr>
+      <tr><th>hô cách</th><td colspan="2">thường trùng chủ cách; một số nhóm dùng thân trần (mục 4, 7)</td><td colspan="2">trùng chủ cách</td></tr>
     </tbody></table></div>
   <p style="font-size:14.5px;color:var(--mute)">(ν) là âm /n/ nối cuối (<i>ν ephelkystikon</i>): thêm cho dễ đọc, không đổi nghĩa. Chủ cách thêm <span class="gr">-ς</span> gọi là kiểu sigma; không thêm gì gọi là kiểu trần.</p>
 
@@ -100,9 +100,151 @@ details{border:1px solid var(--line);border-radius:12px;padding:4px 14px;margin:
   </div>
 </div></section>
 
+<style>
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:1em 0}
+.flow div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);font-size:14.5px;position:relative}
+.flow b{display:block;color:var(--clay);font-size:15px;margin-bottom:2px}
+@media(max-width:760px){.flow{grid-template-columns:minmax(0,1fr)}}
+.lk{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:clamp(14px,2.6vw,22px);margin:1em 0}
+.lkforms{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}.lkforms button{font-family:"Gentium Book Plus","Noto Serif",serif;font-size:18px;min-height:40px;padding:4px 12px}
+.lkforms button[aria-pressed=true]{background:var(--glaze);color:var(--onglaze);border-color:var(--glaze)}
+.lkword{font-family:"Gentium Book Plus","Noto Serif",serif;font-size:clamp(30px,5vw,42px);margin:.1em 0 .3em}
+.lksteps{list-style:none;padding:0;margin:0;counter-reset:s}
+.lksteps li{counter-increment:s;position:relative;padding:10px 12px 10px 46px;border-radius:10px;margin:6px 0;background:var(--clayS)}
+.lksteps li::before{content:counter(s);position:absolute;left:11px;top:10px;width:24px;height:24px;border-radius:50%;background:var(--clay);color:#fff;font-weight:700;display:grid;place-items:center;font-size:13px}
+.lksteps li b{display:block;font-size:13.5px;color:var(--clay)}
+.lkact{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.lkact .go{background:var(--clay);border-color:var(--clay);color:#fff;font-weight:600}
+.free{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.free input{font:inherit;font-family:"Gentium Book Plus","Noto Serif",serif;font-size:20px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:6px 12px;background:var(--bg);color:var(--ink);flex:1 1 220px}
+.free input:focus-visible{outline:3px solid var(--vi);outline-offset:2px}
+.fout{margin-top:10px;font-size:15.5px}.fout a{color:var(--vi)}
+.art td.gr{font-size:18px}
+</style>
+<section class="band" id="tra-nguoc"><div class="wrap">
+  <h2>2. Tra ngược: từ một dạng đã chia về dạng từ điển</h2>
+  <p>Trong bản văn, các em ít khi gặp chủ cách. Các em gặp <span class="gr">δαίμοσιν</span>, <span class="gr">Ἀπόλλωνα</span>, <span class="gr">Πανί</span>… mà từ điển chỉ ghi <strong>chủ cách + sở hữu cách + giống</strong>. Vậy phải đi ngược. Cô làm thành năm bước, lần nào cũng theo đúng thứ tự này.</p>
+  <div class="flow">
+    <div><b>1. Đọc đuôi</b>Đuôi cho biết những cách/số <em>có thể</em> (bảng A). Có khi một đuôi có hai, ba khả năng.</div>
+    <div><b>2. Hỏi câu văn</b>Mạo từ, giới từ, động từ, hoà hợp loại bớt khả năng.</div>
+    <div><b>3. Bỏ đuôi → thân</b>Nếu là chủ cách số ít hoặc tặng cách số nhiều thì thân bị che: dò ngược quy tắc ghép (bảng B).</div>
+    <div><b>4. Cuối thân → nhóm</b>Từ nhóm dựng lại chủ cách + sở hữu cách, rồi kiểm tra bằng từ điển (bảng C).</div>
+    <div><b>5. Giống → mạo từ</b>Đoán giống theo 4 bước (<a href="#doan-gioong">ngay dưới</a>), chốt bằng từ điển; cách và số lấy từ dạng đang gặp (bảng D).</div>
+  </div>
+
+  <h3>Máy tra ngược: bấm một từ, đi từng bước</h3>
+  <div class="lk">
+    <div class="lkforms" id="lkforms" role="group" aria-label="Chọn dạng để tra"></div>
+    <div class="lkword" id="lkword" lang="grc"></div>
+    <ol class="lksteps" id="lksteps"></ol>
+    <div class="lkact"><button class="go" id="lknext">Bước tiếp</button><button id="lkall">Hiện cả 5 bước</button><button id="lkreset">Làm lại</button><button id="lktab">Mở bảng chia đầy đủ</button></div>
+  </div>
+
+  <h3>Thử với từ của em</h3>
+  <p>Dán hoặc gõ một dạng danh từ (có hay không có dấu đều được). Máy chỉ đọc đuôi và gợi ý bước 1 và bước 3; từ điển mới chốt được. Bấm Logeion để tra dạng đã chia.</p>
+  <div class="free"><label for="fin" class="visually-hidden" style="position:absolute;left:-9999px">Dạng cần tra</label><input id="fin" lang="grc" placeholder="vd. κυσίν, γυναῖκας, ῥήτορσι" autocomplete="off"><button id="fgo">Đọc đuôi</button></div>
+  <div class="fout" id="fout" aria-live="polite"></div>
+
+  <h3>Bảng A · Đuôi → những khả năng</h3>
+  <p>Cột giữa là cách đọc theo biến cách thứ ba; cột phải là những “kẻ mạo danh” cùng đuôi mà các em phải loại trừ ở bước 2.</p>
+  <div class="scroll"><table><thead><tr><th>Đuôi</th><th>Biến cách thứ ba</th><th>Cùng đuôi, nhưng là…</th></tr></thead><tbody>
+    <tr><td class="gr">-ι</td><td>tặng cách số ít (<span class="gr">Πανί, ῥήτορι</span>)</td><td>gần như không có: chia 1 và 2 viết <span class="gr">-ῳ, -ᾳ, -ῃ</span> (iota hạ ký)</td></tr>
+    <tr><td class="gr">-ες</td><td>chủ (hoặc hô) cách số nhiều (<span class="gr">δαίμονες</span>)</td><td>gần như không có: chắc chắn nhất</td></tr>
+    <tr><td class="gr">-σι(ν), -ξι(ν), -ψι(ν)</td><td>tặng cách số nhiều (<span class="gr">δαίμοσιν, φύλαξι</span>)</td><td>động từ ngôi 3 số nhiều (<span class="gr">λέγουσι</span>); trong Homer tặng cách số nhiều chia 1/2 <span class="gr">-οισι, -ῃσι</span></td></tr>
+    <tr><td class="gr">-ος</td><td>sở hữu cách số ít (<span class="gr">Ποσειδῶνος</span>)</td><td>chủ cách số ít chia 2 (<span class="gr">λόγος</span>); chủ/đối cách thân σ trung (<span class="gr">γένος</span>)</td></tr>
+    <tr><td class="gr">-α</td><td>đối cách số ít đực/cái (<span class="gr">Ἀπόλλωνα</span>); chủ/đối số nhiều trung (<span class="gr">σώματα</span>)</td><td>số nhiều trung chia 2 (<span class="gr">δῶρα</span>); chủ cách số ít chia 1 (<span class="gr">θάλαττα</span>)</td></tr>
+    <tr><td class="gr">-ας</td><td>đối cách số nhiều (<span class="gr">Φαίακας</span>)</td><td>chia 1: sở hữu cách số ít, đối cách số nhiều (<span class="gr">χώρας</span>), chủ cách đực (<span class="gr">νεανίας</span>)</td></tr>
+    <tr><td class="gr">-ων</td><td>sở hữu cách số nhiều (<span class="gr">δαιμόνων</span>)</td><td>chủ cách số ít thân ν, ντ (<span class="gr">δαίμων, γέρων</span>); sở hữu số nhiều của mọi lớp</td></tr>
+    <tr><td class="gr">-ν (sau ι, υ, αυ, ου)</td><td>đối cách số ít thân ι, υ và kiểu <span class="gr">χάριν, βοῦν, ναῦν</span></td><td>đối cách chia 1/2 <span class="gr">-ον, -ην, -αν</span></td></tr>
+    <tr><td class="gr">-ους</td><td>sở hữu cách số ít thân σ (<span class="gr">γένους, Σωκράτους</span>)</td><td>đối cách số nhiều chia 2 (<span class="gr">λόγους</span>)</td></tr>
+    <tr><td class="gr">-εως</td><td>sở hữu cách số ít thân ι, ευ (<span class="gr">πόλεως, βασιλέως</span>)</td><td>—</td></tr>
+    <tr><td class="gr">-ει</td><td>tặng cách số ít thân σ, ι, ευ (<span class="gr">γένει, πόλει, βασιλεῖ</span>)</td><td>động từ ngôi 3 số ít (<span class="gr">λέγει</span>)</td></tr>
+    <tr><td class="gr">-εις</td><td>chủ/đối cách số nhiều thân ι, ευ (<span class="gr">πόλεις</span>)</td><td>động từ ngôi 2 số ít (<span class="gr">λέγεις</span>)</td></tr>
+    <tr><td class="gr">-η</td><td>chủ/đối số nhiều thân σ trung (<span class="gr">γένη</span>); đối cách tên <span class="gr">-ης</span> (<span class="gr">Σωκράτη</span>)</td><td>chủ cách số ít chia 1 (<span class="gr">τιμή</span>)</td></tr>
+    <tr><td class="gr">-ξ, -ψ, -ρ, -ν, -ς (hết từ)</td><td>chủ cách số ít (<span class="gr">Φαίαξ, γύψ, ῥήτωρ, Πάν, ἐλπίς</span>)</td><td>chủ cách là dạng có trong từ điển: tra thẳng</td></tr>
+  </tbody></table></div>
+
+  <h3>Bảng B · Thân bị che: dò ngược quy tắc ghép</h3>
+  <p>Chỉ hai chỗ che thân: chủ cách số ít và tặng cách số nhiều. Ở các cách khác (<span class="gr">-ος, -ι, -α, -ες, -ων, -ας</span>) chỉ cần bỏ đuôi là ra thân nguyên vẹn. Vì thế mẹo nhanh nhất là: <strong>nếu trong bài có dạng khác của cùng từ, hãy lấy dạng đó</strong>.</p>
+  <div class="scroll"><table><thead><tr><th>Em thấy</th><th>Thân gốc có thể là</th><th>Ví dụ</th></tr></thead><tbody>
+    <tr><td class="gr">…ξ / …ξι(ν)</td><td>κ, γ, χ hoặc κτ</td><td class="gr">Φαίαξ ← Φαιακ-; νυξί ← νυκτ-</td></tr>
+    <tr><td class="gr">…ψ / …ψι(ν)</td><td>π, β, φ</td><td class="gr">γυψί ← γυπ-; φλεψί ← φλεβ-</td></tr>
+    <tr><td>nguyên âm ngắn + <span class="gr">σι(ν)</span></td><td>τ, δ, θ hoặc ν <strong>đã rơi</strong>: không đoán được, cần dạng khác hoặc từ điển</td><td class="gr">ἐλπίσι ← ἐλπιδ-; σώμασι ← σωματ-; δαίμοσι ← δαιμον-; ἀγῶσι ← ἀγων-</td></tr>
+    <tr><td class="gr">…ουσι(ν)</td><td>οντ (ντ rơi, ο → ου); hoặc là động từ</td><td class="gr">γέρουσι ← γεροντ-</td></tr>
+    <tr><td class="gr">…ᾱσι(ν)</td><td>αντ; hoặc khuôn gia đình <span class="gr">-ράσι</span></td><td class="gr">γίγασι ← γιγαντ-; πατράσι ← πατ(ε)ρ-</td></tr>
+    <tr><td class="gr">…ρσι(ν)</td><td>ρ, giữ nguyên</td><td class="gr">ῥήτορσι ← ῥητορ-; χερσί ← χειρ-</td></tr>
+    <tr><td class="gr">…εσι(ν), …εῦσι(ν)</td><td>thân σ, ι hoặc ευ</td><td class="gr">γένεσι, πόλεσι, βασιλεῦσι</td></tr>
+    <tr><td>chủ cách <span class="gr">-ις / -ας / -ους</span></td><td>răng (δ, τ, θ), thân ι, hoặc ντ (<span class="gr">πᾶς, ὀδούς</span>)</td><td class="gr">ἐλπίς, πόλις, γίγας, ὀδούς</td></tr>
+    <tr><td>chủ cách <span class="gr">-ων / -ην / -ωρ / -ηρ</span></td><td>ν, ντ hoặc ρ: chủ cách trần, nguyên âm dài</td><td class="gr">δαίμων, γέρων, ποιμήν, ῥήτωρ</td></tr>
+  </tbody></table></div>
+
+  <h3>Bảng C · Từ cuối thân đến dạng từ điển và giống</h3>
+  <p>Cột giống là <strong>xu hướng</strong>, không phải luật. Giống luôn chốt bằng từ điển (<span class="gr">ὁ / ἡ / τό</span> ghi sau từ).</p>
+  <div class="scroll"><table><thead><tr><th>Thân kết thúc</th><th>Dạng từ điển</th><th>Giống thường gặp</th><th>Ví dụ</th></tr></thead><tbody>
+    <tr><td class="gr">-κ- -γ- -χ-</td><td class="gr">-ξ, -κος / -γος / -χος</td><td>đực hoặc cái, không có trung</td><td class="gr">ὁ φύλαξ · οἱ Φαίακες · ἡ αἴξ</td></tr>
+    <tr><td class="gr">-π- -β- -φ-</td><td class="gr">-ψ, -πος / -βος</td><td>đực hoặc cái</td><td class="gr">ὁ γύψ · ἡ φλέψ</td></tr>
+    <tr><td class="gr">-ματ-</td><td class="gr">-μα, -ματος</td><td><strong>luôn trung</strong></td><td class="gr">τὸ σῶμα · τὸ δέρμα</td></tr>
+    <tr><td class="gr">-ιδ- -ιτ- -ιθ-</td><td class="gr">-ις, -ιδος / -ιτος</td><td>phần lớn cái</td><td class="gr">ἡ ἐλπίς · ἡ χάρις</td></tr>
+    <tr><td class="gr">-οντ-</td><td class="gr">-ων, -οντος</td><td>đực</td><td class="gr">ὁ γέρων · ὁ λέων</td></tr>
+    <tr><td class="gr">-ον- -ων-</td><td class="gr">-ων, -ονος / -ωνος</td><td>phần lớn đực (nhưng <span class="gr">ἡ εἰκών</span>)</td><td class="gr">ὁ δαίμων · ὁ Ἀπόλλων · ὁ Ποσειδῶν</td></tr>
+    <tr><td class="gr">-αν- -εν- -ην-</td><td class="gr">-ᾱν / -ην, -ανος / -ενος</td><td>đực</td><td class="gr">ὁ Πάν, Πανός · ὁ ποιμήν, ποιμένος</td></tr>
+    <tr><td class="gr">-ορ- -ηρ- (người làm việc gì)</td><td class="gr">-ωρ / -ηρ, -ορος / -ηρος</td><td>đực; gia đình theo giới tính</td><td class="gr">ὁ ῥήτωρ · ὁ σωτήρ · ἡ μήτηρ</td></tr>
+    <tr><td class="gr">-εσ- (trung)</td><td class="gr">-ος, -ους</td><td><strong>trung</strong>, dù chủ cách là -ος!</td><td class="gr">τὸ γένος · τὸ ἔθνος</td></tr>
+    <tr><td class="gr">-εσ- (tên người)</td><td class="gr">-ης, -ους</td><td>đực</td><td class="gr">ὁ Σωκράτης · ὁ Δημοσθένης</td></tr>
+    <tr><td class="gr">-ι-/-ε-</td><td class="gr">-ις, -εως</td><td>phần lớn cái</td><td class="gr">ἡ πόλις · ἡ φύσις</td></tr>
+    <tr><td class="gr">-ευ-</td><td class="gr">-εύς, -έως</td><td>đực</td><td class="gr">ὁ βασιλεύς · ὁ ἱερεύς</td></tr>
+  </tbody></table></div>
+
+<style>
+.flow4{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:760px){.flow4{grid-template-columns:minmax(0,1fr)}}
+.sure{font-size:12px;font-weight:600;border-radius:6px;padding:1px 7px;margin-left:4px;background:var(--viS);color:var(--vi);white-space:nowrap}
+.gq{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px 14px;margin:10px 0}
+.gq .w{font-family:"Gentium Book Plus","Noto Serif",serif;font-size:24px}.gq .ctx{font-size:15px;color:var(--mute);margin:2px 0 6px}
+.gq .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}.gq .row span{font-size:13.5px;color:var(--mute);min-width:62px}
+.gq .row button{min-height:40px;font-family:"Gentium Book Plus","Be Vietnam Pro",serif;font-size:16.5px}
+.gq button.ok{background:var(--viS);border-color:var(--vi)}.gq button.no{background:var(--badS);border-color:var(--bad)}
+.gq .fb{font-size:14.5px;margin-top:6px}
+</style>
+<h3 id="doan-gioong">Đoán giống khi chưa tra từ điển</h3>
+<p>Ở biến cách thứ ba, giống <strong>không đoán được 100%</strong>; chỉ chữ <span class="gr">ὁ / ἡ / τό</span> trong từ điển là chốt. Nhưng đi theo bốn bước dưới đây, từ chắc nhất đến kém chắc nhất, các em gỡ được phần lớn.</p>
+<div class="flow flow4">
+  <div><b>1. Nhìn câu văn</b>Tính từ, phân từ, đại từ, mạo từ đi kèm để lộ giống: <span class="gr">καλοὺς λιμένας</span> → đực; <span class="gr">πόλιν, ἣν…</span> → cái. Tìm một từ chia 1/2 đang hoà hợp với nó.<span class="sure">nhanh nhất</span></div>
+  <div><b>2. Giống tự nhiên</b>Đàn ông, nam thần, một dân tộc → đực (<span class="gr">Ἀπόλλων, Πάν, οἱ Φαίακες</span>). Phụ nữ, nữ thần → cái. Có từ dùng cho cả hai: <span class="gr">ὁ/ἡ παῖς</span>.</div>
+  <div><b>3. Hậu tố</b>Bảng ngay dưới đây. Đáng thuộc, vì gỡ được phần lớn các ca khó.</div>
+  <div><b>4. Hình thức: trung hay không?</b>Đối cách số ít <span class="gr">-α</span> hoặc chủ cách số nhiều <span class="gr">-ες</span> → <strong>không</strong> phải trung. Chủ/đối số nhiều <span class="gr">-α</span> (không phải -ας) hay <span class="gr">-η</span> → <strong>là</strong> trung.</div>
+</div>
+<div class="scroll"><table><thead><tr><th>Hậu tố (chủ cách, sở hữu cách)</th><th>Giống</th><th>Độ chắc</th><th>Ví dụ</th></tr></thead><tbody>
+  <tr><td class="gr">-μα, -ματος</td><td><strong>trung</strong></td><td>luôn luôn</td><td class="gr">τὸ σῶμα, τὸ πρᾶγμα, τὸ κτῆμα</td></tr>
+  <tr><td class="gr">-ος, -ους (không phải tên người)</td><td><strong>trung</strong></td><td>luôn luôn</td><td class="gr">τὸ γένος, τὸ ἔθνος</td></tr>
+  <tr><td><span class="gr">-ρ, -υ</span> ở chủ cách (thân <span class="gr">-ατ-</span>, <span class="gr">-εσ-</span>)</td><td>trung</td><td>thường</td><td class="gr">τὸ ὕδωρ, ὕδατος · τὸ ἄστυ · τὸ πῦρ</td></tr>
+  <tr><td class="gr">-ις, -εως</td><td><strong>cái</strong></td><td>gần như luôn</td><td class="gr">ἡ πόλις, ἡ φύσις, ἡ δύναμις</td></tr>
+  <tr><td class="gr">-της, -τητος (trừu tượng)</td><td><strong>cái</strong></td><td>gần như luôn</td><td class="gr">ἡ νεότης, ἡ ἰσότης</td></tr>
+  <tr><td class="gr">-ις, -ιδος · -ας, -αδος</td><td><strong>cái</strong></td><td>phần lớn</td><td class="gr">ἡ ἐλπίς, ἡ πατρίς, ἡ Ἑλλάς</td></tr>
+  <tr><td class="gr">-εύς, -έως</td><td><strong>đực</strong></td><td>luôn luôn</td><td class="gr">ὁ βασιλεύς, ὁ ἱερεύς</td></tr>
+  <tr><td class="gr">-τήρ / -τωρ (người làm việc gì)</td><td><strong>đực</strong></td><td>luôn luôn</td><td class="gr">ὁ σωτήρ, ὁ ῥήτωρ</td></tr>
+  <tr><td class="gr">-ων, -οντος</td><td><strong>đực</strong></td><td>luôn luôn</td><td class="gr">ὁ γέρων, ὁ λέων</td></tr>
+  <tr><td class="gr">-ων / -ην, -ονος / -ενος</td><td>đực</td><td>phần lớn; ngoại lệ <span class="gr">ἡ εἰκών, ἡ χελιδών</span></td><td class="gr">ὁ δαίμων, ὁ λιμήν, ὁ ἀγών</td></tr>
+  <tr><td class="gr">-ξ, -ψ (thân họng, môi)</td><td>đực <em>hoặc</em> cái, không bao giờ trung</td><td><strong>phải thuộc</strong></td><td class="gr">ὁ φύλαξ · ἡ νύξ · ἡ φλέψ · ὁ γύψ</td></tr>
+</tbody></table></div>
+<p style="font-size:14.5px">Mẹo phân biệt hai đuôi -εως: <span class="gr">φύσεως, πόλεως</span> (dấu nhấn ở âm tiết thứ ba từ cuối) là thân ι → <strong>cái</strong>; <span class="gr">βασιλέως, ἱερέως</span> (dấu nhấn trên <span class="gr">-έ-</span>) là thân ευ → <strong>đực</strong>.</p>
+<div class="box nho">Vì nhóm <span class="gr">-ξ/-ψ</span> và vài từ <span class="gr">-ων</span> phải học thuộc, khi học từ mới các em luôn đọc cả bộ ba thành một hơi: <span class="gr">ὁ φύλαξ, τοῦ φύλακος</span>, <span class="gr">ἡ νύξ, τῆς νυκτός</span>. Đừng bao giờ học từ trần.</div>
+
+<h3>Luyện đoán giống, rồi ghép mạo từ</h3>
+<p>Mỗi câu: chọn <strong>giống</strong> trước (dùng bốn bước trên), sau đó chọn <strong>mạo từ</strong> đúng với cách và số của dạng đó. Điểm: <span class="sc" id="gtot">0 / 0</span> <button id="gagain" style="margin-left:8px">Làm lại</button></p>
+<div id="gq"></div>
+
+  <h3>Bảng D · Ghép mạo từ cho đúng</h3>
+  <p>Mạo từ lấy <strong>giống từ từ điển</strong>, <strong>cách và số từ dạng đang gặp</strong>. Đuôi danh từ và đuôi mạo từ <em>không</em> cần giống nhau, đó chính là điểm hay vấp: <span class="gr">τοῖς δαίμοσιν</span>, <span class="gr">τῷ Πανί</span>, <span class="gr">τοὺς Φαίακας</span>, <span class="gr">τοῦ γένους</span>.</p>
+  <div class="scroll"><table class="art"><thead><tr><th></th><th>đực</th><th>cái</th><th>trung</th><th>đực</th><th>cái</th><th>trung</th></tr><tr><th></th><th colspan="3">số ít</th><th colspan="3">số nhiều</th></tr></thead><tbody>
+    <tr><th>chủ</th><td class="gr">ὁ</td><td class="gr">ἡ</td><td class="gr">τό</td><td class="gr">οἱ</td><td class="gr">αἱ</td><td class="gr">τά</td></tr>
+    <tr><th>sở hữu</th><td class="gr">τοῦ</td><td class="gr">τῆς</td><td class="gr">τοῦ</td><td class="gr">τῶν</td><td class="gr">τῶν</td><td class="gr">τῶν</td></tr>
+    <tr><th>tặng</th><td class="gr">τῷ</td><td class="gr">τῇ</td><td class="gr">τῷ</td><td class="gr">τοῖς</td><td class="gr">ταῖς</td><td class="gr">τοῖς</td></tr>
+    <tr><th>đối</th><td class="gr">τόν</td><td class="gr">τήν</td><td class="gr">τό</td><td class="gr">τούς</td><td class="gr">τάς</td><td class="gr">τά</td></tr>
+  </tbody></table></div>
+  <p style="font-size:14.5px;color:var(--mute)">Tên thần và tên người thường đứng không có mạo từ trong bản văn; thêm mạo từ ở đây chỉ để các em luyện ghép cho đúng.</p>
+</div></section>
+
 <style>.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:1em 0}.rules div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card)}.rules .big{font-size:26px;display:block;margin:.1em 0}@media(max-width:640px){.rules{grid-template-columns:minmax(0,1fr)}}</style>
 <section class="band" id="bat" style="background:var(--clayS)"><div class="wrap">
-  <h2>2. Thân phụ âm bật: ba quy tắc ghép</h2>
+  <h2>3. Thân phụ âm bật: ba quy tắc ghép</h2>
   <p>Phụ âm bật (<i>Verschlusslaute</i>) chia ba hàng theo chỗ phát âm. Khi chúng gặp <span class="gr">σ</span>, mỗi hàng có <strong>một</strong> quy tắc:</p>
   <div class="rules">
     <div><span class="tag">họng · guttural</span><span class="gr big">κ γ χ + σ → ξ</span><span class="gr">φυλακ-ς → φύλαξ<br>φυλακ-σι → φύλαξι(ν)</span></div>
@@ -121,8 +263,8 @@ details{border:1px solid var(--line);border-radius:12px;padding:4px 14px;margin:
 </div></section>
 
 <section class="band" id="long"><div class="wrap">
-  <h2>3. Thân âm lỏng (ρ) và ba bậc nguyên âm</h2>
-  <p>Thân âm lỏng (<i>Liquidastämme</i>) có chủ cách <strong>trần</strong>: không thêm <span class="gr">ς</span>. Bù lại, nguyên âm của thân đổi độ dài theo cách. Đó là <strong>luân phiên nguyên âm</strong> (ablaut, <i>Ablaut</i>), có ba bậc:</p>
+  <h2>4. Thân lưu âm (ρ) và ba bậc nguyên âm</h2>
+  <p>Thân lưu âm (<i>Liquidastämme</i>) có chủ cách <strong>trần</strong>: không thêm <span class="gr">ς</span>. Bù lại, nguyên âm của thân đổi độ dài theo cách. Đó là <strong>luân phiên nguyên âm</strong> (ablaut, <i>Ablaut</i>), có ba bậc:</p>
   <div class="scroll"><table><thead><tr><th>Bậc</th><th>Tiếng Đức</th><th>Đặc điểm</th><th>Ví dụ</th></tr></thead><tbody>
     <tr><td>bậc đầy</td><td><i>Vollstufe</i></td><td>nguyên âm ngắn</td><td class="gr">ῥήτ<b class="st">ο</b>ρος, πατ<b class="st">έ</b>ρα</td></tr>
     <tr><td>bậc dài</td><td><i>Dehnstufe</i></td><td>nguyên âm kéo dài</td><td class="gr">ῥήτ<b class="st">ω</b>ρ, πατ<b class="st">ή</b>ρ</td></tr>
@@ -139,7 +281,7 @@ details{border:1px solid var(--line);border-radius:12px;padding:4px 14px;margin:
 </div></section>
 
 <section class="band" id="nu" style="background:var(--clayS)"><div class="wrap">
-  <h2>4. Thân ν và thân ντ</h2>
+  <h2>5. Thân ν và thân ντ</h2>
   <div class="rules" style="grid-template-columns:repeat(2,minmax(0,1fr))">
     <div><span class="tag">thân ν · Nasalstämme</span><span class="gr big">ν + σ → ν rơi</span><span class="gr">ἀγων-σι → ἀγῶσι(ν)<br>δαιμον-σι → δαίμοσι(ν)</span></div>
     <div><span class="tag">thân ντ · nt-Stämme</span><span class="gr big">ντ + σ → rơi, nguyên âm dài ra</span><span class="gr">γεροντ-σι → γέρουσι(ν)<br>γιγαντ-σι → γίγᾱσι(ν)</span></div>
@@ -147,14 +289,14 @@ details{border:1px solid var(--line);border-radius:12px;padding:4px 14px;margin:
   <p>Hai <span class="gr">σ</span> hay <span class="gr">νσ</span> không đứng cạnh nhau, nên <span class="gr">ν</span> phải rời: viết <span class="gr">ἀγῶσι(ν)</span>, không phải *ἀγῶνσι(ν). Với <span class="gr">ντ</span>, cả hai phụ âm rơi và nguyên âm trước <strong>kéo dài để bù</strong> (<i>Ersatzdehnung</i>): <span class="gr">ο → ου</span>, <span class="gr">α → ᾱ</span>, <span class="gr">ε → ει</span>. Quy tắc này các em sẽ gặp lại rất nhiều ở phân từ (<span class="gr">λύων, λύοντος, λύουσι</span>).</p>
   <ul>
     <li>Chủ cách thân ν và ντ đều <strong>trần với nguyên âm dài</strong>: <span class="gr">ἀγών, δαίμων, γέρων</span>. Phân biệt bằng sở hữu cách: <span class="gr">ἀγῶνος</span> nhưng <span class="gr">γέροντος</span>.</li>
-    <li>Như âm lỏng: <span class="gr">ἀγών, ἀγῶνος</span> giữ ω dài; <span class="gr">δαίμων, δαίμονος</span> về ο ngắn; hô cách <span class="gr">ὦ δαῖμον</span>, <span class="gr">ὦ γέρον</span>.</li>
+    <li>Như lưu âm: <span class="gr">ἀγών, ἀγῶνος</span> giữ ω dài; <span class="gr">δαίμων, δαίμονος</span> về ο ngắn; hô cách <span class="gr">ὦ δαῖμον</span>, <span class="gr">ὦ γέρον</span>.</li>
     <li>Nhóm <span class="gr">-ην, -ενος</span>: <span class="gr">ὁ ποιμήν, τοῦ ποιμένος</span> (người chăn cừu), tặng cách số nhiều <span class="gr">ποιμέσι(ν)</span>.</li>
   </ul>
   <p><strong>Ví dụ:</strong> <span class="gr">ὁ γέρων τοῖς παισὶ μῦθον λέγει.</span> – Ông lão kể chuyện cho bọn trẻ. · <span class="gr">τοῖς θεοῖς καὶ τοῖς δαίμοσι θύουσιν.</span> – Họ dâng lễ cho các vị thần và các thần linh.</p>
 </div></section>
 
 <section class="band" id="nguyen-am"><div class="wrap">
-  <h2>5. Thân σ, ι, ευ, υ: các nhóm “co nguyên âm”</h2>
+  <h2>6. Thân σ, ι, ευ, υ: các nhóm “co nguyên âm”</h2>
   <p><span class="tag">để nhận biết</span>Phần này giáo trình học sau. Các em chưa cần thuộc bảng, chỉ cần <strong>nhận ra</strong> khi gặp trong bản văn. Chọn các từ này trong máy chia ở đầu trang để xem đủ bảng.</p>
   <div class="scroll"><table><thead><tr><th>Nhóm</th><th>Từ mẫu</th><th>Điều xảy ra</th><th>Dấu hiệu nhận biết</th></tr></thead><tbody>
     <tr><td>thân σ, trung</td><td class="gr">τὸ γένος, τοῦ γένους</td><td>σ giữa hai nguyên âm rơi, rồi co: <span class="gr">γενεσ-ος → γένεος → γένους</span></td><td>sở hữu cách <span class="gr">-ους</span>, số nhiều <span class="gr">-η</span></td></tr>
@@ -169,7 +311,7 @@ details{border:1px solid var(--line);border-radius:12px;padding:4px 14px;margin:
 
 <style>.irr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.irr>div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card)}.irr .gr.h{font-size:21px;font-weight:700;display:block}.irr p{margin:.3em 0 0;font-size:15px}@media(max-width:640px){.irr{grid-template-columns:minmax(0,1fr)}}</style>
 <section class="band" id="bqt" style="background:var(--clayS)"><div class="wrap">
-  <h2>6. Bất quy tắc và ngoại lệ cần thuộc</h2>
+  <h2>7. Bất quy tắc và ngoại lệ cần thuộc</h2>
   <p>Đây là những từ <strong>rất hay gặp</strong>, nên đáng thuộc riêng. Bấm tên từ trong máy chia để xem đủ bảng.</p>
   <div class="irr" id="irr"></div>
   <h3>Quy tắc dấu nhấn của thân một âm tiết</h3>
@@ -178,7 +320,7 @@ details{border:1px solid var(--line);border-radius:12px;padding:4px 14px;margin:
 
 <style>.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}.flip{min-height:118px;text-align:left;display:flex;flex-direction:column;justify-content:center;border-radius:14px;padding:12px 14px}.flip .gr{font-size:19px}.flip small{display:block;color:var(--mute);font-size:13.5px;margin-top:4px}.flip.on{background:var(--viS);border-color:var(--vi)}</style>
 <section class="band" id="meo"><div class="wrap">
-  <h2>7. Cách dễ nhớ</h2>
+  <h2>8. Cách dễ nhớ</h2>
   <h3>Từ mượn giữ đúng thân của sở hữu cách</h3>
   <p>Rất nhiều từ khoa học trong tiếng Đức, Anh và cả tiếng Việt lấy <strong>thân sở hữu cách</strong>. Quên thân thì nghĩ đến từ mượn. Bấm vào thẻ để lật.</p>
   <div class="flips" id="flips"></div>
@@ -200,14 +342,14 @@ details{border:1px solid var(--line);border-radius:12px;padding:4px 14px;margin:
 .fb{font-size:14.5px;margin-top:6px;min-height:1em}.sc{font-weight:800;color:var(--clay)}
 </style>
 <section class="band" id="bt" style="background:var(--clayS)"><div class="wrap">
-  <h2>8. Bài tập</h2>
+  <h2>9. Bài tập</h2>
   <p>Các em làm từ A đến E. Chọn đáp án để xem giải thích ngay. Tổng điểm: <span class="sc" id="tot">0 / 0</span> <button id="again" style="margin-left:8px">Làm lại</button></p>
   <div id="exs"></div>
   <div class="ex"><h3>F. Dịch câu (tự làm, rồi mở đáp án)</h3><div id="tr"></div></div>
 </div></section>
 
 <section class="band" id="tn"><div class="wrap">
-  <h2>9. Thuật ngữ Việt – Đức – Anh</h2>
+  <h2>10. Thuật ngữ Việt – Đức – Anh</h2>
   <div class="scroll"><table><thead><tr><th>Tiếng Việt</th><th>Tiếng Đức</th><th>Tiếng Anh</th></tr></thead><tbody id="gl"></tbody></table></div>
   <p style="font-size:14px;color:var(--mute)">Thuật ngữ tiếng Việt theo bảng thuật ngữ Graecum VN và giáo trình của project. Dạng từ đối chiếu với Smyth, <i>Greek Grammar</i> §§ 250–290. Chỗ nào chưa chắc, các em tra LSJ.</p>
 </div></section>
@@ -223,16 +365,16 @@ const N=[
 ["τὸ σῶμα, τοῦ σώματος","thân thể","răng (τ), trung","σωματ-",["*σῶμα","σώματ|ος","σώματ|ι","*σῶμα","σώματ|α","σωμάτ|ων","*σώμασι(ν)","σώματ|α"],"Giống trung: chủ = đối cách. Chủ cách số ít bỏ τ cuối."],
 ["ἡ νύξ, τῆς νυκτός","đêm","κτ (như họng)","νυκτ-",["*νύξ","νυκτ|ός","νυκτ|ί","νύκτ|α","νύκτ|ες","νυκτ|ῶν","*νυξί(ν)","νύκτ|ας"],"κτ + σ → ξ. Cụm quen: ἡμέρας καὶ νυκτός."],
 ["ἡ χάρις, τῆς χάριτος","ân huệ, lòng biết ơn","răng (τ)","χαριτ-",["*χάρις","χάριτ|ος","χάριτ|ι","*χάριν","χάριτ|ες","χαρίτ|ων","*χάρισι(ν)","χάριτ|ας"],"Không nhấn ở âm cuối + -ις → đối cách -ιν. Nhớ cụm χάριν ἔχω + tặng cách: biết ơn ai."],
-["ὁ ῥήτωρ, τοῦ ῥήτορος","nhà hùng biện","âm lỏng, kiểu I","ῥητορ-",["*ῥήτωρ","ῥήτορ|ος","ῥήτορ|ι","ῥήτορ|α","ῥήτορ|ες","ῥητόρ|ων","ῥήτορ|σι(ν)","ῥήτορ|ας"],"Bậc dài ω chỉ ở chủ cách. Hô cách: ὦ ῥῆτορ."],
-["ὁ σωτήρ, τοῦ σωτῆρος","đấng cứu tinh","âm lỏng, kiểu II","σωτηρ-",["σωτήρ|","σωτῆρ|ος","σωτῆρ|ι","σωτῆρ|α","σωτῆρ|ες","σωτήρ|ων","σωτῆρ|σι(ν)","σωτῆρ|ας"],"Giữ η dài ở mọi cách. Hô cách: ὦ σῶτερ."],
-["ἡ χείρ, τῆς χειρός","bàn tay","âm lỏng, ngoại lệ","χειρ-",["χείρ|","χειρ|ός","χειρ|ί","χεῖρ|α","χεῖρ|ες","χειρ|ῶν","*χερσί(ν)","χεῖρ|ας"],"Tặng cách số nhiều mất ι: χερσί(ν), bậc không."],
+["ὁ ῥήτωρ, τοῦ ῥήτορος","nhà hùng biện","lưu âm, kiểu I","ῥητορ-",["*ῥήτωρ","ῥήτορ|ος","ῥήτορ|ι","ῥήτορ|α","ῥήτορ|ες","ῥητόρ|ων","ῥήτορ|σι(ν)","ῥήτορ|ας"],"Bậc dài ω chỉ ở chủ cách. Hô cách: ὦ ῥῆτορ."],
+["ὁ σωτήρ, τοῦ σωτῆρος","đấng cứu tinh","lưu âm, kiểu II","σωτηρ-",["σωτήρ|","σωτῆρ|ος","σωτῆρ|ι","σωτῆρ|α","σωτῆρ|ες","σωτήρ|ων","σωτῆρ|σι(ν)","σωτῆρ|ας"],"Giữ η dài ở mọi cách. Hô cách: ὦ σῶτερ."],
+["ἡ χείρ, τῆς χειρός","bàn tay","lưu âm, ngoại lệ","χειρ-",["χείρ|","χειρ|ός","χειρ|ί","χεῖρ|α","χεῖρ|ες","χειρ|ῶν","*χερσί(ν)","χεῖρ|ας"],"Tặng cách số nhiều mất ι: χερσί(ν), bậc không."],
 ["ὁ ἀγών, τοῦ ἀγῶνος","cuộc thi đấu","thân ν","ἀγων-",["ἀγών|","ἀγῶν|ος","ἀγῶν|ι","ἀγῶν|α","ἀγῶν|ες","ἀγών|ων","*ἀγῶσι(ν)","ἀγῶν|ας"],"ν rơi trước σι. Hô cách = chủ cách."],
 ["ὁ δαίμων, τοῦ δαίμονος","thần linh","thân ν, bậc đổi","δαιμον-",["*δαίμων","δαίμον|ος","δαίμον|ι","δαίμον|α","δαίμον|ες","δαιμόν|ων","*δαίμοσι(ν)","δαίμον|ας"],"ω ở chủ cách, ο ở các cách khác. Hô cách: ὦ δαῖμον."],
 ["ὁ γέρων, τοῦ γέροντος","ông già","thân ντ","γεροντ-",["*γέρων","γέροντ|ος","γέροντ|ι","γέροντ|α","γέροντ|ες","γερόντ|ων","*γέρουσι(ν)","γέροντ|ας"],"ντ rơi trước σ, ο kéo dài thành ου. Hô cách: ὦ γέρον."],
 ["ὁ/ἡ παῖς, τοῦ παιδός","đứa trẻ","răng (δ), ngoại lệ","παιδ-",["*παῖς","παιδ|ός","παιδ|ί","παῖδ|α","παῖδ|ες","παίδ|ων","*παισί(ν)","παῖδ|ας"],"Sở hữu cách số nhiều παίδων ngược quy tắc thân một âm tiết. Hô cách: ὦ παῖ."],
 ["ὁ κύων, τοῦ κυνός","con chó","thân ν, thân rút","κυν-",["*κύων","κυν|ός","κυν|ί","κύν|α","κύν|ες","κυν|ῶν","*κυσί(ν)","κύν|ας"],"Mọi cách trừ chủ và hô cách số ít dùng thân rút κυν-. Hô cách: ὦ κύον."],
-["ὁ πατήρ, τοῦ πατρός","cha","âm lỏng, ba bậc","πατ(ε)ρ-",["*πατήρ","πατρ|ός","πατρ|ί","πατέρ|α","πατέρ|ες","πατέρ|ων","*πατράσι(ν)","πατέρ|ας"],"Cùng khuôn: ἡ μήτηρ, μητρός; ἡ θυγάτηρ, θυγατρός. Hô cách: ὦ πάτερ."],
-["ὁ ἀνήρ, τοῦ ἀνδρός","đàn ông, người chồng","âm lỏng, chen δ","ἀν(δ)ρ-",["*ἀνήρ","ἀνδρ|ός","ἀνδρ|ί","ἄνδρ|α","ἄνδρ|ες","ἀνδρ|ῶν","*ἀνδράσι(ν)","ἄνδρ|ας"],"Khi ε mất, δ chen vào giữa ν và ρ: ἀνρ- → ἀνδρ-. Hô cách: ὦ ἄνερ."],
+["ὁ πατήρ, τοῦ πατρός","cha","lưu âm, ba bậc","πατ(ε)ρ-",["*πατήρ","πατρ|ός","πατρ|ί","πατέρ|α","πατέρ|ες","πατέρ|ων","*πατράσι(ν)","πατέρ|ας"],"Cùng khuôn: ἡ μήτηρ, μητρός; ἡ θυγάτηρ, θυγατρός. Hô cách: ὦ πάτερ."],
+["ὁ ἀνήρ, τοῦ ἀνδρός","đàn ông, người chồng","lưu âm, chen δ","ἀν(δ)ρ-",["*ἀνήρ","ἀνδρ|ός","ἀνδρ|ί","ἄνδρ|α","ἄνδρ|ες","ἀνδρ|ῶν","*ἀνδράσι(ν)","ἄνδρ|ας"],"Khi ε mất, δ chen vào giữa ν và ρ: ἀνρ- → ἀνδρ-. Hô cách: ὦ ἄνερ."],
 ["ἡ γυνή, τῆς γυναικός","người phụ nữ, vợ","bất quy tắc (κ)","γυναικ-",["*γυνή","γυναικ|ός","γυναικ|ί","γυναῖκ|α","γυναῖκ|ες","γυναικ|ῶν","*γυναιξί(ν)","γυναῖκ|ας"],"Chủ cách che sạch thân γυναικ-. Hô cách: ὦ γύναι."],
 ["τὸ γένος, τοῦ γένους","dòng giống, loại","thân σ, trung","γενεσ-",["γέν|ος","γέν|ους","γέν|ει","γέν|ος","γέν|η","γεν|ῶν","γέν|εσι(ν)","γέν|η"],"σ giữa hai nguyên âm rơi, rồi nguyên âm co: -εος → -ους, -εα → -η. Để nhận biết."],
 ["ἡ πόλις, τῆς πόλεως","thành bang","thân ι","πολι-/πολε-",["πόλ|ις","πόλ|εως","πόλ|ει","πόλ|ιν","πόλ|εις","πόλ|εων","πόλ|εσι(ν)","πόλ|εις"],"Đối cách -ιν; chủ = đối cách số nhiều -εις. Hô cách: ὦ πόλι. Để nhận biết."],
@@ -241,7 +383,11 @@ const N=[
 ["ὁ Σωκράτης, τοῦ Σωκράτους","Sokrates","thân σ, tên riêng","Σωκρατεσ-",["Σωκράτ|ης","Σωκράτ|ους","Σωκράτ|ει","Σωκράτ|η","","","",""],"Đối cách cũng gặp Σωκράτην; hô cách ὦ Σώκρατες. Tên riêng nên chỉ có số ít."],
 ["ὁ Ζεύς, τοῦ Διός","thần Zeus","bất quy tắc","Δι-",["*Ζεύς","Δι|ός","Δι|ί","Δί|α","","","",""],"Chủ cách và các cách khác đến từ hai thân khác nhau. Hô cách: ὦ Ζεῦ."],
 ["ἡ ναῦς, τῆς νεώς","con tàu","bất quy tắc","ναυ-/νη-/νε-",["*ναῦς","*νεώς","*νηΐ","*ναῦν","*νῆες","*νεῶν","*ναυσί(ν)","*ναῦς"],"Thân đổi liên tục; chỉ cần nhận ra. Liên hệ: Nautik."],
-["ὁ/ἡ βοῦς, τοῦ βοός","con bò","bất quy tắc","βου-/βο-",["*βοῦς","βο|ός","βο|ΐ","*βοῦν","βό|ες","βο|ῶν","*βουσί(ν)","*βοῦς"],"Đối cách -ν. Liên hệ: Bukolik."]];
+["ὁ/ἡ βοῦς, τοῦ βοός","con bò","bất quy tắc","βου-/βο-",["*βοῦς","βο|ός","βο|ΐ","*βοῦν","βό|ες","βο|ῶν","*βουσί(ν)","*βοῦς"],"Đối cách -ν. Liên hệ: Bukolik."],
+["ὁ Ἀπόλλων, τοῦ Ἀπόλλωνος","thần Apollon","thân ν, giữ ω","Ἀπολλων-",["Ἀπόλλων|","Ἀπόλλων|ος","Ἀπόλλων|ι","Ἀπόλλων|α","","","",""],"Như ἀγών: ω dài ở mọi cách. Văn xuôi Attic hay dùng đối cách Ἀπόλλω; hô cách ὦ Ἄπολλον."],
+["ὁ Ποσειδῶν, τοῦ Ποσειδῶνος","thần Poseidon","thân ν, giữ ω","Ποσειδων-",["Ποσειδῶν|","Ποσειδῶν|ος","Ποσειδῶν|ι","Ποσειδῶν|α","","","",""],"Attic co từ Ποσειδάων (Homer). Đối cách Attic hay gặp Ποσειδῶ; hô cách ὦ Πόσειδον."],
+["ὁ Πάν, τοῦ Πανός","thần Pan","thân ν, một âm tiết","Παν-",["*Πάν","Παν|ός","Παν|ί","Πᾶν|α","","","",""],"Παν + ς → ν rơi, α kéo dài: Πάν. Thân một âm tiết: dấu nhấn xuống đuôi. Đừng nhầm với πᾶν (tất cả)."],
+["ὁ Φαίαξ, τοῦ Φαίακος","người Phaiakes","họng (κ)","Φαιακ-",["*Φαίαξ","Φαίακ|ος","Φαίακ|ι","Φαίακ|α","Φαίακ|ες","Φαιάκ|ων","*Φαίαξι(ν)","Φαίακ|ας"],"Chia y như φύλαξ. Homer viết Φαίηκες (η Ionia)."]];
 const ROWS=["chủ cách","sở hữu cách","tặng cách","đối cách"];
 const SEL=document.getElementById('noun'),MT=document.getElementById('mtab'),MI=document.getElementById('minfo'),QB=document.getElementById('quiz');
 SEL.innerHTML=N.map((n,i)=>'<option value="'+i+'">'+esc(n[0])+' – '+esc(n[1])+'</option>').join('');
@@ -255,6 +401,176 @@ QB.onclick=()=>{hide=!hide;QB.setAttribute('aria-pressed',hide);QB.textContent=h
 document.getElementById('rev').onclick=()=>{hide=false;QB.setAttribute('aria-pressed',false);QB.textContent='Tự kiểm tra: che bảng';drawM()};
 MT.addEventListener('click',e=>{const td=e.target.closest('td.hid');if(td)td.classList.remove('hid')});
 drawM();
+
+
+/* ---- Tra ngược ---- */
+const LK=[
+["δαίμοσιν",10,[
+ ["Đọc đuôi","-σιν = -σι + ν nối cuối → tặng cách số nhiều của biến cách thứ ba (hoặc một động từ ngôi 3 số nhiều)."],
+ ["Hỏi câu văn","Không có động từ nào tên δαιμο-…; trước nó thường có τοῖς hoặc một giới từ đi với tặng cách → danh từ, tặng cách số nhiều."],
+ ["Bỏ đuôi → thân","Bỏ -σι còn δαιμο-. Nguyên âm ngắn đứng trước σι: một phụ âm đã rơi (τ, δ, θ hoặc ν). Riêng dạng này không đủ để biết là phụ âm nào."],
+ ["Cuối thân → nhóm","Tìm dạng khác (δαίμονες, δαίμονος) hoặc tra từ điển: δαίμων, δαίμονος → thân δαιμον-, nhóm thân ν. Kiểm tra: δαιμον + σι → ν rơi → δαίμοσι(ν). Khớp."],
+ ["Giống → mạo từ","Từ điển ghi ὁ (khi chỉ nữ thần thì ἡ). Tặng cách số nhiều giống đực: τοῖς δαίμοσιν."]]],
+["δαίμονες",10,[
+ ["Đọc đuôi","-ες chỉ có ở biến cách thứ ba: chủ cách (hoặc hô cách) số nhiều. Đây là đuôi chắc chắn nhất."],
+ ["Hỏi câu văn","Chủ ngữ của một động từ số nhiều, hoặc lời gọi (ὦ δαίμονες)."],
+ ["Bỏ đuôi → thân","Bỏ -ες còn δαιμον-. Đuôi mở đầu bằng nguyên âm nên thân lộ nguyên vẹn."],
+ ["Cuối thân → nhóm","-ον- → thân ν. Chủ cách: không thêm ς, ο kéo dài thành ω → δαίμων; sở hữu cách δαίμονος. Dạng từ điển: δαίμων, δαίμονος."],
+ ["Giống → mạo từ","ὁ → οἱ δαίμονες."]]],
+["Ἀπόλλωνα",25,[
+ ["Đọc đuôi","-α: đối cách số ít đực/cái của biến cách thứ ba; hoặc chủ/đối cách số nhiều giống trung; hoặc chủ cách số ít chia 1."],
+ ["Hỏi câu văn","Chữ hoa → tên riêng, một vị thần, số ít. Vậy là đối cách số ít: tân ngữ, hoặc sau giới từ + đối cách (πρὸς Ἀπόλλωνα)."],
+ ["Bỏ đuôi → thân","Bỏ -α còn Ἀπολλων-. Thân lộ nguyên vẹn."],
+ ["Cuối thân → nhóm","-ων- → thân ν, giữ ω dài ở mọi cách (như ἀγών). Chủ cách trần: Ἀπόλλων, sở hữu cách Ἀπόλλωνος. Lưu ý: văn xuôi Attic hay dùng đối cách ngắn Ἀπόλλω; hô cách Ἄπολλον."],
+ ["Giống → mạo từ","ὁ (thần nam) → τὸν Ἀπόλλωνα."]]],
+["Πανί",27,[
+ ["Đọc đuôi","-ι trần, không có iota hạ ký → tặng cách số ít biến cách thứ ba. Chia 1 và 2 sẽ viết -ῳ, -ᾳ, -ῃ."],
+ ["Hỏi câu văn","Tặng cách: dâng cho ai, nói với ai, hoặc sau ἐν, σύν…"],
+ ["Bỏ đuôi → thân","Bỏ -ι còn Παν-. Thân một âm tiết nên dấu nhấn rơi xuống đuôi: Πανί, Πανός."],
+ ["Cuối thân → nhóm","ν → thân ν. Chủ cách: Παν + ς → ν rơi, α kéo dài bù → Πάν; sở hữu cách Πανός. Đó là thần Pan, thần đồng nội."],
+ ["Giống → mạo từ","ὁ → τῷ Πανί. Đừng nhầm với πᾶν (giống trung của πᾶς, “tất cả”), thân παντ-."]]],
+["Φαίακας",28,[
+ ["Đọc đuôi","-ας: đối cách số nhiều biến cách thứ ba; hoặc (chia 1) sở hữu cách số ít / đối cách số nhiều / chủ cách đực."],
+ ["Hỏi câu văn","Tên một dân tộc, nhiều người → đối cách số nhiều."],
+ ["Bỏ đuôi → thân","Bỏ -ας còn Φαιακ-. Thân lộ nguyên vẹn."],
+ ["Cuối thân → nhóm","κ → nhóm họng (guttural): κ + ς → ξ. Chủ cách Φαίαξ, sở hữu cách Φαίακος. Dân Phaiakes ở đảo Scheria trong Odysseia (Homer viết Φαίηκες, với η Ionia)."],
+ ["Giống → mạo từ","Người → giống đực: οἱ Φαίακες, đối cách τοὺς Φαίακας."]]],
+["Ποσειδῶνος",26,[
+ ["Đọc đuôi","-ος: sở hữu cách số ít biến cách thứ ba; hoặc chủ cách số ít chia 2 (λόγος); hoặc chủ/đối cách thân σ trung (γένος)."],
+ ["Hỏi câu văn","Phần trước -ος là -ων-. Danh từ chia 2 có sở hữu cách -ου, nên nếu đây là chủ cách thì phải có *Ποσειδώνου, mà không có dạng đó. Thường nó đứng cạnh danh từ khác: ὁ ναὸς τοῦ Ποσειδῶνος → sở hữu cách."],
+ ["Bỏ đuôi → thân","Bỏ -ος còn Ποσειδων-."],
+ ["Cuối thân → nhóm","Thân ν, giữ ω. Chủ cách Attic Ποσειδῶν (co từ Ποσειδάων của Homer); sở hữu cách Ποσειδῶνος. Đối cách Attic hay gặp Ποσειδῶ, hô cách Πόσειδον."],
+ ["Giống → mạo từ","ὁ → τοῦ Ποσειδῶνος."]]],
+["φύλαξιν",0,[
+ ["Đọc đuôi","-ξι(ν): ξ trước -ι(ν) → tặng cách số nhiều, ξ là phụ âm họng + σ."],
+ ["Hỏi câu văn","τοῖς φύλαξιν: mạo từ xác nhận tặng cách số nhiều."],
+ ["Bỏ đuôi → thân","ξ = κ / γ / χ + σ → thân φυλακ-, φυλαγ- hoặc φυλαχ-: chưa biết chữ nào."],
+ ["Cuối thân → nhóm","Từ điển: φύλαξ, φύλακος → κ, nhóm họng."],
+ ["Giống → mạo từ","ὁ → τοῖς φύλαξιν."]]],
+["σώματα",3,[
+ ["Đọc đuôi","-α: đối cách số ít đực/cái, hoặc chủ/đối cách số nhiều giống trung."],
+ ["Hỏi câu văn","Động từ đi kèm số ít (giống trung số nhiều!) hay có τά đứng trước → số nhiều trung."],
+ ["Bỏ đuôi → thân","σωματ-."],
+ ["Cuối thân → nhóm","-ματ- → dạng từ điển -μα, -ματος: σῶμα, σώματος. Nhóm răng, luôn giống trung."],
+ ["Giống → mạo từ","τό → τὰ σώματα (chủ hoặc đối cách, xem câu)."]]],
+["γέρουσιν",11,[
+ ["Đọc đuôi","-ουσι(ν): tặng cách số nhiều thân ντ; nhưng cũng là đuôi động từ ngôi 3 số nhiều (λέγουσι)!"],
+ ["Hỏi câu văn","Có τοῖς đứng trước, hoặc câu đã có động từ khác → danh từ."],
+ ["Bỏ đuôi → thân","-ου- trước σι là ο đã kéo dài vì ντ rơi → thân γεροντ-."],
+ ["Cuối thân → nhóm","Thân ντ: γέρων, γέροντος."],
+ ["Giống → mạo từ","ὁ → τοῖς γέρουσιν."]]],
+["πατράσιν",14,[
+ ["Đọc đuôi","-ᾱσι(ν) → tặng cách số nhiều."],
+ ["Hỏi câu văn","τοῖς πατράσιν: “cho các người cha” (cũng có nghĩa “tổ tiên”)."],
+ ["Bỏ đuôi → thân","πατρ- + α + σι: đây là khuôn gia đình -ράσι, không phải thân ντ."],
+ ["Cuối thân → nhóm","Thân lưu âm, ba bậc: πατήρ, πατρός."],
+ ["Giống → mạo từ","ὁ → τοῖς πατράσιν."]]],
+["γένους",17,[
+ ["Đọc đuôi","-ους: sở hữu cách số ít thân σ; hoặc đối cách số nhiều chia 2 (λόγους)."],
+ ["Hỏi câu văn","Có τοῦ đi trước, không phải τούς → sở hữu cách số ít."],
+ ["Bỏ đuôi → thân","γεν(ε)σ-: σ giữa hai nguyên âm đã rơi, ε + ο co thành ου."],
+ ["Cuối thân → nhóm","Thân σ trung: γένος, γένους. Chủ cách -ος mà là giống trung!"],
+ ["Giống → mạo từ","τό → τοῦ γένους."]]],
+["χάριν",5,[
+ ["Đọc đuôi","-ν sau ι: đối cách số ít (thân ι, hoặc thân răng không nhấn âm cuối như χάρις). Cũng có thể là giới từ đặt sau: χάριν + sở hữu cách “vì”."],
+ ["Hỏi câu văn","χάριν ἔχω + tặng cách → danh từ, đối cách: “có lòng biết ơn”."],
+ ["Bỏ đuôi → thân","Ở dạng này thân bị che; cần sở hữu cách."],
+ ["Cuối thân → nhóm","Từ điển: χάρις, χάριτος → thân răng χαριτ-. Đối cách -ιν vì không nhấn âm cuối."],
+ ["Giống → mạo từ","ἡ → τὴν χάριν."]]],
+["Διί",22,[
+ ["Đọc đuôi","-ι → tặng cách số ít."],
+ ["Hỏi câu văn","Dâng lễ cho ai: θύουσι Διί."],
+ ["Bỏ đuôi → thân","Δι-."],
+ ["Cuối thân → nhóm","Bất quy tắc: Ζεύς, Διός. Không tra được bằng quy tắc, phải thuộc."],
+ ["Giống → mạo từ","ὁ → τῷ Διί."]]]];
+const LF=document.getElementById('lkforms'),LW=document.getElementById('lkword'),LS=document.getElementById('lksteps');
+let lk=0,ls=1;
+const drawL=()=>{const x=LK[lk];LF.innerHTML=LK.map((y,i)=>'<button data-i="'+i+'" aria-pressed="'+(i===lk)+'">'+esc(y[0])+'</button>').join('');
+ LW.textContent=x[0];LS.innerHTML=x[2].slice(0,ls).map(s=>'<li><b>'+esc(s[0])+'</b>'+esc(s[1])+'</li>').join('');
+ const nb=document.getElementById('lknext');nb.disabled=ls>=5;nb.textContent=ls>=5?'Xong 5 bước':'Bước tiếp ('+ls+'/5)'};
+LF.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lk=+b.dataset.i;ls=1;drawL()});
+document.getElementById('lknext').onclick=()=>{if(ls<5)ls++;drawL()};
+document.getElementById('lkall').onclick=()=>{ls=5;drawL()};
+document.getElementById('lkreset').onclick=()=>{ls=1;drawL()};
+document.getElementById('lktab').onclick=()=>{SEL.value=LK[lk][1];hide=false;drawM();document.querySelector('.hero').scrollIntoView({behavior:'smooth'})};
+drawL();
+
+const ENDS=[
+["ξιν","tặng cách số nhiều; ξ = κ/γ/χ (hoặc κτ) + σ → thân họng.","bỏ -σι(ν) rồi đổi ξ thành κ, γ hoặc χ"],
+["ξι","tặng cách số nhiều; ξ = κ/γ/χ (hoặc κτ) + σ → thân họng.","bỏ -σι rồi đổi ξ thành κ, γ hoặc χ"],
+["ψιν","tặng cách số nhiều; ψ = π/β/φ + σ → thân môi.","đổi ψ thành π, β hoặc φ"],
+["ψι","tặng cách số nhiều; ψ = π/β/φ + σ → thân môi.","đổi ψ thành π, β hoặc φ"],
+["ουσιν","tặng cách số nhiều thân ντ (ο kéo dài) – hoặc động từ ngôi 3 số nhiều.","thử thân …οντ-"],
+["ουσι","tặng cách số nhiều thân ντ (ο kéo dài) – hoặc động từ ngôi 3 số nhiều.","thử thân …οντ-"],
+["ρσιν","tặng cách số nhiều thân lưu âm (ρ giữ nguyên).","bỏ -σι(ν), thân kết thúc ρ"],
+["ρσι","tặng cách số nhiều thân lưu âm (ρ giữ nguyên).","bỏ -σι, thân kết thúc ρ"],
+["ρασιν","tặng cách số nhiều khuôn gia đình (πατράσι, ἀνδράσι) hoặc thân αντ.","thử πατήρ / μήτηρ / ἀνήρ…"],
+["ρασι","tặng cách số nhiều khuôn gia đình (πατράσι, ἀνδράσι) hoặc thân αντ.","thử πατήρ / μήτηρ / ἀνήρ…"],
+["σιν","tặng cách số nhiều biến cách thứ ba – hoặc động từ ngôi 3 số nhiều.","bỏ -σι(ν); nếu trước đó là nguyên âm thì một phụ âm (τ, δ, θ, ν) đã rơi: cần dạng khác hoặc từ điển"],
+["σι","tặng cách số nhiều biến cách thứ ba – hoặc động từ ngôi 3 số nhiều.","bỏ -σι; nếu trước đó là nguyên âm thì một phụ âm (τ, δ, θ, ν) đã rơi: cần dạng khác hoặc từ điển"],
+["εως","sở hữu cách số ít thân ι hoặc ευ (πόλεως, βασιλέως).","thử -ις hoặc -ευς"],
+["ους","sở hữu cách số ít thân σ (γένους) – hoặc đối cách số nhiều chia 2 (λόγους).","thử -ος (trung) / -ης (tên)"],
+["εις","chủ/đối cách số nhiều thân ι, ευ – hoặc động từ ngôi 2 số ít.","thử -ις / -ευς"],
+["ει","tặng cách số ít thân σ, ι, ευ – hoặc động từ ngôi 3 số ít.","thử -ος (trung), -ις, -ευς"],
+["ες","chủ (hô) cách số nhiều biến cách thứ ba – rất chắc chắn.","bỏ -ες: thân lộ nguyên vẹn"],
+["ων","sở hữu cách số nhiều (mọi lớp) – hoặc chủ cách số ít thân ν/ντ (δαίμων).","nếu là sở hữu số nhiều: bỏ -ων ra thân"],
+["ος","sở hữu cách số ít biến cách thứ ba – hoặc chủ cách chia 2, hoặc thân σ trung.","bỏ -ος: thân lộ nguyên vẹn"],
+["ας","đối cách số nhiều biến cách thứ ba – hoặc dạng chia 1 (χώρας).","bỏ -ας: thân lộ nguyên vẹn"],
+["ματα","chủ/đối cách số nhiều giống trung, thân -ματ- (σώματα).","dạng từ điển -μα, -ματος (trung)"],
+["μα","chủ/đối cách số ít giống trung, thân -ματ- (σῶμα).","dạng từ điển -μα, -ματος (trung)"],
+["α","đối cách số ít đực/cái biến cách thứ ba – hoặc số nhiều trung, hoặc chủ cách chia 1.","bỏ -α: thân lộ nguyên vẹn"],
+["ι","tặng cách số ít biến cách thứ ba (không có iota hạ ký).","bỏ -ι: thân lộ nguyên vẹn"],
+["η","số nhiều trung thân σ (γένη), đối cách tên -ης – hoặc chủ cách chia 1.","thử -ος (trung) / -ης"],
+["ιν","đối cách số ít thân ι hoặc kiểu χάριν.","thử -ις; nếu thân răng: sở hữu cách -ιτος / -ιδος"],
+["υν","đối cách số ít thân υ (ἰχθύν).","thử -υς, -υος"],
+["ξ","chủ cách số ít thân họng → tra thẳng từ điển.","thân = ξ đổi thành κ/γ/χ"],
+["ψ","chủ cách số ít thân môi → tra thẳng từ điển.","thân = ψ đổi thành π/β/φ"],
+["ρ","chủ cách số ít thân lưu âm (hoặc trung kiểu ὕδωρ) → tra thẳng.","xem sở hữu cách trong từ điển"],
+["ν","có thể là chủ cách thân ν (δαίμων, Πάν) hoặc đối cách số ít (-ιν, -υν, -ον, -ην, -αν).","xem câu văn"],
+["ς","chủ cách số ít kiểu sigma (ἐλπίς, πόλις) – hoặc đuôi của lớp khác.","tra từ điển"]];
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[()\s.,;·]/g,'').toLowerCase().replace(/ς/g,'σ');
+const FO=document.getElementById('fout'),FI=document.getElementById('fin');
+const analyze=()=>{const raw=FI.value.trim();if(!raw){FO.textContent='';return}
+ const w=norm(raw);if(!/[α-ω]/.test(w)){FO.textContent='Em nhập chữ Hy Lạp nhé.';return}
+ const hit=ENDS.find(e=>w.endsWith(norm(e[0])));
+ const url='https://logeion.uchicago.edu/'+encodeURIComponent(raw);
+ FO.innerHTML=(hit?'<p><strong>Đuôi -<span class="gr">'+esc(hit[0])+'</span>:</strong> '+esc(hit[1])+'</p><p><strong>Bước 3:</strong> '+esc(hit[2])+'.</p>':'<p>Không nhận ra đuôi của biến cách thứ ba; có thể đây là từ chia 1/2 hoặc không biến cách.</p>')
+  +'<p>Sau đó tra để chốt dạng từ điển và giống: <a href="'+esc(url)+'" target="_blank" rel="noopener">Logeion: '+esc(raw)+'</a> (Logeion nhận cả dạng đã chia).</p>'};
+document.getElementById('fgo').onclick=analyze;FI.addEventListener('keydown',e=>{if(e.key==='Enter')analyze()});
+
+/* ---- Đoán giống ---- */
+const GN=["đực","cái","trung"];
+const GD=[
+["πράγματος","",2,["τοῦ","τῆς","τῶν"],0,"-ματος → luôn trung (τὸ πρᾶγμα). -ος ở đây là sở hữu cách số ít → τοῦ πράγματος."],
+["φύσεως","",1,["τοῦ","τῆς","ταῖς"],1,"-ις, -εως (dấu nhấn ở âm tiết thứ ba từ cuối) → thân ι, cái: ἡ φύσις. Sở hữu cách số ít → τῆς φύσεως."],
+["ἱερεῖ","",0,["τῷ","τῇ","τοῖς"],0,"-εῖ thân ευ: ὁ ἱερεύς, ἱερέως (thầy tế) → luôn đực. Tặng cách số ít → τῷ ἱερεῖ."],
+["λιμένα","",0,["τὸ","τὴν","τὸν"],2,"Đối cách số ít -α → không phải trung (bước 4). -ην, -ενος phần lớn đực: ὁ λιμήν (bến cảng) → τὸν λιμένα."],
+["ἔθνη","",2,["τὴν","τὰ","αἱ"],1,"-η ở số nhiều thân σ → trung: τὸ ἔθνος, ἔθνους. Chủ/đối cách số nhiều → τὰ ἔθνη."],
+["πατρίδι","",1,["τῷ","τῇ","τοῖς"],1,"-ις, -ιδος phần lớn cái: ἡ πατρίς (tổ quốc). Tặng cách số ít → τῇ πατρίδι."],
+["νεότητα","",1,["τὸν","τὴν","τὰ"],1,"-της, -τητος trừu tượng → cái: ἡ νεότης (tuổi trẻ). -α là đối cách số ít (không phải trung số nhiều, vì danh từ trừu tượng -τητος không phải trung) → τὴν νεότητα."],
+["γέροντας","",0,["τὰς","τοὺς","τῆς"],1,"-ων, -οντος → đực; lại là người già, giống tự nhiên. Đối cách số nhiều → τοὺς γέροντας."],
+["σωτῆρι","",0,["τῷ","τῇ","τοῖς"],0,"-τήρ người làm việc gì → đực: ὁ σωτήρ. Tặng cách số ít → τῷ σωτῆρι."],
+["ὕδατος","",2,["τοῦ","τῆς","τὸ"],0,"Thân -ατ- như -ματ-, chủ cách ὕδωρ tận cùng -ρ → trung: τὸ ὕδωρ, ὕδατος. Sở hữu cách số ít → τοῦ ὕδατος."],
+["Ἑλλάδος","",1,["τοῦ","τῆς","τῶν"],1,"-ας, -αδος → cái; lại là tên một xứ: ἡ Ἑλλάς. Sở hữu cách số ít → τῆς Ἑλλάδος."],
+["εἰκόνα","",1,["τὸν","τὴν","τὰ"],1,"Cái bẫy! -ων, -ονος thường đực, nhưng ἡ εἰκών (hình ảnh) là ngoại lệ giống cái. Đây là lý do phải chốt bằng từ điển → τὴν εἰκόνα."],
+["νυκτί","",1,["τῷ","τῇ","ταῖς"],1,"Nhóm -ξ (thân νυκτ-) chỉ biết là đực hoặc cái → phải thuộc: ἡ νύξ. Tặng cách số ít → τῇ νυκτί."],
+["φύλακες","",0,["οἱ","αἱ","τὰ"],0,"-ες → không phải trung. Nhóm -ξ phải thuộc; ở đây giống tự nhiên giúp: người gác → ὁ φύλαξ → οἱ φύλακες."],
+["δυνάμεις","",1,["αἱ / τὰς","οἱ / τοὺς","τὰ"],0,"-εις thân ι, như πόλεις → cái: ἡ δύναμις (sức mạnh). Chủ hoặc đối cách số nhiều → αἱ hoặc τὰς δυνάμεις."],
+["κτήματα","",2,["τὰ","τὰς","τὴν"],0,"-ματα → trung: τὸ κτῆμα (tài sản). Chủ/đối cách số nhiều → τὰ κτήματα."],
+["ἀγῶσι(ν)","",0,["ταῖς","τοῖς","τῷ"],1,"Thân ν, -ων/-ωνος phần lớn đực: ὁ ἀγών. Tặng cách số nhiều → τοῖς ἀγῶσι(ν)."],
+["λιμένας","ἡ νῆσος καλοὺς λιμένας ἔχει.",0,["τὰς","τοὺς","τὰ"],1,"Bước 1: tính từ καλούς (chia 2, đuôi -ους) hoà hợp với λιμένας → đực, đối cách số nhiều → τοὺς λιμένας."],
+["χάριν","χάριν μεγάλην ἔχω.",1,["τὸν","τὴν","τὸ"],1,"Bước 1: μεγάλην (chia 1, đuôi -ην) hoà hợp với χάριν → cái, đối cách số ít → τὴν χάριν."]];
+const GQ=document.getElementById('gq'),GT=document.getElementById('gtot');let gok=0;const gmax=GD.length*2;
+const drawG=()=>{gok=0;GT.textContent='0 / '+gmax;
+ GQ.innerHTML=GD.map((g,i)=>'<div class="gq" data-i="'+i+'"><div class="w" lang="grc">'+(i+1)+'. '+esc(g[0])+'</div>'+(g[1]?'<div class="ctx">Trong câu: <span class="gr">'+esc(g[1])+'</span></div>':'')
+  +'<div class="row" data-k="g"><span>Giống:</span>'+GN.map((n,j)=>'<button data-j="'+j+'">'+n+'</button>').join('')+'</div>'
+  +'<div class="row" data-k="a"><span>Mạo từ:</span>'+g[3].map((a,j)=>'<button data-j="'+j+'">'+esc(a)+' '+esc(g[0])+'</button>').join('')+'</div><div class="fb"></div></div>').join('')};
+GQ.addEventListener('click',e=>{const b=e.target.closest('.row button');if(!b)return;const row=b.closest('.row'),box=b.closest('.gq');if(row.dataset.done)return;row.dataset.done=1;
+ const g=GD[+box.dataset.i],k=row.dataset.k,j=+b.dataset.j,right=k==='g'?g[2]:g[4];
+ row.querySelectorAll('button')[right].classList.add('ok');if(j===right)gok++;else b.classList.add('no');GT.textContent=gok+' / '+gmax;
+ const both=box.querySelectorAll('.row[data-done]').length===2;
+ const fb=box.querySelector('.fb');if(k==='g')fb.textContent=(j===right?'Đúng giống. ':'Giống đúng là '+GN[right]+'. ')+(both?g[5]:'Giờ chọn mạo từ.');else fb.textContent=(j===right?'Đúng mạo từ. ':'Chưa đúng. ')+g[5]});
+document.getElementById('gagain').onclick=drawG;drawG();
 
 const IRR=[["ἡ γυνή, γυναικός","Thân guttural γυναικ- bị chủ cách che hoàn toàn; γυναιξί(ν), hô cách γύναι.",16],
 ["ὁ ἀνήρ, ἀνδρός","Chen δ: ἀνδρός, ἀνδρί, ἄνδρα; ἀνδράσι(ν); hô cách ἄνερ.",15],
@@ -306,14 +622,22 @@ const EX=[
   ["βλέπομεν τὸν … (κύων)",["κύονα","κύνα","κύων"],1,"Đối cách trên thân rút κυν-."],
   ["ἡ μήτηρ τὴν … φιλεῖ. (θυγάτηρ)",["θυγατρά","θυγάτηρ","θυγατέρα"],2,"Đối cách bậc đầy, như πατέρα."],
   ["ἐν τῇ … (νύξ)",["νυκτί","νυξί","νύκτα"],0,"ἐν + tặng cách số ít."],
-  ["οἱ πολῖται τῷ … πείθονται. (βασιλεύς)",["βασιλέα","βασιλεῖ","βασιλεῦ"],1,"πείθομαι + tặng cách: vâng lời ai."]]]];
+  ["οἱ πολῖται τῷ … πείθονται. (βασιλεύς)",["βασιλέα","βασιλεῖ","βασιλεῦ"],1,"πείθομαι + tặng cách: vâng lời ai."]]],
+ ["G. Tra ngược: dạng từ điển và mạo từ",[
+  ["κυσίν → dạng từ điển?",["κύς, κυός","κύων, κυνός","κυσός, κυσοῦ"],1,"-σι(ν) là tặng cách số nhiều; ν của thân κυν- đã rơi."],
+  ["νυξί → dạng từ điển?",["νύξ, νυκτός","νύξ, νυχός","νυξός, νυξοῦ"],0,"ξ có thể là κτ + σ; sở hữu cách cho thấy thân νυκτ-."],
+  ["ῥήτορσι → dạng từ điển?",["ῥήτωρ, ῥήτορος","ῥήτορς, ῥήτορσος","ῥήτορ, ῥητοροῦ"],0,"ρσι: thân lưu âm, ρ giữ nguyên."],
+  ["Mạo từ đúng: … δαίμοσιν",["τῶν","τοῖς","τοὺς"],1,"Tặng cách số nhiều giống đực."],
+  ["Mạo từ đúng: … γένους",["τοὺς","τῆς","τοῦ"],2,"Sở hữu cách số ít; τὸ γένος là giống trung dù chủ cách tận cùng -ος."],
+  ["Mạo từ đúng: … χάριν",["τὸν","τὴν","τὸ"],1,"ἡ χάρις là giống cái; -ιν là đối cách số ít."],
+  ["Mạo từ đúng: … Φαίακας",["τὰς","τοὺς","τῆς"],1,"Người Phaiakes → giống đực, đối cách số nhiều."]]]];
 const TR=[["ὁ γέρων τοῖς παισὶ μῦθον λέγει.","Der Greis erzählt den Kindern eine Geschichte.","Ông lão kể chuyện cho bọn trẻ.","παισί: tặng cách số nhiều của παῖς."],
 ["αἱ γυναῖκες τοὺς ἄνδρας ἐν τῇ ἀγορᾷ βλέπουσιν.","Die Frauen sehen die Männer auf dem Markt.","Những người phụ nữ nhìn thấy những người đàn ông ở quảng trường.","γυναῖκες chủ cách, ἄνδρας đối cách số nhiều."],
 ["ὁ φύλαξ ἡμέρας καὶ νυκτὸς τὴν πόλιν φυλάττει.","Der Wächter bewacht die Stadt Tag und Nacht.","Người gác canh giữ thành phố cả ngày lẫn đêm.","Sở hữu cách chỉ khung thời gian."],
 ["ὁ κύων τὸν πόδα τοῦ φύλακος δάκνει.","Der Hund beißt den Wächter in den Fuß.","Con chó cắn vào chân người gác.","Tiếng Đức nói gọn hơn: jdn. in den Fuß beißen."],
 ["οἱ ῥήτορες τῷ βασιλεῖ οὐ πείθονται.","Die Redner gehorchen dem König nicht.","Các nhà hùng biện không vâng lời nhà vua.","πείθομαι + tặng cách; βασιλεῖ là tặng cách số ít."],
 ["διὰ τῶν ἐλπίδων οἱ ἄνθρωποι τὰ χαλεπὰ φέρουσιν.","Dank ihrer Hoffnungen ertragen die Menschen das Schwere.","Nhờ hy vọng, con người chịu đựng được những điều khó khăn.","τὰ χαλεπά: tính từ danh hóa, như bài luyện dịch."],
-["ὦ πάτερ, ὁ σωτὴρ τῆς πόλεως ἀνὴρ ἀγαθός ἐστιν.","Vater, der Retter der Stadt ist ein guter Mann.","Thưa cha, đấng cứu tinh của thành bang là một người tốt.","Ba từ âm lỏng trong một câu: πάτερ (hô cách), σωτήρ, ἀνήρ."],
+["ὦ πάτερ, ὁ σωτὴρ τῆς πόλεως ἀνὴρ ἀγαθός ἐστιν.","Vater, der Retter der Stadt ist ein guter Mann.","Thưa cha, đấng cứu tinh của thành bang là một người tốt.","Ba từ lưu âm trong một câu: πάτερ (hô cách), σωτήρ, ἀνήρ."],
 ["τοῖς θεοῖς καὶ τοῖς δαίμοσι θύουσιν.","Sie opfern den Göttern und den Daimonen.","Họ dâng lễ cho các vị thần và các thần linh.","δαίμοσι: ν rơi trước σι."]];
 const E=document.getElementById('exs'),T=document.getElementById('tot');let ok=0,n=0;
 const drawE=()=>{ok=0;n=0;T.textContent='0 / '+EX.reduce((a,x)=>a+x[1].length,0);
@@ -325,7 +649,7 @@ E.addEventListener('click',e=>{const b=e.target.closest('.opts button');if(!b)re
 document.getElementById('again').onclick=drawE;drawE();
 document.getElementById('tr').innerHTML=TR.map((t,i)=>'<details><summary><span class="gr">'+(i+1)+'. '+esc(t[0])+'</span></summary><p><span class="tag" style="background:var(--clayS);color:var(--clay)">DE</span><i>'+esc(t[1])+'</i></p><p><span class="tag">VI</span>'+esc(t[2])+'</p><p style="font-size:14.5px;color:var(--mute)">'+esc(t[3])+'</p></details>').join('');
 
-const G=[["biến cách thứ ba","dritte Deklination","third declension"],["thân từ","Stamm","stem"],["biến tố / đuôi","Endung","ending"],["thân phụ âm bật (họng / môi / răng)","Muta-Stämme (Guttural-, Labial-, Dentalstämme)","stop stems (velar, labial, dental)"],["thân âm lỏng","Liquidastämme","liquid stems"],["thân ν","Nasalstämme (n-Stämme)","nasal stems"],["thân ντ","nt-Stämme","nt-stems"],["thân σ","s-Stämme","s-stems"],["thân kết thúc bằng nguyên âm (ι, υ, ευ)","Vokalstämme (i-, u-, eu-Stämme)","vowel stems"],["kiểu sigma / kiểu trần","sigmatischer / asigmatischer Nominativ","sigmatic / asigmatic nominative"],["luân phiên nguyên âm (ablaut): bậc đầy / dài / không","Ablaut: Vollstufe / Dehnstufe / Schwundstufe","ablaut: full / lengthened / zero grade"],["kéo dài bù trừ","Ersatzdehnung","compensatory lengthening"],["co nguyên âm","Kontraktion","contraction"],["âm /n/ nối cuối","ν ephelkystikon","movable nu"],["hô cách","Vokativ","vocative"]];
+const G=[["biến cách thứ ba","dritte Deklination","third declension"],["thân từ","Stamm","stem"],["biến tố / đuôi","Endung","ending"],["thân phụ âm bật (họng / môi / răng)","Muta-Stämme (Guttural-, Labial-, Dentalstämme)","stop stems (velar, labial, dental)"],["thân lưu âm","Liquidastämme","liquid stems"],["tra ngược (từ dạng đã chia về dạng từ điển)","Rückführung auf die Grundform / Lemmatisierung","lemmatization"],["thân ν","Nasalstämme (n-Stämme)","nasal stems"],["thân ντ","nt-Stämme","nt-stems"],["thân σ","s-Stämme","s-stems"],["thân kết thúc bằng nguyên âm (ι, υ, ευ)","Vokalstämme (i-, u-, eu-Stämme)","vowel stems"],["kiểu sigma / kiểu trần","sigmatischer / asigmatischer Nominativ","sigmatic / asigmatic nominative"],["luân phiên nguyên âm (ablaut): bậc đầy / dài / không","Ablaut: Vollstufe / Dehnstufe / Schwundstufe","ablaut: full / lengthened / zero grade"],["kéo dài bù trừ","Ersatzdehnung","compensatory lengthening"],["co nguyên âm","Kontraktion","contraction"],["âm /n/ nối cuối","ν ephelkystikon","movable nu"],["hô cách","Vokativ","vocative"]];
 document.getElementById('gl').innerHTML=G.map(r=>'<tr><td>'+esc(r[0])+'</td><td><i>'+esc(r[1])+'</i></td><td>'+esc(r[2])+'</td></tr>').join('');
 }
 </script>
