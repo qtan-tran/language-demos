@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La forma progressiva – A2</title>
+<style>
+  :root{
+    --paper:#fbf8f1; --ink:#1f2a33; --muted:#5f6b74; --line:#e4ddcc;
+    --verde:#1f7a55; --verde-soft:#e3f2ea; --rosso:#b3362f; --rosso-soft:#f8e4e1;
+    --oro:#b7861c; --oro-soft:#f8efd8; --blu:#2b5d8a; --blu-soft:#e3edf6;
+    --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font:16px/1.6 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+  header{padding:40px 20px 24px;text-align:center;border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,#fff 0%,var(--paper) 100%)}
+  header .flag{display:inline-flex;height:6px;width:90px;border-radius:3px;overflow:hidden;margin-bottom:14px}
+  header .flag span{flex:1}
+  h1{margin:0;font-size:2.1rem;letter-spacing:.3px}
+  h1 em{color:var(--verde);font-style:italic}
+  header p{color:var(--muted);margin:8px auto 0;max-width:640px}
+  nav{position:sticky;top:0;z-index:10;background:rgba(251,248,241,.95);backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);display:flex;gap:4px;justify-content:center;flex-wrap:wrap;padding:8px}
+  nav a{font:600 .85rem/1 system-ui,sans-serif;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:20px}
+  nav a:hover{background:var(--oro-soft)}
+  #score{font:600 .85rem/1 system-ui,sans-serif;padding:8px 12px;border-radius:20px;background:var(--verde-soft);color:var(--verde)}
+  main{max-width:900px;margin:0 auto;padding:10px 20px 80px}
+  section{margin-top:44px}
+  h2{font-size:1.5rem;margin:0 0 6px;display:flex;align-items:baseline;gap:10px}
+  h2 .num{font:700 .8rem/1 system-ui,sans-serif;background:var(--ink);color:#fff;border-radius:50%;
+    width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;flex:none;transform:translateY(-3px)}
+  h3{margin:26px 0 8px;font-size:1.15rem}
+  .lead{color:var(--muted);margin-top:0}
+  .de{color:var(--blu);font-style:italic}
+  .it{font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:14px 0}
+  .tag{display:inline-block;font:700 .68rem/1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.6px;
+    padding:5px 8px;border-radius:5px;vertical-align:middle}
+  .tag.must{background:var(--rosso-soft);color:var(--rosso)}
+  .tag.info{background:var(--blu-soft);color:var(--blu)}
+  .note{border-left:4px solid var(--oro);background:var(--oro-soft);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0}
+  table{border-collapse:collapse;width:100%}
+  th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left}
+  th{font:600 .8rem/1.2 system-ui,sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+  .end{color:var(--verde);font-weight:700}
+  .stem-irr{color:var(--rosso);font-weight:700}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+  .chip{font:600 .85rem/1 system-ui,sans-serif;border:1px solid var(--line);background:#fff;color:var(--ink);
+    padding:8px 12px;border-radius:18px;cursor:pointer}
+  .chip:hover{border-color:var(--oro)}
+  .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .chip.irr::after{content:" •";color:var(--rosso)}
+  .chip.on.irr::after{color:#ff9d95}
+  button.btn{font:600 .85rem/1 system-ui,sans-serif;border:none;border-radius:8px;padding:9px 14px;cursor:pointer;
+    background:var(--ink);color:#fff}
+  button.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  button.btn.green{background:var(--verde)}
+  button.btn:hover{filter:brightness(1.1)}
+  .speak{border:none;background:none;cursor:pointer;font-size:1rem;padding:0 4px;opacity:.6}
+  .speak:hover{opacity:1}
+  input[type=text],textarea{font:inherit;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:#fff;color:var(--ink)}
+  input[type=text]:focus,textarea:focus{outline:2px solid var(--oro-soft);border-color:var(--oro)}
+  input.ok{border-color:var(--verde);background:var(--verde-soft)}
+  input.bad{border-color:var(--rosso);background:var(--rosso-soft)}
+  .fb{font-size:.92rem;margin-top:6px}
+  .fb.ok{color:var(--verde)} .fb.bad{color:var(--rosso)}
+  .ex-row{display:grid;grid-template-columns:1fr;gap:4px;padding:14px 0;border-bottom:1px dashed var(--line)}
+  .ex-row:last-child{border-bottom:none}
+  .func-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
+  .reveal{display:none;margin-top:6px}
+  .reveal.show{display:block}
+  .vi{color:var(--muted);font-size:.93rem}
+  .opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .opt{font:600 .9rem/1 system-ui,sans-serif;border:1px solid var(--line);background:#fff;padding:9px 14px;border-radius:8px;cursor:pointer;color:var(--ink)}
+  .opt.ok{background:var(--verde-soft);border-color:var(--verde);color:var(--verde)}
+  .opt.bad{background:var(--rosso-soft);border-color:var(--rosso);color:var(--rosso)}
+  .opt:disabled{cursor:default}
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .cmp div{padding:9px 14px;border-bottom:1px solid var(--line);background:#fff}
+  .cmp div:nth-child(odd){border-right:1px solid var(--line)}
+  .cmp .h{font:700 .8rem/1.2 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);background:var(--paper)}
+  .pitfall{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:10px 0;border-bottom:1px dashed var(--line)}
+  .pitfall:last-child{border-bottom:none}
+  .pitfall .x{font:700 .8rem system-ui;background:var(--rosso-soft);color:var(--rosso);border-radius:6px;padding:4px 8px;white-space:nowrap}
+  .small{font-size:.88rem;color:var(--muted)}
+  @media (max-width:600px){.cmp{grid-template-columns:1fr}.cmp div:nth-child(odd){border-right:none}h1{font-size:1.6rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="flag"><span style="background:#1f7a55"></span><span style="background:#fff;border:1px solid #ddd"></span><span style="background:#b3362f"></span></div>
+  <h1>La <em>forma progressiva</em></h1>
+  <p>Thể tiếp diễn · <span class="de">Verlaufsform („gerade“)</span> · <span class="it">stare + gerundio</span> · A2<br>
+  Đọc phần 1–4 trước, làm bài luyện ở phần 5, rồi mới quay lại làm bài 11 trong sách nhé. Bấm 🔊 để nghe.</p>
+</header>
+<nav>
+  <a href="#regola">1 · Quy tắc</a><a href="#gerundio">2 · Gerundio</a><a href="#uso">3 · Khi nào dùng</a>
+  <a href="#riflessivi">4 · Đại từ</a><a href="#esercizi">5 · Bài tập</a><span id="score">Điểm: 0 / 0</span>
+</nav>
+<main>
+
+<section id="regola">
+  <h2><span class="num">1</span>Quy tắc: điền chỗ trống trong sách</h2>
+  <p class="lead">Câu ví dụ trong sách: <span class="it">Mi chiamo Valeria Rubini e <u>sto chiamando</u> per la camera libera…</span> <button class="speak" data-say="Mi chiamo Valeria Rubini e sto chiamando per la camera libera nel vostro appartamento.">🔊</button><br>
+  Em hãy nhìn <b>sto</b> trước: đây là dạng của động từ nào? Em tự đoán, rồi bấm để kiểm tra.</p>
+  <div class="card">
+    <p style="margin-top:0">La forma progressiva si forma con il verbo <input type="text" id="ruleIn" size="10" autocomplete="off"> + <b>gerundio</b>.</p>
+    <button class="btn green" id="ruleCk">Kiểm tra</button> <button class="btn ghost" id="ruleHint">Gợi ý</button>
+    <div class="fb" id="ruleFb"></div>
+  </div>
+  <div class="card reveal" id="ruleMore">
+    <h3 style="margin-top:0">Chia <span class="it">stare</span> ở presente <span class="tag must">cần thuộc</span></h3>
+    <table>
+      <tr><th></th><th>stare</th><th>+ gerundio</th><th>Deutsch</th></tr>
+      <tr><td>io</td><td class="it">sto</td><td>parlando</td><td class="de">ich spreche gerade</td></tr>
+      <tr><td>tu</td><td class="it">stai</td><td>parlando</td><td class="de">du sprichst gerade</td></tr>
+      <tr><td>lui / lei / Lei</td><td class="it">sta</td><td>parlando</td><td class="de">er/sie spricht gerade</td></tr>
+      <tr><td>noi</td><td class="it">stiamo</td><td>parlando</td><td class="de">wir sprechen gerade</td></tr>
+      <tr><td>voi</td><td class="it">state</td><td>parlando</td><td class="de">ihr sprecht gerade</td></tr>
+      <tr><td>loro</td><td class="it">stanno</td><td>parlando</td><td class="de">sie sprechen gerade</td></tr>
+    </table>
+    <div class="note"><b>Mẹo:</b> chỉ <span class="it">stare</span> thay đổi theo người. <b>Gerundio không bao giờ đổi đuôi</b>: không chia theo ngôi, giống hay số. <span class="it">Io sto parlando, loro stanno parlando</span>: "parlando" vẫn y nguyên.</div>
+    <div class="note" style="border-color:var(--blu);background:var(--blu-soft)"><b>So với tiếng Đức:</b> tiếng Đức chuẩn không có thì riêng, mà dùng <span class="de">gerade</span> hoặc <span class="de">dabei sein, etw. zu tun</span>. (Cách nói <span class="de">„ich bin am Telefonieren“</span> chỉ là khẩu ngữ.) Nếu em biết tiếng Anh thì cấu trúc này giống hệt <i>I am calling</i>.</div>
+  </div>
+</section>
+
+<section id="gerundio">
+  <h2><span class="num">2</span>Cách tạo gerundio</h2>
+  <div class="card">
+    <table>
+      <tr><th>nhóm</th><th>quy tắc</th><th>ví dụ</th></tr>
+      <tr><td>-are</td><td>bỏ -are → <span class="end">-ando</span></td><td>chiam<span class="end">ando</span>, lav<span class="end">ando</span></td></tr>
+      <tr><td>-ere</td><td>bỏ -ere → <span class="end">-endo</span></td><td>prend<span class="end">endo</span>, legg<span class="end">endo</span></td></tr>
+      <tr><td>-ire</td><td>bỏ -ire → <span class="end">-endo</span></td><td>dorm<span class="end">endo</span>, fin<span class="end">endo</span> (không có -isc-!)</td></tr>
+    </table>
+    <p class="small" style="margin-bottom:0">Chỉ có hai đuôi: <b>-ando</b> cho nhóm -are, <b>-endo</b> cho mọi nhóm còn lại.</p>
+  </div>
+  <h3>Bất quy tắc ("Attenzione!" trong sách) <span class="tag must">cần thuộc</span></h3>
+  <p class="small">Ba động từ này mượn gốc của dạng Latin cũ, cũng chính là gốc em đã gặp ở presente: <span class="it">fac</span>cio, <span class="it">bev</span>o, <span class="it">dic</span>o.</p>
+  <div class="card">
+    <table>
+      <tr><td class="it">fare</td><td>→ <span class="stem-irr">fac</span><span class="end">endo</span></td><td class="small">(io faccio, Latin <i>facere</i>)</td></tr>
+      <tr><td class="it">bere</td><td>→ <span class="stem-irr">bev</span><span class="end">endo</span></td><td class="small">(io bevo, Latin <i>bibere</i>)</td></tr>
+      <tr><td class="it">dire</td><td>→ <span class="stem-irr">dic</span><span class="end">endo</span></td><td class="small">(io dico, Latin <i>dicere</i>)</td></tr>
+    </table>
+    <p class="small" style="margin-bottom:0"><span class="tag info">chỉ để hiểu</span> Cùng kiểu còn có: tradurre → traducendo, porre → ponendo.</p>
+  </div>
+  <h3>Máy tạo gerundio</h3>
+  <p class="small">Chọn một động từ, nói to gerundio trong đầu, rồi bấm "Hiện".</p>
+  <div class="chips" id="gChips"></div>
+  <div class="card" id="gCard"></div>
+</section>
+
+<section id="uso">
+  <h2><span class="num">3</span>Khi nào dùng?</h2>
+  <p class="lead">Hình thức <span class="it">stare + gerundio</span> có một chức năng chính: hành động đang diễn ra <b>đúng lúc này</b>, như trong sách viết: <i>un'azione che si svolge nel momento in cui parliamo</i>.</p>
+  <div class="card" id="usoEx"></div>
+  <div class="note"><b>Quan trọng:</b> thể tiếp diễn ở tiếng Ý <b>không bắt buộc</b> như tiếng Anh. Câu <span class="it">Che cosa fai?</span> cũng có thể nghĩa là "Em đang làm gì đấy?". Dùng <span class="it">stai facendo</span> là để <b>nhấn mạnh</b> "ngay lúc này".</div>
+  <div class="note" style="border-color:var(--rosso);background:var(--rosso-soft)"><b>Không dùng</b> với động từ chỉ trạng thái lâu dài như <span class="it">essere, avere</span> (sở hữu), <span class="it">sapere, conoscere, abitare</span> (theo nghĩa thường trú)…<br>
+  ✗ <s>Sto sapendo la risposta.</s> → ✓ <span class="it">So la risposta.</span> <span class="de">(Ich weiß die Antwort.)</span><br>
+  ✗ <s>Sto avendo una macchina.</s> → ✓ <span class="it">Ho una macchina.</span><br>
+  Cũng không dùng cho thói quen: <span class="it">Ogni sabato <b>pulisco</b> la casa</span> (không nói <s>sto pulendo</s>).</div>
+</section>
+
+<section id="riflessivi">
+  <h2><span class="num">4</span>Đại từ đứng ở đâu?</h2>
+  <p class="lead">Với động từ phản thân (<span class="it">lavarsi, vestirsi</span>) hoặc đại từ tân ngữ (<span class="it">lo, la, mi, ti…</span>) có <b>hai vị trí đúng</b>:</p>
+  <div class="card">
+    <table>
+      <tr><th>trước stare (thường gặp hơn)</th><th>gắn vào sau gerundio</th><th>Deutsch</th></tr>
+      <tr><td class="it">Mi sto lavando.</td><td class="it">Sto lavandomi.</td><td class="de">Ich wasche mich gerade.</td></tr>
+      <tr><td class="it">Lo sto facendo.</td><td class="it">Sto facendolo.</td><td class="de">Ich mache es gerade.</td></tr>
+      <tr><td class="it">Si stanno vestendo.</td><td class="it">Stanno vestendosi.</td><td class="de">Sie ziehen sich gerade an.</td></tr>
+    </table>
+    <p class="small" style="margin-bottom:0">✗ Không bao giờ đặt giữa hai từ: <s>sto mi lavando</s>.</p>
+  </div>
+</section>
+
+<section id="esercizi">
+  <h2><span class="num">5</span>Bài tập</h2>
+  <p class="lead">Những bài này luyện đúng kỹ năng của bài 11 nhưng dùng người và việc khác. Làm xong thì em tự làm bài 11 trong sách nhé.</p>
+
+  <h3>A · Chỉ gerundio</h3>
+  <div class="card" id="exA"></div>
+
+  <h3>B · Domenica mattina in famiglia: chuyện gì đang xảy ra?</h3>
+  <p class="small">Cùng dạng bài 11: nhìn người và việc rồi viết <b>stare + gerundio</b>. Ví dụ: 👵 la nonna · <i>leggere il giornale</i> → <span class="it">La nonna sta leggendo il giornale.</span></p>
+  <div class="card" id="exB"></div>
+
+  <h3>C · Presente hay forma progressiva?</h3>
+  <div class="card" id="exC"></div>
+
+  <h3>D · Dịch từ tiếng Đức</h3>
+  <p class="small">Trang kiểm tra cụm <b>stare + gerundio</b>; phần còn lại em tự so với câu mẫu.</p>
+  <div class="card" id="exD"></div>
+
+  <div style="text-align:center;margin-top:24px"><button class="btn ghost" id="resetAll">Làm lại tất cả bài tập</button></div>
+</section>
+</main>
+<script>
+function say(t){try{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='it-IT';u.rate=.9;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('it'));if(v)u.voice=v;speechSynthesis.speak(u);}catch(e){}}
+document.addEventListener('click',e=>{const b=e.target.closest('.speak');if(b)say(b.dataset.say);});
+const spk=t=>`<button class="speak" data-say="${t.replace(/"/g,'&quot;')}" title="Nghe">🔊</button>`;
+let score=0,total=0;const scoreEl=document.getElementById('score');
+function addScore(ok){total++;if(ok)score++;scoreEl.textContent=`Điểm: ${score} / ${total}`;}
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,"'").replace(/[.!?]/g,'').replace(/\s+/g,' ').trim();
+
+/* 1 rule */
+document.getElementById('ruleCk').onclick=()=>{
+  const i=document.getElementById('ruleIn'),ok=norm(i.value)==='stare',fb=document.getElementById('ruleFb');
+  i.classList.toggle('ok',ok);i.classList.toggle('bad',!ok);fb.className='fb '+(ok?'ok':'bad');
+  fb.innerHTML=ok?'✓ Đúng rồi! <b>sto</b> là dạng ngôi "io" của <b>stare</b>. Bảng chia hiện ở bên dưới.':'✗ Chưa đúng. Em xem gợi ý nhé.';
+  if(ok)document.getElementById('ruleMore').classList.add('show');
+};
+document.getElementById('ruleHint').onclick=()=>{document.getElementById('ruleFb').className='fb';document.getElementById('ruleFb').innerHTML='💡 Em nhớ lại câu chào: <span class="it">Come <b>stai</b>? – <b>Sto</b> bene!</span>';};
+
+/* 2 gerund machine */
+const GV=[['parlare','parl','ando','sprechen'],['cucinare','cucin','ando','kochen'],['giocare','gioc','ando','spielen'],['mangiare','mangi','ando','essen'],
+ ['leggere','legg','endo','lesen'],['scrivere','scriv','endo','schreiben'],['vedere','ved','endo','sehen'],['dormire','dorm','endo','schlafen'],
+ ['aprire','apr','endo','öffnen'],['finire','fin','endo','beenden'],['fare','fac','endo','machen',1],['bere','bev','endo','trinken',1],['dire','dic','endo','sagen',1]];
+let curG=GV[0];
+function renderG(show){
+  const v=curG,g=v[1]+v[2];
+  document.getElementById('gCard').innerHTML=`<div style="font-size:1.2rem"><span class="it">${v[0]}</span> <span class="de">· ${v[3]}</span> → ${show?`<span class="${v[4]?'stem-irr':''}">${v[1]}</span><span class="end">${v[2]}</span> ${spk(g)}`:'<b>?</b> <button class="btn green" id="gShow">Hiện</button>'}</div>`+
+   (show?`<p class="small" style="margin-bottom:0">${v[4]?'Bất quy tắc: gốc lấy từ presente / Latin.':(v[2]==='ando'?'Nhóm -are → -ando.':'Nhóm -ere/-ire → -endo.')}${v[0]==='mangiare'?' Chữ i vẫn giữ: mangiando.':''}${v[0]==='finire'?' Không có -isc-: finendo (không phải finiscendo).':''} Ví dụ: <span class="it">Sto ${g}.</span></p>`:'');
+  const b=document.getElementById('gShow');if(b)b.onclick=()=>renderG(true);
+}
+GV.forEach((v,i)=>{const b=document.createElement('button');b.className='chip'+(v[4]?' irr':'')+(i?'':' on');b.textContent=v[0];
+ b.onclick=()=>{document.querySelectorAll('#gChips .chip').forEach(c=>c.classList.remove('on'));b.classList.add('on');curG=v;renderG(false);};
+ document.getElementById('gChips').appendChild(b);});
+renderG(false);
+
+/* 3 uso */
+const USO=[['Pronto? Scusa, non posso parlare: sto guidando.','Hallo? Entschuldige, ich kann nicht sprechen: Ich fahre gerade Auto.','Hành động đang xảy ra đúng lúc nói chuyện điện thoại.'],
+ ['Che cosa stai facendo? – Sto cucinando la cena.','Was machst du gerade? – Ich koche gerade das Abendessen.','fare → facendo (bất quy tắc).'],
+ ['Silenzio, il bambino sta dormendo!','Ruhe, das Kind schläft gerade!','Lý do để giữ im lặng: ngay bây giờ.'],
+ ['I ragazzi stanno giocando a calcio in giardino.','Die Jungs spielen gerade im Garten Fußball.','stanno = loro.'],
+ ['Stiamo bevendo un caffè al bar. Vieni?','Wir trinken gerade einen Kaffee in der Bar. Kommst du?','bere → bevendo.'],
+ ['Cosa sta dicendo il professore? Non sento niente.','Was sagt der Professor gerade? Ich höre nichts.','dire → dicendo.']];
+document.getElementById('usoEx').innerHTML=USO.map((e,i)=>`<div class="ex-row"><div><span class="it">${e[0]}</span> ${spk(e[0])}</div>
+ <div><button class="btn ghost" data-rv="${i}">Xem bản dịch</button></div><div class="reveal" id="rvU${i}"><div class="de">🇩🇪 ${e[1]}</div><div class="vi">✎ ${e[2]}</div></div></div>`).join('');
+document.querySelectorAll('#usoEx [data-rv]').forEach(b=>b.onclick=()=>{const r=document.getElementById('rvU'+b.dataset.rv);r.classList.toggle('show');b.textContent=r.classList.contains('show')?'Ẩn bản dịch':'Xem bản dịch';});
+
+/* generic fill builder: data item = [prompt html, answer(s)[], german, hint] */
+function buildFill(elId,data){
+  const el=document.getElementById(elId),done={};
+  el.innerHTML=data.map((q,i)=>`<div class="ex-row"><div>${i+1}. ${q[0]}</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><input type="text" data-i="${i}" style="flex:1;min-width:220px" autocomplete="off" spellcheck="false">
+    <button class="btn green" data-ck="${i}">Kiểm tra</button><button class="btn ghost" data-h="${i}">Gợi ý</button></div><div class="fb" id="fb${elId}${i}"></div></div>`).join('');
+  const ck=i=>{const q=data[i],inp=el.querySelector(`input[data-i="${i}"]`);if(!inp.value.trim())return;
+    const ok=q[1].some(a=>norm(a)===norm(inp.value));inp.classList.toggle('ok',ok);inp.classList.toggle('bad',!ok);
+    if(!(i in done)){done[i]=1;addScore(ok);}const fb=document.getElementById(`fb${elId}${i}`);fb.className='fb '+(ok?'ok':'bad');
+    fb.innerHTML=ok?`✓ Đúng rồi! ${spk(q[1][0])} <span class="de">${q[2]}</span>`:`✗ Chưa đúng. ${q[3]} <button class="btn ghost" style="padding:4px 8px" data-sol="${i}">Xem đáp án</button>`;
+    const s=fb.querySelector('[data-sol]');if(s)s.onclick=()=>{fb.innerHTML=`Đáp án: <b>${q[1].join('</b> hoặc <b>')}</b> · <span class="de">${q[2]}</span>`;};};
+  el.querySelectorAll('[data-ck]').forEach(b=>b.onclick=()=>ck(+b.dataset.ck));
+  el.querySelectorAll('input[data-i]').forEach(x=>x.addEventListener('keydown',e=>{if(e.key==='Enter')ck(+x.dataset.i);}));
+  el.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{const fb=document.getElementById(`fb${elId}${b.dataset.h}`);fb.className='fb';fb.innerHTML='💡 '+data[+b.dataset.h][3];});
+}
+const A=[['cantare →',['cantando'],'singen','-are → -ando'],['correre →',['correndo'],'laufen','-ere → -endo'],['uscire →',['uscendo'],'ausgehen','-ire → -endo (gốc usc-)'],
+ ['fare →',['facendo'],'machen','Nghĩ tới "io faccio".'],['bere →',['bevendo'],'trinken','Nghĩ tới "io bevo".'],['dire →',['dicendo'],'sagen','Nghĩ tới "io dico".'],
+ ['stirare →',['stirando'],'bügeln','-are → -ando'],['spegnere →',['spegnendo'],'ausschalten','-ere → -endo']];
+const B=[['👨 il papà · <i>preparare la colazione</i>',['Il papà sta preparando la colazione'],'Der Papa macht gerade das Frühstück.','lui → sta; preparare → -ando.'],
+ ['👩 la mamma · <i>stirare le camicie</i>',['La mamma sta stirando le camicie'],'Die Mama bügelt gerade die Hemden.','lei → sta.'],
+ ['👧👦 Giulia e Luca · <i>fare i compiti</i>',['Giulia e Luca stanno facendo i compiti'],'Giulia und Luca machen gerade die Hausaufgaben.','loro → stanno; fare → facendo.'],
+ ['🧑 io · <i>annaffiare le piante</i>',['Sto annaffiando le piante','Io sto annaffiando le piante'],'Ich gieße gerade die Pflanzen.','io → sto. Chủ ngữ "io" có thể bỏ.'],
+ ['👴 il nonno · <i>bere un caffè</i>',['Il nonno sta bevendo un caffè'],'Der Opa trinkt gerade einen Kaffee.','bere → bevendo.'],
+ ['🧑‍🤝‍🧑 noi · <i>apparecchiare la tavola</i>',['Stiamo apparecchiando la tavola','Noi stiamo apparecchiando la tavola'],'Wir decken gerade den Tisch.','noi → stiamo.'],
+ ['🐱 il gatto · <i>dormire sul divano</i>',['Il gatto sta dormendo sul divano'],'Die Katze schläft gerade auf dem Sofa.','dormire → -endo.'],
+ ['👦 Luca · <i>lavarsi i denti</i> (phản thân!)',['Luca si sta lavando i denti','Luca sta lavandosi i denti'],'Luca putzt sich gerade die Zähne.','Xem lại phần 4: "si" đứng trước sta hoặc gắn vào sau gerundio.']];
+const C=[['Ogni sabato ___ la casa.',['pulisco','sto pulendo'],0,'"Ogni sabato" = thói quen → presente.','Jeden Samstag putze ich das Haus.'],
+ ['Non posso uscire adesso, ___ la casa!',['pulisco','sto pulendo'],1,'"adesso", đang dở việc → nhấn mạnh lúc này.','Ich kann jetzt nicht raus, ich putze gerade das Haus!'],
+ ['Marta ___ la risposta.',['sa','sta sapendo'],0,'sapere là động từ trạng thái → không dùng thể tiếp diễn.','Marta weiß die Antwort.'],
+ ['Guarda! Il treno ___ in questo momento.',['parte','sta partendo'],1,'"in questo momento" → stare + gerundio.','Schau! Der Zug fährt gerade ab.'],
+ ['I miei nonni ___ a Napoli da trent\'anni.',['abitano','stanno abitando'],0,'Trạng thái lâu dài → presente.','Meine Großeltern wohnen seit dreißig Jahren in Neapel.'],
+ ['Shhh! ___ un film bellissimo.',['Guardiamo','Stiamo guardando'],1,'Đang xem dở, xin giữ im lặng → tiếp diễn. (Presente cũng có thể hiểu được, nhưng ít nhấn mạnh hơn.)','Psst! Wir sehen gerade einen wunderschönen Film.']];
+function buildMC(){const el=document.getElementById('exC');
+  el.innerHTML=C.map((q,i)=>`<div class="ex-row"><div>${i+1}. ${q[0].replace('___','<b>_____</b>')} ${spk(q[0].replace('___',q[1][q[2]]))}</div><div class="opts">${q[1].map((o,j)=>`<button class="opt" data-q="${i}" data-o="${j}">${o}</button>`).join('')}</div><div class="fb" id="fbC${i}"></div></div>`).join('');
+  el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.q,j=+b.dataset.o,q=C[i],ok=j===q[2],bs=el.querySelectorAll(`.opt[data-q="${i}"]`);
+    bs.forEach(x=>x.disabled=true);b.classList.add(ok?'ok':'bad');if(!ok)bs[q[2]].classList.add('ok');addScore(ok);
+    const fb=document.getElementById('fbC'+i);fb.className='fb '+(ok?'ok':'bad');fb.innerHTML=(ok?'✓ ':'✗ ')+q[3]+`<br><span class="de">${q[4]}</span>`;});}
+const D=[['Ich lese gerade ein Buch.',['Sto leggendo un libro.'],/st(o|ai|a|iamo|ate|anno) leggendo/,'gerade → stare + gerundio.'],
+ ['Was macht ihr gerade?',['Cosa state facendo?','Che cosa state facendo?'],/state facendo/,'voi → state; fare → facendo.'],
+ ['Die Kinder trinken gerade Milch.',['I bambini stanno bevendo il latte.'],/stanno bevendo/,'loro → stanno; bere → bevendo.'],
+ ['Wir ziehen uns gerade an.',['Ci stiamo vestendo.','Stiamo vestendoci.'],/(ci stiamo vestendo|stiamo vestendoci)/,'vestirsi phản thân: ci trước stiamo hoặc sau gerundio.']];
+function buildD(){const el=document.getElementById('exD');
+  el.innerHTML=D.map((q,i)=>`<div class="ex-row"><div>${i+1}. <span class="de" style="font-size:1.05rem">${q[0]}</span></div><div><textarea rows="2" style="width:100%" data-d="${i}" spellcheck="false" placeholder="Câu tiếng Ý của em…"></textarea></div><div><button class="btn green" data-dc="${i}">So sánh</button></div><div class="fb" id="fbD${i}"></div></div>`).join('');
+  el.querySelectorAll('[data-dc]').forEach(b=>b.onclick=()=>{const i=+b.dataset.dc,q=D[i],v=norm(el.querySelector(`[data-d="${i}"]`).value);if(!v)return;
+    const hit=q[2].test(v);if(!b.dataset.done){addScore(hit);b.dataset.done=1;}const fb=document.getElementById('fbD'+i);fb.className='fb '+(hit?'ok':'bad');
+    fb.innerHTML=(hit?'✓ Cụm stare + gerundio đã đúng. So phần còn lại với câu mẫu:':'✗ Chưa thấy cụm stare + gerundio đúng. Câu mẫu:')+'<br>'+q[1].map(s=>`<span class="it">${s}</span> ${spk(s)}`).join('<br>')+`<br><span class="vi">✎ ${q[3]}</span>`;});}
+function buildAll(){buildFill('exA',A);buildFill('exB',B);buildMC();buildD();}
+buildAll();
+document.getElementById('resetAll').onclick=()=>{score=0;total=0;scoreEl.textContent='Điểm: 0 / 0';buildAll();document.getElementById('exA').scrollIntoView({behavior:'smooth'});};
+</script>
+</body></html>

@@ -21,7 +21,7 @@ language-demos/
 - Thư mục con = mã ngôn ngữ (`german`, `ancient-greek`, `italian`, `french`; thêm thư mục mới khi có ngôn ngữ mới).
 - Tên file: **kebab-case, không dấu, không khoảng trắng**, phần mở rộng `.html`.
 - Tên gọi **thuật ngữ ngữ pháp bằng ngôn ngữ đích**, ngắn gọn (ví dụ: `adjektivdeklination`, `articles-partitifs`).
-- Bài gắn với giáo trình có tiền tố số bài: `l11-substantivierung.html`.
+- Bài gắn với giáo trình có tiền tố số bài: `l11-substantivierung.html`, `l13a-oratio-recta.html`.
 - Bài theo trình độ CEFR ghi sau tên: `condizionale-presente-a2.html`, `nominalisierung-c1-c2.html`.
 
 ## Cách thêm bài mới
@@ -46,13 +46,16 @@ Badge tùy chọn: `badge` (chung), `badge l` (Lektion), `badge lv` (trình đ�
 | 🇩🇪 Đức | Đuôi tính từ – Adjektivdeklination | [`german/adjektivdeklination.html`](german/adjektivdeklination.html) |
 | 🇩🇪 Đức | Adverbialsätze – mệnh đề trạng ngữ | [`german/adverbialsaetze.html`](german/adverbialsaetze.html) |
 | 🇩🇪 Đức | Nominalisierung C1–C2 | [`german/nominalisierung-c1-c2.html`](german/nominalisierung-c1-c2.html) |
+| 🇩🇪 Đức | Präteritum và Aorist | [`german/praeteritum-aorist.html`](german/praeteritum-aorist.html) |
 | 🏛️ Hy Lạp cổ | Biến cách thứ ba | [`ancient-greek/deklination-3.html`](ancient-greek/deklination-3.html) |
 | 🏛️ Hy Lạp cổ | Luyện dịch danh hóa (L11) | [`ancient-greek/l11-substantivierung.html`](ancient-greek/l11-substantivierung.html) |
 | 🏛️ Hy Lạp cổ | Tính từ định ngữ và vị ngữ (L12) | [`ancient-greek/l12-adjektive.html`](ancient-greek/l12-adjektive.html) |
 | 🏛️ Hy Lạp cổ | Luyện dịch phân từ liên kết (L12) | [`ancient-greek/l12-participium-coniunctum.html`](ancient-greek/l12-participium-coniunctum.html) |
 | 🏛️ Hy Lạp cổ | Prädikativ nghĩa là gì (L12) | [`ancient-greek/l12-praedikativ.html`](ancient-greek/l12-praedikativ.html) |
 | 🏛️ Hy Lạp cổ | Đối cách chỉ phương diện (L12) | [`ancient-greek/l12-akkusativ-der-beziehung.html`](ancient-greek/l12-akkusativ-der-beziehung.html) |
+| 🏛️ Hy Lạp cổ | Dấu câu lời thoại (13a) | [`ancient-greek/l13a-oratio-recta.html`](ancient-greek/l13a-oratio-recta.html) |
 | 🇮🇹 Ý | Condizionale presente A2 | [`italian/condizionale-presente-a2.html`](italian/condizionale-presente-a2.html) |
+| 🇮🇹 Ý | La forma progressiva A2 | [`italian/forma-progressiva-a2.html`](italian/forma-progressiva-a2.html) |
 | 🇫🇷 Pháp | Accord du participe passé | [`french/accord-participe-passe.html`](french/accord-participe-passe.html) |
 | 🇫🇷 Pháp | Si, conditionnel et imparfait | [`french/si-conditionnel-imparfait.html`](french/si-conditionnel-imparfait.html) |
 | 🇫🇷 Pháp | Du, de la, de l', des et de | [`french/articles-partitifs.html`](french/articles-partitifs.html) |

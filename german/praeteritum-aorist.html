@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Präteritum và Aorist</title>
+<meta name="claude:search" content="Bài giảng tương tác tiếng Việt về Präteritum tiếng Đức dành cho người dịch tiếng Hy Lạp cổ. Có bầu trời động từ của Lukas 2, máy chọn thì, bảng chia song song Hy Lạp – Đức, bảng động từ bất quy tắc tìm kiếm được, khuôn dịch cấu trúc, xưởng dịch và bài luyện. Nền trắng, xanh lapis, đỏ son. German past tense, Greek aorist, imperfect, strong verbs.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;0,800;1,400&family=Alegreya:wght@700;800&family=Gentium+Plus:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* Aorist = sao (điểm), Imperfekt = con đường (dải). Xanh lapis, trắng, đỏ son. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1530);--ink:light-dark(#141a2e,#eceffb);--mut:light-dark(#505872,#aab3d3);--lap:light-dark(#1f3f94,#1d3a8a);--ao:light-dark(#1f3f94,#a8c0ff);--im:light-dark(#b92f1c,#ff9c88);--pr:light-dark(#5d5a52,#c9c6bc);--line:light-dark(#cfd5e6,#36406b);--tint:light-dark(#e6ecfb,#1a2450);--red:#c8371f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Alegreya Sans","Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Alegreya,Georgia,serif;line-height:1.1;margin:0 0 .5em;text-wrap:balance}h1{font-size:clamp(32px,4.6vw,52px);font-weight:800}h2{font-size:clamp(27px,3.3vw,38px)}h3{font-size:22px}
+p{margin:0 0 1em;max-width:68ch}.gr{font-family:"Gentium Plus","Palatino Linotype","Times New Roman",serif}
+.band{padding:clamp(34px,5vw,68px) max(16px,calc((100% - 1200px)/2),4vw)}.tint{background:var(--tint)}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+.chip{min-height:44px;padding:6px 16px;border:1.5px solid var(--ao);border-radius:6px;background:transparent;color:var(--ao);font-weight:700}.chip[aria-pressed=true]{background:var(--lap);border-color:var(--lap);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+input,select,textarea{font-size:17px;min-height:44px;padding:8px 12px;border:1.5px solid var(--mut);border-radius:6px;background:var(--bg);width:100%}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+table{border-collapse:collapse;width:100%}th{text-align:left;background:var(--lap);color:#fff;padding:9px 12px;font-weight:700}td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}.scroll{overflow-x:auto}
+summary{cursor:pointer;font-weight:700;color:var(--ao);min-height:44px;display:flex;align-items:center}summary::before{content:"+";display:inline-block;width:1.2em;font-size:1.3em}details[open]>summary::before{content:"–"}
+.de{font-weight:700}.vi{color:var(--mut)}.ao{color:var(--ao);font-weight:700}.im{color:var(--im);font-weight:700;text-decoration:underline wavy 1.5px;text-underline-offset:4px}.prs{color:var(--pr);font-weight:700;text-decoration:underline dotted 2px;text-underline-offset:4px}
+@media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:left;width:7em;margin-inline-start:-7.5em;color:var(--mut)}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{nav,.noprint{display:none}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:#1f3f94;color:#fff;padding-top:clamp(22px,3vw,40px)}
+.hero header{padding:0 max(16px,calc((100% - 1200px)/2),4vw);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px 40px;align-items:end}.hero h1{margin:0}.hero p{margin:0;font-size:18px}
+.sky{position:relative;height:430px;margin-top:14px;overflow:hidden}.sky svg{position:absolute;inset:0;width:100%;height:100%}
+.star{position:absolute;transform:translateX(-50%);background:none;border:0;color:#fff;padding:4px 2px;min-height:60px;font:19px/1.1 "Gentium Plus","Palatino Linotype",serif;display:grid;justify-items:center;gap:4px}
+.star i{width:22px;height:22px;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);transition:transform .2s}.star[aria-pressed=true] i{transform:scale(1.9);background:#ffd9d1}.star[aria-pressed=true] b{background:#fff;color:#1f3f94}.star b,.road b{font-weight:400;padding:1px 5px;border-radius:4px}
+.road{position:absolute;height:44px;border:0;color:#fff;background:var(--red);border-radius:22px;font:19px/1 "Gentium Plus","Palatino Linotype",serif}.road.now{background:none;border:2px dashed #fff;border-radius:22px 0 0 22px;border-right:0}.road[aria-pressed=true]{outline:3px solid #fff;outline-offset:3px}
+.sky small{position:absolute;font-size:15px;color:#dfe7ff;left:max(16px,calc((100% - 1200px)/2))}
+.read{background:#101f52;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1.2fr);gap:8px 32px;padding-block:22px;min-height:168px}.read>div:first-child .gr{font-size:34px;line-height:1.1}[hidden]{display:none!important}.read button{border-color:#fff;color:#fff}.read p{margin:0}.read output{display:block;font-size:26px;font-weight:700;line-height:1.25}
+@media(max-width:720px){.hero header,.read{grid-template-columns:minmax(0,1fr)}.star,.road{font-size:15px}.sky{height:400px}.star b{padding:1px 2px}}
+nav{display:flex;gap:4px;overflow-x:auto;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(12px,calc((100% - 1200px)/2),3.4vw);position:sticky;top:0;z-index:5}nav a{flex:none;color:var(--ao);font-weight:700;text-decoration:none;padding:12px 10px}nav a:hover{text-decoration:underline}
+</style>
+<section class="hero">
+<header><h1>Präteritum cho người dịch tiếng Hy Lạp</h1><p>Tiếng Hy Lạp kể quá khứ bằng hai cái nhìn: aorist là ngôi sao, một điểm trọn vẹn; Imperfekt là con đường, một dải kéo dài. Tiếng Đức chỉ có một Präteritum cho cả hai. Các em bấm vào từng động từ của Lukas 2 nhé.</p></header>
+<div class="sky" id="sky">
+<svg viewBox="0 0 1200 430" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<g fill="#8fa9ea"><circle cx="70" cy="60" r="1.6"/><circle cx="210" cy="28" r="1.4"/><circle cx="330" cy="140" r="1.8"/><circle cx="470" cy="20" r="1.5"/><circle cx="590" cy="190" r="1.6"/><circle cx="700" cy="36" r="1.4"/><circle cx="845" cy="150" r="1.8"/><circle cx="990" cy="22" r="1.5"/><circle cx="1130" cy="110" r="1.7"/><circle cx="1060" cy="200" r="1.3"/><circle cx="150" cy="205" r="1.5"/></g>
+<path fill="#1a3580" d="M0 290C160 240 270 262 400 282S640 226 790 252s250-30 410 16v162H0z"/>
+<g transform="translate(0 24)"><g fill="#142a69"><path d="M806 288v-34h44v-20h38v14h30v-30h34v22h46v-16h40v28h36v60H806z"/><path d="M888 234a17 17 0 0 1 34 0z" transform="translate(30 -16)"/></g>
+<g fill="#1d3a8a"><path d="M850 234h9v54h-9zM952 240h9v50h-9zM998 224h9v60h-9z"/></g>
+<g fill="#ffe2da"><path d="M826 268h8v12h-8zM870 250h7v10h-7zM974 252h8v12h-8zM1022 248h7v10h-7z"/></g></g>
+<path fill="#142a69" d="M0 322C190 276 330 318 520 306s330-34 680-12v136H0z"/>
+<path fill="#101f52" d="M0 352c240-26 420 6 640-4s360-22 560-6v88H0z"/>
+</svg>
+</div>
+<div class="band read" id="read" aria-live="polite"></div>
+</section>
+<nav aria-label="Mục lục"><a href="#nguyen-tac">Nguyên tắc</a><a href="#may-chon">Máy chọn thì</a><a href="#bang-chia">Bảng chia</a><a href="#bat-quy-tac">Bất quy tắc</a><a href="#khuon">Khuôn dịch</a><a href="#luu-y">Điểm lưu ý</a><a href="#xuong">Xưởng dịch</a><a href="#luyen">Luyện tập</a><a href="#thuat-ngu">Thuật ngữ</a></nav>
+
+<style>
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 56px}@media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.flow b{font-size:15px;padding:10px 8px!important}}.flow{display:grid;gap:10px}.flow div{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1.5fr);align-items:center;gap:8px}.flow b{padding:12px 14px;color:#fff;border-radius:6px;line-height:1.25}.flow svg{width:34px}.flow span{line-height:1.3}
+</style>
+<section class="band" id="nguyen-tac">
+<h2>Nhiều ô Hy Lạp đổ về một ô Đức, nên sắc thái phải nói bằng từ</h2>
+<div class="duo">
+<div>
+<p>Tờ bài tập dặn: “Übersetzt die Aoristformen im Deutschen mit Präteritum.” Đúng, vì Präteritum là thì kể chuyện của văn viết tiếng Đức. Nhưng Imperfekt cũng dịch bằng Präteritum. Vậy khác biệt <i>khía cạnh</i> (aspect, <i>Aspekt</i>) đi đâu mất?</p>
+<p>Nó không mất. Tiếng Đức chuyển nó sang <strong>từ vựng</strong>: trạng từ (<i>immer wieder, allmählich, plötzlich</i>), động từ khác (<i>war krank</i> đối với <i>wurde krank</i>), hoặc khung câu (<i>versuchte zu …, pflegte zu …</i>).</p>
+<p><strong>Coi chừng tên gọi:</strong> sách ngữ pháp Đức cũ gọi Präteritum là “Imperfekt”. Trong lớp Hy Lạp, <i>Imperfekt</i> chỉ là thì của <span class="gr">ἔλυον</span>. Các em nói “Präteritum” cho tiếng Đức là khỏi lẫn.</p>
+</div>
+<div class="flow" aria-label="Từ thì Hy Lạp sang thì Đức">
+<div><b style="background:#1f3f94">Aorist<br><span class="gr">ἦλθεν</span></b><svg viewBox="0 0 34 20"><path d="M0 10h28M20 3l9 7-9 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg><span><strong>Präteritum</strong>: er kam</span></div>
+<div><b style="background:#b92f1c">Imperfekt<br><span class="gr">ἤρχετο</span></b><svg viewBox="0 0 34 20"><path d="M0 10h28M20 3l9 7-9 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg><span><strong>Präteritum</strong> + dấu hiệu nếu cần: er kam immer wieder</span></div>
+<div><b style="background:#5d5a52">Historisches Präsens<br><span class="gr">ἔρχεται</span></b><svg viewBox="0 0 34 20"><path d="M0 10h28M20 3l9 7-9 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg><span><strong>Präteritum</strong>: (da) kam er</span></div>
+<div><b style="background:#101f52">Aorist xảy ra trước<br><span class="gr">ἐπεὶ ἦλθεν</span></b><svg viewBox="0 0 34 20"><path d="M0 10h28M20 3l9 7-9 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg><span><strong>Plusquamperfekt</strong>: nachdem er gekommen war</span></div>
+</div>
+</div>
+</section>
+
+<style>
+.mach{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);border:2px solid var(--lap);border-radius:8px;overflow:hidden;background:var(--bg)}@media(max-width:760px){.mach{grid-template-columns:minmax(0,1fr)}}
+.mach>div{padding:20px}.ctx{display:grid;gap:6px;align-content:start}.ctx button{text-align:left;min-height:44px;background:none;border:0;border-radius:6px;padding:9px 12px;line-height:1.3}.ctx button[aria-pressed=true]{background:var(--tint);font-weight:700;color:var(--ao)}.ctx button:hover{text-decoration:underline}
+.res{background:#1f3f94;color:#fff}.res strong{display:block;font:800 clamp(25px,3vw,34px)/1.1 Alegreya,Georgia,serif;margin-bottom:16px}.res .gr{font-size:22px}.res p{margin-bottom:8px}.res .vi{color:#d3ddff}
+</style>
+<section class="band tint" id="may-chon">
+<h2>Máy chọn thì: nhìn hình thức trước, rồi hỏi ngữ cảnh</h2>
+<p>Chọn dạng Hy Lạp, rồi chọn tình huống. Phần in to bên phải là thì tiếng Đức cần dùng. Câu nào không ghi nguồn là câu cô tự soạn.</p>
+<div class="chips" id="mf"></div>
+<div class="mach"><div class="ctx" id="mc"></div><div class="res" id="mr" aria-live="polite"></div></div>
+</section>
+
+<section class="band" id="bang-chia">
+<h2>Bảng chia: hai ngôn ngữ cùng có “yếu” và “mạnh”</h2>
+<div class="duo">
+<p>Em đã biết <i>stark</i> và <i>schwach</i> từ tiếng Đức, và chú thích 1 của tờ bài tập gọi <span class="gr">ἐγένετο</span> là “starke Aoristform”. Cùng một ý: <strong>yếu</strong> là gắn thêm hậu tố (<span class="gr">-σα-</span>, <i>-te-</i>), <strong>mạnh</strong> là đổi chính thân từ (<span class="gr">λείπω, ἔλιπον</span>; <i>singen, sang</i>).</p>
+<p>Quy luật vàng chung: ngôi 1 số ít của Präteritum luôn <strong>giống hệt ngôi 3 số ít</strong> (<i>ich kam = er kam, ich sagte = er sagte</i>), không bao giờ có <i>-t</i> ở ngôi 3. Tiếng Hy Lạp có một chỗ y như vậy: <span class="gr">ἦν</span> là “ich war” lẫn “er war”.</p>
+</div>
+<h3>Đặt cạnh nhau</h3>
+<div class="chips" id="pt"></div>
+<div id="pp"></div>
+<style>.cj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px 48px;margin-top:40px}@media(max-width:760px){.cj{grid-template-columns:minmax(0,1fr)}}.cj dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin:0}.cj dl div{display:flex;gap:10px;border-bottom:1px solid var(--line);padding:9px 0}.cj dt{color:var(--mut);width:5.2em;flex:none}.cj dd{margin:0;font-weight:700}.cj mark{background:none;color:var(--im)}@media(max-width:420px){.cj dl{grid-template-columns:minmax(0,1fr)}}</style>
+<div class="cj">
+<div><h3>Chia thử bất kỳ động từ nào</h3><label for="cv">Động từ</label><select id="cv"></select><p id="cn" style="margin-top:14px"></p></div>
+<dl id="co"></dl>
+</div>
+<h3 style="margin-top:40px">Đuôi và các chỗ phải chêm âm</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Loại</th><th>Công thức</th><th>Đuôi (ich, du, er, wir, ihr, sie)</th><th>Ví dụ</th></tr></thead><tbody>
+<tr><td><b>schwach</b> (yếu)</td><td>thân + <b>te</b> + đuôi</td><td>-te, -test, -te, -ten, -tet, -ten</td><td>wickelte, legte, herrschte, reiste</td></tr>
+<tr><td>schwach, chêm <b>e</b></td><td>thân tận cùng -d, -t, hoặc phụ âm + m/n</td><td>-ete, -etest, -ete, -eten, -etet, -eten</td><td>antwortete, redete, öffnete, zeichnete (nhưng: lernte, filmte)</td></tr>
+<tr><td><b>stark</b> (mạnh)</td><td>đổi nguyên âm, không có -te</td><td>–, -st, –, -en, -t, -en</td><td>ging, gebar, stieg, zog</td></tr>
+<tr><td>stark, thân -d/-t</td><td>chêm e ở ihr; ở du thường chêm trong văn viết</td><td>du fand(e)st, ihr fandet</td><td>ihr tratet, ihr hieltet</td></tr>
+<tr><td>stark, thân -s/-ß</td><td>du thêm -est, ihr chỉ thêm -t</td><td>du lasest, ihr last</td><td>du aßest, ihr aßt</td></tr>
+<tr><td><b>gemischt</b> (hỗn hợp)</td><td>đổi nguyên âm <b>và</b> có -te</td><td>như schwach</td><td>brachte, dachte, kannte, nannte, sandte, wusste</td></tr>
+</tbody></table></div>
+<div class="duo" style="margin-top:36px">
+<div><h3>Thể bị động: wurde + Partizip II</h3><p><span class="gr">ἐπλήσθησαν</span> là aorist bị động (dấu hiệu <span class="gr">-θη-</span>), nghĩa đen <i>sie wurden erfüllt</i>. Kể một <strong>việc xảy ra</strong> thì dùng <i>wurde + Partizip II</i>; tả một <strong>trạng thái có sẵn</strong> thì dùng <i>war + Partizip II</i>: <i>die Stadt wurde zerstört</i> (thành bị phá) đối với <i>die Stadt war zerstört</i> (thành ở trong cảnh hoang tàn, hợp với phân từ hoàn thành).</p></div>
+<div><h3>Động từ tách: chen vào giữa, giống âm tăng đầu</h3><p>Âm tăng đầu (<i>Augment</i>) đứng giữa tiền tố và thân: <span class="gr">ἀν-<b>έ</b>-βη, ἐξ-<b>ῆ</b>λθεν</span>. Tiếng Đức cũng chen <i>ge</i> và <i>zu</i> đúng chỗ đó: <i>hinauf<b>ge</b>gangen, hinauf<b>zu</b>gehen</i>. Còn Präteritum thì tách trong câu chính (<i>Josef <b>ging</b> nach Judäa <b>hinauf</b></i>) và dính lại trong câu phụ (<i>als Josef hinauf<b>ging</b></i>).</p></div>
+</div>
+</section>
+
+<style>
+.ctl{display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:10px;margin-bottom:14px}@media(max-width:600px){.ctl{grid-template-columns:minmax(0,1fr)}}
+#vt td:nth-child(2){font-weight:700;font-size:19px}#vt td:nth-child(2) button{background:none;border:0;padding:0;font-weight:700;color:var(--ao)}#vt .hid{background:var(--lap)!important;color:transparent!important;border-radius:4px;min-width:6em;min-height:26px}
+</style>
+<section class="band tint" id="bat-quy-tac">
+<h2>Động từ bất quy tắc, kèm dạng Hy Lạp hay gặp</h2>
+<p>Đừng học theo bảng chữ cái. Học theo <strong>nhóm luân phiên nguyên âm</strong> (<i>Ablaut</i>): thuộc một từ là kéo theo cả dãy. Cột Hy Lạp ghi ngôi 3 số ít aorist của một động từ gần nghĩa; chỗ ghi (Impf.) là quá khứ chưa hoàn thành. Cột này để gợi nhớ, nghĩa chính xác vẫn phải tra theo ngữ cảnh.</p>
+<div class="ctl"><div><label for="vs">Tìm (Đức, Việt hoặc Hy Lạp không cần dấu)</label><input id="vs" type="search" placeholder="vd. ging, sinh, ετεκεν"></div><button class="chip" id="vh" aria-pressed="false" style="align-self:end">Che Präteritum để tự nhớ</button></div>
+<div class="chips" id="vg"></div>
+<p id="vn" aria-live="polite"></p>
+<table class="stack" id="vt"><thead><tr><th>Infinitiv</th><th>Präteritum</th><th>Perfekt</th><th>Hy Lạp</th><th>Nghĩa</th></tr></thead><tbody></tbody></table>
+</section>
+
+<style>
+.pat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr));gap:0 48px}.pat article{border-top:2px solid var(--ao);padding:16px 0 26px}.pat h3{margin-bottom:6px}.pat .f{font-weight:700;color:var(--im);margin-bottom:10px}.pat .gr{font-size:20px;line-height:1.4;margin-bottom:4px}.pat p{margin-bottom:6px}.pat .n{margin-top:10px}
+</style>
+<section class="band" id="khuon">
+<h2>Khuôn dịch: cấu trúc Hy Lạp nào, khung câu Đức nào</h2>
+<p>Dòng đỏ là khung cần thuộc. Những ví dụ ghi “Lk 2” lấy từ tờ bài tập của em; cô chỉ cho cụm then chốt, cả câu thì để em tự dịch ở xưởng dịch bên dưới.</p>
+<div class="chips" id="pf"></div>
+<div class="pat" id="pl"></div>
+</section>
+
+<section class="band tint" id="luu-y">
+<h2>Chỗ dễ sai nhất ở trình độ B2–C1</h2>
+<div class="duo">
+<div><h3>Cặp động từ: ngoại động yếu, nội động mạnh</h3>
+<p>Tiếng Hy Lạp có <span class="gr">ἔστησα</span> (đặt đứng, yếu, có tân ngữ) và <span class="gr">ἔστην</span> (tự đứng lại, mạnh, không tân ngữ). Tiếng Đức có cả một dãy như thế:</p>
+<table><thead><tr><th>Làm cho (schwach)</th><th>Tự ở / tự làm (stark)</th></tr></thead><tbody>
+<tr><td>legen, <b>legte</b> (đặt nằm)</td><td>liegen, <b>lag</b> (nằm)</td></tr><tr><td>setzen, <b>setzte</b> (đặt ngồi)</td><td>sitzen, <b>saß</b> (ngồi)</td></tr><tr><td>stellen, <b>stellte</b> (dựng)</td><td>stehen, <b>stand</b> (đứng)</td></tr><tr><td>hängen, <b>hängte</b> (treo lên)</td><td>hängen, <b>hing</b> (đang treo)</td></tr><tr><td>erschrecken, <b>erschreckte</b> (dọa)</td><td>erschrecken, <b>erschrak</b> (hoảng)</td></tr><tr><td>versenken, <b>versenkte</b> (đánh chìm)</td><td>versinken, <b>versank</b> (chìm)</td></tr></tbody></table>
+<p style="margin-top:12px"><span class="gr">ἀνέκλινεν αὐτόν</span> có tân ngữ, vậy là <i>legte</i> hay <i>lag</i>?</p></div>
+<div><h3>Dạng nhìn giống nhau mà khác hẳn</h3>
+<table><thead><tr><th>Dạng</th><th>Phân biệt</th></tr></thead><tbody>
+<tr><td><b>wurde</b> / würde</td><td>đã trở thành, đã bị / sẽ (Konjunktiv II)</td></tr><tr><td><b>bat</b> / bot / betete</td><td>xin (bitten) / đưa ra (bieten) / cầu nguyện (beten)</td></tr><tr><td><b>fiel</b> / fühlte / füllte</td><td>ngã (fallen) / cảm thấy / làm đầy</td></tr><tr><td><b>floh</b> / flog / floss</td><td>chạy trốn / bay / chảy</td></tr><tr><td><b>log</b> / lag / legte</td><td>nói dối / nằm / đặt</td></tr><tr><td><b>schuf</b> / schaffte</td><td>sáng tạo / làm xong, xoay xở được</td></tr><tr><td><b>ritt</b> / riet</td><td>cưỡi (reiten) / khuyên (raten)</td></tr><tr><td><b>kannte</b> / konnte</td><td>quen biết / có thể</td></tr></tbody></table></div>
+<div><h3>als, wenn, nachdem, während, bevor</h3>
+<p><b>als</b>: một lần trong quá khứ. <b>wenn</b> (<i>immer wenn, sooft</i>): lặp lại, hợp với thức cầu mong lặp lại (<i>iterativer Optativ</i>). <b>nachdem</b>: câu chính ở Präteritum thì câu phụ <strong>bắt buộc</strong> ở Plusquamperfekt. <b>während</b>: đồng thời. <b>bevor / ehe</b>: hai vế cùng Präteritum.</p></div>
+<div><h3>Präteritum hay Perfekt?</h3>
+<p>Trong bản dịch kể chuyện, giữ Präteritum từ đầu đến cuối, kể cả những động từ mà khi nói em quen dùng Perfekt. Chỉ đổi sang Perfekt trong <strong>lời thoại trực tiếp</strong>, khi người nói nhìn từ hiện tại: <span class="gr">τί ἐποίησας;</span> <i>Was hast du getan?</i> Đừng trộn hai thì chỉ để cho đỡ lặp.</p></div>
+<div><h3>Âm tăng đầu chỉ có ở thức chỉ định</h3>
+<p>Chỉ dạng có âm tăng đầu mới nói chắc “quá khứ”. Nguyên mẫu <span class="gr">ἀπογράψασθαι</span> và phân từ <span class="gr">ἐλθών</span> là aorist nhưng <strong>không tự mang thời gian quá khứ</strong>. Vì thế <span class="gr">ἀπογράψασθαι</span> dịch là <i>um sich aufschreiben zu lassen</i>, không có Präteritum nào ở đây.</p></div>
+<div><h3>Ba chỗ nên đọc kỹ trong chú thích</h3>
+<p>Chú thích 2 in <span class="gr">ἐχέρχομαι</span>; từ điển là <span class="gr">ἐξέρχομαι</span>. Chú thích 13 ghi <span class="gr">καλεῖται</span> là “Präs. Akt.”; đuôi <span class="gr">-ται</span> là trung-bị động, và nghĩa ở đây là bị động: “được gọi là”. Chú thích 20 cho nghĩa “sich nähern” là dịch thoáng; nghĩa đen của <span class="gr">ἐπλήσθησαν</span> là “wurden erfüllt”, những ngày đã đủ. Em nên xác nhận lại với Tutor nhé.</p></div>
+</div>
+</section>
+
+<style>
+.seg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 44px;padding:24px 0;border-top:1px solid var(--line)}@media(max-width:760px){.seg{grid-template-columns:minmax(0,1fr)}}.seg .gr{font-size:24px;line-height:1.5;margin:0}.seg textarea{min-height:96px;resize:vertical}.seg ul{margin:0;padding-left:1.1em}
+</style>
+<section class="band" id="xuong">
+<h2>Xưởng dịch: Lukas 2, từng khúc một</h2>
+<p>Em dịch trước vào ô bên phải, rồi mới mở gợi ý, cuối cùng mới mở bản tham khảo. Bài làm được lưu trong trình duyệt này. Màu chữ: <span class="ao">aorist</span>, <span class="im">Imperfekt</span>, <span class="prs">hiện tại</span>.</p>
+<div id="ws"></div>
+</section>
+
+<style>
+.quiz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px}@media(max-width:760px){.quiz{grid-template-columns:minmax(0,1fr)}}.big{font-size:30px;line-height:1.25;font-weight:700;margin-bottom:10px}.opt{display:grid;gap:8px;margin:14px 0}.opt button{text-align:left;border:1.5px solid var(--mut);background:var(--bg);border-radius:6px;padding:10px 14px;min-height:44px;line-height:1.35}.opt .ok{background:var(--lap);color:#fff;border-color:var(--lap)}.opt .no{border-color:var(--im);color:var(--im);text-decoration:line-through}.row{display:flex;gap:8px;margin:12px 0}
+</style>
+<section class="band tint" id="luyen">
+<h2>Luyện tập</h2>
+<div class="quiz">
+<div><h3>Gõ dạng Präteritum (er/sie/es)</h3><div id="q1"></div></div>
+<div><h3>Chọn cách dịch hợp sắc thái</h3><div id="q2"></div></div>
+</div>
+</section>
+
+<section class="band" id="thuat-ngu">
+<h2>Cần thuộc và chỉ cần hiểu</h2>
+<div class="duo">
+<div><h3>Cần thuộc</h3><ol style="padding-left:1.2em">
+<li>Aorist kể chuyện: Präteritum. Aorist xảy ra trước trong câu phụ: Plusquamperfekt.</li>
+<li>Imperfekt: Präteritum, thêm dấu hiệu khi lặp lại hoặc toan thử.</li>
+<li>Ngôi 1 = ngôi 3 số ít, không có -t.</li>
+<li>Hiện tại vẫn còn đúng (<span class="gr">καλεῖται</span>): giữ Präsens.</li>
+<li><span class="gr">διὰ τό</span> + AcI: weil. <span class="gr">ἐν τῷ</span> + AcI: während / als.</li>
+<li>Phân từ hiện tại: đồng thời. Phân từ aorist: thường xảy ra trước.</li></ol></div>
+<div><h3>Chỉ cần hiểu</h3><ul style="padding-left:1.2em">
+<li>Tên gọi các loại aorist (ingressiv, komplexiv, gnomisch). Biết cách dịch là đủ.</li>
+<li>Số thứ tự nhóm Ablaut. Nhóm chỉ để dễ nhớ.</li>
+<li>Các dạng kép <i>sandte/sendete, wandte/wendete</i>: gặp thì nhận ra; trong văn dịch, <i>sandte</i> trang trọng hơn.</li>
+<li>Ranh giới giữa “nền” và “sự kiện” có lúc còn tranh cãi; khi ngờ, tra Smyth hoặc Bornemann–Risch ở mục Aorist và Imperfekt.</li></ul></div>
+</div>
+<details><summary>Bảng thuật ngữ Việt – Đức – Anh</summary>
+<div class="scroll"><table><thead><tr><th>Tiếng Việt</th><th>Tiếng Đức</th><th>Tiếng Anh</th></tr></thead><tbody id="tg"></tbody></table></div></details>
+</section>
+
+<script>
+{
+const $=i=>document.getElementById(i),G=s=>`<span class="gr" lang="grc">${s}</span>`;
+const mem={get(k){try{return localStorage.getItem('praet-'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('praet-'+k,v)}catch(e){}}};
+const press=(box,i)=>[...box.querySelectorAll('button')].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+
+/* ---------- Bầu trời ---------- */
+const V=[
+['a','ἐγένετο','γίγνομαι · aorist thân chủ đề, thể trung, ngôi 3 số ít','Mở cảnh: “việc xảy ra là…”. Công thức kể chuyện của Tân Ước.','geschehen','es geschah (dass …)'],
+['a','ἐξῆλθεν','ἐξέρχομαι · aorist thân chủ đề, ngôi 3 số ít','Âm tăng đầu nằm sau tiền tố: ἐξ-ῆλθεν. Một sự kiện: chiếu chỉ được ban ra.','ausgehen','ging aus'],
+['a','ἐγένετο','γίγνομαι · aorist thân chủ đề, thể trung, ngôi 3 số ít','Lần này không có “dass”: chủ ngữ là ἀπογραφή, “cuộc kê khai ấy diễn ra”.','geschehen / stattfinden','geschah / fand statt'],
+['a','ἀνέβη','ἀναβαίνω · aorist căn tố, ngôi 3 số ít','Một chuyến đi được nhìn trọn gói. So với ἐπορεύοντο ngay trước: đám đông là nền, Giuse là nhân vật.','hinaufgehen','ging … hinauf'],
+['a','ἐγένετο','γίγνομαι · aorist thân chủ đề, thể trung, ngôi 3 số ít','Mở cảnh thứ hai, cùng công thức với câu đầu.','geschehen','es geschah (dass …)'],
+['a','ἐπλήσθησαν','πίμπλημι · aorist bị động (-θη-), ngôi 3 số nhiều','Nghĩa đen “được làm đầy”: ngày tháng đã đủ. Tờ bài tập gợi ý “sich nähern”.','sich nähern / erfüllt werden','näherten sich / wurden erfüllt'],
+['a','ἔτεκεν','τίκτω · aorist thân chủ đề, ngôi 3 số ít','Sự kiện trung tâm. Từ đây ba aorist nối nhau bằng καί.','gebären','gebar'],
+['a','ἐσπαργάνωσεν','σπαργανόω · aorist biến tố -σ-, ngôi 3 số ít','Aorist yếu (-σε) gặp động từ Đức yếu (-te).','in Windeln wickeln','wickelte in Windeln'],
+['a','ἀνέκλινεν','ἀνακλίνω · aorist thân lưu âm, ngôi 3 số ít','Không có -σ- vì thân tận cùng bằng ν. Có tân ngữ αὐτόν, nên là “đặt nằm”.','legen','legte'],
+['i','ἐπορεύοντο','πορεύομαι · quá khứ chưa hoàn thành, ngôi 3 số nhiều','Cả đám đông lục tục lên đường, mỗi người một ngả: hành động kéo dài, phân tán.','gehen / ziehen','gingen / zogen (nach und nach)'],
+['i','ἦν','εἰμί · quá khứ chưa hoàn thành, ngôi 3 số ít','Trạng thái nền giải thích lý do, sau διότι.','sein','war'],
+['p','καλεῖται','καλέω · hiện tại trung-bị động, ngôi 3 số ít','Không phải quá khứ: thành phố đến lúc kể vẫn mang tên ấy.','heißen','heißt (giữ Präsens!)']];
+const sky=$('sky');
+sky.insertAdjacentHTML('beforeend',V.map((v,i)=>v[0]==='a'?`<button class="star" data-i="${i}" style="left:${11+i*9.75}%;top:${[108,26,168][i%3]}px"><i></i><b lang="grc">${v[1]}</b></button>`:'').join('')+
+`<button class="road" data-i="9" style="left:22%;width:34%;bottom:78px"><b lang="grc">${V[9][1]}</b></button><button class="road" data-i="10" style="left:70%;width:25%;bottom:78px"><b lang="grc">ἦν</b></button><button class="road now" data-i="11" style="left:46%;right:0;bottom:18px"><b lang="grc">καλεῖται</b></button>`);
+const showV=i=>{const v=V[i];sky.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));
+$('read').innerHTML=`<div><p class="gr" lang="grc">${v[1]}</p><p>${{a:'Aorist: một điểm',i:'Imperfekt: một dải',p:'Hiện tại: vẫn còn đúng'}[v[0]]}</p></div><div><p><b>${G(v[2])}</b></p><p>${v[3]}</p></div><div><p>Dịch bằng <b>${v[4]}</b>. Dạng cần dùng là gì?</p><button class="chip" id="rv">Xem đáp án</button><output id="ro" hidden>${v[5]}</output></div>`;
+$('rv').onclick=()=>{$('rv').hidden=true;$('ro').hidden=false}};
+sky.onclick=e=>{const b=e.target.closest('button');if(b)showV(+b.dataset.i)};showV(3);
+
+/* ---------- Máy chọn thì ---------- */
+const M=[
+['Aorist (chỉ định)',[
+['Sự kiện kể chuyện, nối tiếp nhau','Präteritum','ἔτεκεν τὸν υἱόν. (Lk 2)','Sie gebar den Sohn.','Bà sinh con trai.','Trường hợp mặc định, và là điều tờ bài tập yêu cầu.'],
+['Động từ trạng thái, nhìn vào điểm bắt đầu','Präteritum của động từ “bước vào”','ὁ Κῦρος ἐβασίλευσεν.','Kyros wurde König.','Kyros lên ngôi vua.','Ingressiver Aorist. Tương tự: ἐνόσησεν “wurde krank”, ἐδάκρυσεν “brach in Tränen aus”. Cùng dạng này cũng có thể chỉ cả triều đại, nên phải nhìn ngữ cảnh.'],
+['Cả quãng dài gói thành một khối','Präteritum + khoảng thời gian','ἐβασίλευσεν ἔτη τριάκοντα.','Er regierte dreißig Jahre lang.','Ông trị vì ba mươi năm.','Komplexiver Aorist. Aorist không có nghĩa là “ngắn”, mà là “nhìn trọn”.'],
+['Câu phụ, xảy ra trước câu chính','Plusquamperfekt','ἐπεὶ οἱ πολῖται ἦλθον, ἐβουλεύσαντο.','Nachdem die Bürger gekommen waren, berieten sie sich.','Sau khi các công dân đến, họ bàn bạc.','Hy Lạp chỉ cần aorist, Đức đòi nói rõ thứ tự. Với “als” cũng có thể dùng Präteritum.'],
+['Trong lời thoại, nhìn từ hiện tại','Perfekt','τί ἐποίησας;','Was hast du getan?','Anh đã làm gì vậy?','Präteritum “Was tatest du?” không sai, nhưng nghe cổ hoặc rất trang trọng.'],
+['Châm ngôn, chân lý chung','Präsens','παθὼν δέ τε νήπιος ἔγνω. (Hesiod, Erga 218)','Erst durch Leiden wird der Tor klug.','Kẻ dại phải chịu khổ rồi mới khôn.','Gnomischer Aorist. Có âm tăng đầu mà không dịch quá khứ.']]],
+['Imperfekt',[
+['Trạng thái, bối cảnh nền','Präteritum','οὐκ ἦν αὐτοῖς τόπος. (Lk 2)','Für sie war kein Platz.','Không có chỗ cho họ.','Không cần thêm từ nào, vì “sein” tự nó đã là trạng thái.'],
+['Kéo dài, đang diễn ra','Präteritum, có thể thêm gerade, lange, weiter','ἤκουεν ὁ ὄχλος μακρὸν χρόνον.','Die Menge hörte lange Zeit zu.','Đám đông lắng nghe suốt một hồi lâu.','Đối cách chỉ thời lượng đã nói hộ sắc thái kéo dài.'],
+['Lặp lại, thói quen','Präteritum + immer wieder, stets; pflegte zu','οἱ ἄνθρωποι τοῖς θεοῖς ἔθυον.','Die Menschen pflegten den Göttern zu opfern.','Người ta vẫn thường hiến tế cho các thần.','“Pflegte zu” chỉ nên dùng khi thói quen là điểm chính, dùng nhiều sẽ nặng.'],
+['Toan thử, chưa thành','versuchte zu / wollte + Infinitiv','ἔπειθεν αὐτόν, ἀλλ’ οὐκ ἔπεισεν.','Er versuchte ihn zu überreden, aber er überredete ihn nicht.','Anh cố thuyết phục, nhưng không thuyết phục được.','Konatives Imperfekt. Cặp Imperfekt – aorist của cùng một động từ là dấu hiệu rất rõ.'],
+['Nhiều người, lần lượt','Präteritum + nach und nach, einer nach dem anderen','καὶ ἐπορεύοντο πάντες. (Lk 2)','Und alle machten sich (nach und nach) auf den Weg.','Và mọi người lần lượt lên đường.','Phần trong ngoặc là diễn giải, không bắt buộc trong bài nộp.'],
+['Bắt đầu một quá trình','begann zu + Infinitiv','ταῦτα ἀκούσαντες ἐθορύβουν.','Als sie das gehört hatten, begannen sie zu lärmen.','Nghe vậy, họ bắt đầu ồn ào.','Khác với aorist “bước vào”: ở đây cánh cửa mở ra và việc còn tiếp tục.']]],
+['Präsens',[
+['Kể chuyện quá khứ cho sinh động','Präteritum (hoặc giữ Präsens nhất quán)','Κῦρος δὲ δίδωσιν αὐτῷ χρήματα.','Da gab ihm Kyros Geld.','Thế rồi Kyros trao tiền cho ông.','Historisches Präsens. Trong bài nộp, Präteritum thường an toàn hơn.'],
+['Vẫn đúng vào lúc kể','Präsens','ἥτις καλεῖται Βηθλέεμ (Lk 2)','die Betlehem heißt','thành tên là Bêlem','Viết “hieß” dễ khiến người đọc hiểu là nay thành không còn tên ấy nữa.']]],
+['Perfekt · Plusquamperfekt',[
+['Perfekt: kết quả còn ở hiện tại','Präsens hoặc Perfekt','τέθνηκεν ὁ βασιλεύς.','Der König ist tot.','Nhà vua đã chết (và nay đã mất).','Đây không phải thì kể chuyện. Đừng dịch bằng Präteritum.'],
+['Plusquamperfekt: trạng thái đã có trong quá khứ','Präteritum trạng thái hoặc Plusquamperfekt','ὁ βασιλεὺς ἐτεθνήκει.','Der König war (bereits) tot.','Khi ấy nhà vua đã chết.','“War gestorben” cũng được, nếu thứ tự thời gian là điểm chính.'],
+['οἶδα: hình thức hoàn thành, nghĩa hiện tại','οἶδα = Präsens, ᾔδει = Präteritum','ὁ διδάσκαλος ᾔδει τοῦτο.','Der Lehrer wusste das.','Thầy biết điều ấy.','“Ich weiß” cũng vậy: gốc là một dạng quá khứ mạnh (vì thế không có “er weißt”), và cùng gốc Ấn-Âu với οἶδα.']]],
+['Partizip',[
+['Phân từ hiện tại, câu chính quá khứ','als / während / indem + Präteritum','ταῦτα λέγων ἀπῆλθεν.','Während er das sagte, ging er weg.','Vừa nói vậy, ông vừa bỏ đi.','Phân từ mượn thời gian của câu chính: “đồng thời”.'],
+['Phân từ aorist, câu chính quá khứ','nachdem + Plusquamperfekt','ταῦτα ἀκούσας ἀπῆλθεν.','Nachdem er das gehört hatte, ging er weg.','Nghe xong điều ấy, ông bỏ đi.','Chuỗi phân từ dài có thể đặt song song: “Er hörte das und ging weg.”'],
+['Phân từ aorist cùng một việc với câu chính','Präteritum + und + Präteritum','ἀποκριθεὶς εἶπεν.','Er antwortete und sprach.','Ông đáp lại rằng…','Rất hay gặp trong Tân Ước. Đừng dịch “nachdem er geantwortet hatte”.'],
+['Phân từ hoàn thành','war + Partizip II (trạng thái)','τῇ ἐμνηστευμένῃ αὐτῷ (Lk 2)','die mit ihm verlobt war','người đã đính hôn với ông','Chuyện đính hôn đã xong, trạng thái còn đó.']]],
+['Infinitiv',[
+['Mục đích sau động từ chuyển động','um … zu + Infinitiv','ἐπορεύοντο ἀπογράφεσθαι. (Lk 2)','Sie gingen hin, um sich aufschreiben zu lassen.','Họ đi để khai tên.','Hiện tại hay aorist (ἀπογράψασθαι) thì tiếng Đức cũng viết như nhau.'],
+['AcI sau động từ nói, nguyên mẫu hiện tại','Konjunktiv I: er sei / er habe …','ἔφη αὐτὸν νοσεῖν.','Er sagte, er sei krank.','Ông nói rằng người kia đang ốm.','Đồng thời với “nói”. Konjunktiv I không lùi thì theo “sagte”.'],
+['AcI sau động từ nói, nguyên mẫu aorist','Konjunktiv I Perfekt: er sei gekommen / er habe …','ἔφη αὐτὸν ἐλθεῖν.','Er sagte, er sei gekommen.','Ông nói rằng người kia đã đến.','Xảy ra trước “nói”. Ở đây nguyên mẫu aorist có nghĩa thời gian tương đối.']]]];
+let mi=0;
+const showC=j=>{press($('mc'),j);const c=M[mi][1][j];$('mr').innerHTML=`<strong>${c[1]}</strong><p>${G(c[2])}</p><p class="de">${c[3]}</p><p class="vi">${c[4]}</p><p style="margin-top:16px">${c[5]}</p>`};
+const showF=i=>{mi=i;press($('mf'),i);$('mc').innerHTML=M[i][1].map(c=>`<button>${c[0]}</button>`).join('');showC(0)};
+$('mf').innerHTML=M.map(m=>`<button class="chip">${m[0]}</button>`).join('');
+$('mf').onclick=e=>{const b=e.target.closest('button');if(b)showF([...$('mf').children].indexOf(b))};
+$('mc').onclick=e=>{const b=e.target.closest('button');if(b)showC([...$('mc').children].indexOf(b))};showF(0);
+
+/* ---------- Bảng song song ---------- */
+const P=[
+['Yếu: ἔλυσα · löste','ἔλυσα ἔλυσας ἔλυσε(ν) ἐλύσαμεν ἐλύσατε ἔλυσαν','löste löstest löste lösten löstet lösten','Aorist biến tố -σ- gặp hậu tố -te-. Hai “con dấu” rất dễ nhận.'],
+['Mạnh: ἦλθον · kam','ἦλθον ἦλθες ἦλθε(ν) ἤλθομεν ἤλθετε ἦλθον','kam kamst kam kamen kamt kamen','Aorist thân chủ đề mang đuôi của Imperfekt; chỉ có thân nói cho em biết đó là aorist. Ngôi 1 số ít trùng ngôi 3 số nhiều.'],
+['Mạnh: ἔτεκον · gebar','ἔτεκον ἔτεκες ἔτεκε(ν) ἐτέκομεν ἐτέκετε ἔτεκον','gebar gebarst gebar gebaren gebart gebaren','Hiện tại τίκτω, thân aorist τεκ-. Nhìn ἔτεκεν của Lukas là bóc được ngay.'],
+['Căn tố: ἀνέβην · ging hinauf','ἀνέβην ἀνέβης ἀνέβη ἀνέβημεν ἀνέβητε ἀνέβησαν','ging&nbsp;hinauf gingst&nbsp;hinauf ging&nbsp;hinauf gingen&nbsp;hinauf gingt&nbsp;hinauf gingen&nbsp;hinauf','Aorist căn tố: đuôi gắn thẳng vào gốc βη-.'],
+['Trung: ἐγενόμην · wurde','ἐγενόμην ἐγένου ἐγένετο ἐγενόμεθα ἐγένεσθε ἐγένοντο','wurde wurdest wurde wurden wurdet wurden','γίγνομαι: wurde, entstand, geschah. Chọn theo chủ ngữ.'],
+['Bị động: ἐπλήσθην · wurde erfüllt','ἐπλήσθην ἐπλήσθης ἐπλήσθη ἐπλήσθημεν ἐπλήσθητε ἐπλήσθησαν','wurde&nbsp;erfüllt wurdest&nbsp;erfüllt wurde&nbsp;erfüllt wurden&nbsp;erfüllt wurdet&nbsp;erfüllt wurden&nbsp;erfüllt','Aorist bị động có đuôi kiểu chủ động; dấu hiệu là -θη-.'],
+['Imperfekt: ἐπορευόμην · zog','ἐπορευόμην ἐπορεύου ἐπορεύετο ἐπορευόμεθα ἐπορεύεσθε ἐπορεύοντο','zog zogst zog zogen zogt zogen','Thân hiện tại giữ nguyên (πορευ-), nên đây là Imperfekt. Tiếng Đức vẫn là Präteritum.'],
+['Imperfekt: ἦν · war','ἦν ἦσθα ἦν ἦμεν ἦτε ἦσαν','war warst war waren wart waren','Ngôi 1 = ngôi 3 ở cả hai ngôn ngữ. Ngôi 1 còn có dạng Attic ἦ.']];
+const per=['ich','du','er, sie, es','wir','ihr','sie'];
+const showP=i=>{press($('pt'),i);const g=P[i][1].split(' '),d=P[i][2].split(' ');$('pp').innerHTML=`<table><thead><tr><th>Ngôi</th><th>Hy Lạp</th><th>Đức</th></tr></thead><tbody>${per.map((p,j)=>`<tr><td class="vi">${p}</td><td style="font-size:21px">${G(g[j])}</td><td style="font-size:19px" class="de">${d[j]}</td></tr>`).join('')}</tbody></table><p style="margin-top:12px">${P[i][3]}</p>`};
+$('pt').innerHTML=P.map(p=>`<button class="chip gr">${p[0]}</button>`).join('');
+$('pt').onclick=e=>{const b=e.target.closest('button');if(b)showP([...$('pt').children].indexOf(b))};showP(1);
+
+/* ---------- Động từ ---------- */
+const GR=['Hay gặp nhất','ei → i / ie','ie, e, ü, ö → o','i, e → a (Part. -u-, -o-)','e → a (Part. -o-)','e, i → a (Part. -e-)','a → u','→ ie / i (Part. thường như gốc)','Hỗn hợp: đổi âm + te','Đặc biệt và Modalverben','Yếu, dùng trong bài'];
+const D=`steigen|steigt|stieg|ist gestiegen|1*|ἀνέβη|leo, đi lên
+schreiben|schreibt|schrieb|hat geschrieben|1*|ἔγραψεν|viết
+bleiben|bleibt|blieb|ist geblieben|1*|ἔμεινεν|ở lại
+schweigen|schweigt|schwieg|hat geschwiegen|1|ἐσίγησεν|im lặng
+treiben|treibt|trieb|hat getrieben|1|ἤλασεν|xua, thúc
+scheinen|scheint|schien|hat geschienen|1|ἔδοξεν|có vẻ, tỏa sáng
+erscheinen|erscheint|erschien|ist erschienen|1|ἐφάνη|hiện ra
+schreien|schreit|schrie|hat geschrien|1|ἐβόησεν|la hét
+entscheiden|entscheidet|entschied|hat entschieden|1|ἔκρινεν|quyết định
+beweisen|beweist|bewies|hat bewiesen|1|ἀπέδειξεν|chứng minh
+verzeihen|verzeiht|verzieh|hat verziehen|1||tha thứ
+leiden|leidet|litt|hat gelitten|1*|ἔπαθεν|chịu đựng
+ergreifen|ergreift|ergriff|hat ergriffen|1|ἔλαβεν|nắm lấy, bắt
+schneiden|schneidet|schnitt|hat geschnitten|1|ἔτεμεν|cắt
+reiten|reitet|ritt|ist geritten|1|ἵππευσεν|cưỡi ngựa
+schreiten|schreitet|schritt|ist geschritten|1||bước
+streiten|streitet|stritt|hat gestritten|1|ἤρισεν|tranh cãi
+zerreißen|zerreißt|zerriss|hat zerrissen|1|ἔσχισεν|xé rách
+fliehen|flieht|floh|ist geflohen|2*|ἔφυγεν|chạy trốn
+ziehen|zieht|zog|ist/hat gezogen|2*|ἐπορεύετο (Impf.)|đi, kéo
+bieten|bietet|bot|hat geboten|2|παρέσχεν|đưa ra, dâng
+verlieren|verliert|verlor|hat verloren|2|ἀπώλεσεν|đánh mất
+schließen|schließt|schloss|hat geschlossen|2|ἔκλεισεν|đóng
+fliegen|fliegt|flog|ist geflogen|2|ἔπτατο|bay
+fließen|fließt|floss|ist geflossen|2|ἐρρύη|chảy
+lügen|lügt|log|hat gelogen|2|ἐψεύσατο|nói dối
+betrügen|betrügt|betrog|hat betrogen|2|ἐξηπάτησεν|lừa dối
+schießen|schießt|schoss|hat geschossen|2|ἐτόξευσεν|bắn
+heben|hebt|hob|hat gehoben|2|ἦρεν|nâng lên
+schwören|schwört|schwor|hat geschworen|2|ὤμοσεν|thề
+binden|bindet|band|hat gebunden|3|ἔδησεν|trói, buộc
+finden|findet|fand|hat gefunden|3*|εὗρεν|tìm thấy
+singen|singt|sang|hat gesungen|3|ᾖσεν|hát
+trinken|trinkt|trank|hat getrunken|3|ἔπιεν|uống
+versinken|versinkt|versank|ist versunken|3|κατέδυ|chìm
+zwingen|zwingt|zwang|hat gezwungen|3|ἠνάγκασεν|ép buộc
+springen|springt|sprang|ist gesprungen|3|ἐπήδησεν|nhảy
+verschwinden|verschwindet|verschwand|ist verschwunden|3|ἠφανίσθη|biến mất
+gelingen|gelingt|gelang|ist gelungen|3||thành công
+beginnen|beginnt|begann|hat begonnen|3*|ἤρξατο|bắt đầu
+gewinnen|gewinnt|gewann|hat gewonnen|3|ἐνίκησεν|thắng
+schwimmen|schwimmt|schwamm|ist geschwommen|3|ἔνευσεν|bơi
+werfen|wirft|warf|hat geworfen|3*|ἔβαλεν|ném
+sterben|stirbt|starb|ist gestorben|3*|ἀπέθανεν|chết
+helfen|hilft|half|hat geholfen|3|ἐβοήθησεν|giúp
+verderben|verdirbt|verdarb|hat verdorben|3|διέφθειρεν|làm hỏng
+verbergen|verbirgt|verbarg|hat verborgen|3|ἔκρυψεν|giấu
+nehmen|nimmt|nahm|hat genommen|4*|ἔλαβεν|lấy
+sprechen|spricht|sprach|hat gesprochen|4*|εἶπεν|nói
+brechen|bricht|brach|hat gebrochen|4|ἔκλασεν|bẻ gãy
+treffen|trifft|traf|hat getroffen|4|ἔτυχεν|trúng, gặp
+stehlen|stiehlt|stahl|hat gestohlen|4|ἔκλεψεν|ăn trộm
+befehlen|befiehlt|befahl|hat befohlen|4*|ἐκέλευσεν|ra lệnh
+gebären|gebärt, gehoben gebiert|gebar|hat geboren|4*|ἔτεκεν|sinh con
+kommen|kommt|kam|ist gekommen|4*|ἦλθεν|đến
+erschrecken|erschrickt|erschrak|ist erschrocken|4|ἐξεπλάγη|hoảng sợ
+geben|gibt|gab|hat gegeben|5*|ἔδωκεν|cho, trao
+sehen|sieht|sah|hat gesehen|5*|εἶδεν|thấy
+lesen|liest|las|hat gelesen|5|ἀνέγνω|đọc
+geschehen|geschieht|geschah|ist geschehen|5*|ἐγένετο|xảy ra
+essen|isst|aß|hat gegessen|5|ἔφαγεν|ăn
+vergessen|vergisst|vergaß|hat vergessen|5|ἐπελάθετο|quên
+treten|tritt|trat|ist getreten|5|ἔστη|bước tới
+bitten|bittet|bat|hat gebeten|5*|ἐδεήθη|xin
+liegen|liegt|lag|hat gelegen|5*|ἔκειτο (Impf.)|nằm
+sitzen|sitzt|saß|hat gesessen|5|ἐκάθητο (Impf.)|ngồi
+tragen|trägt|trug|hat getragen|6|ἤνεγκεν|mang, vác
+fahren|fährt|fuhr|ist gefahren|6|ἔπλευσεν|đi (tàu, xe)
+schlagen|schlägt|schlug|hat geschlagen|6|ἔπληξεν|đánh
+wachsen|wächst|wuchs|ist gewachsen|6|ηὐξήθη|lớn lên
+graben|gräbt|grub|hat gegraben|6|ὤρυξεν|đào
+einladen|lädt ein|lud ein|hat eingeladen|6|ἐκάλεσεν|mời
+schaffen|schafft|schuf|hat geschaffen|6|ἔκτισεν|sáng tạo
+waschen|wäscht|wusch|hat gewaschen|6|ἔλουσεν|tắm, rửa
+gehen|geht|ging|ist gegangen|7*|ἔβη|đi
+fallen|fällt|fiel|ist gefallen|7*|ἔπεσεν|ngã
+halten|hält|hielt|hat gehalten|7*|ἔσχεν|giữ, coi là
+lassen|lässt|ließ|hat gelassen|7*|εἴασεν|để cho
+verlassen|verlässt|verließ|hat verlassen|7|ἔλιπεν|rời bỏ
+schlafen|schläft|schlief|hat geschlafen|7|ἐκάθευδεν (Impf.)|ngủ
+raten|rät|riet|hat geraten|7|συνεβούλευσεν|khuyên
+fangen|fängt|fing|hat gefangen|7|εἷλεν|bắt
+empfangen|empfängt|empfing|hat empfangen|7|ἐδέξατο|đón nhận
+hängen|hängt|hing|hat gehangen|7|ἐκρέματο (Impf.)|treo (trạng thái)
+laufen|läuft|lief|ist gelaufen|7|ἔδραμεν|chạy
+rufen|ruft|rief|hat gerufen|7*|ἐκάλεσεν|gọi
+heißen|heißt|hieß|hat geheißen|7*|ἐκαλεῖτο (Impf.)|tên là
+stoßen|stößt|stieß|hat gestoßen|7||đẩy, xô
+bringen|bringt|brachte|hat gebracht|8*|ἤγαγεν|mang, dẫn tới
+denken|denkt|dachte|hat gedacht|8*|ἐνόησεν|nghĩ
+erkennen|erkennt|erkannte|hat erkannt|8*|ἔγνω|nhận ra
+kennen|kennt|kannte|hat gekannt|8||quen biết
+nennen|nennt|nannte|hat genannt|8|ὠνόμασεν|gọi tên
+rennen|rennt|rannte|ist gerannt|8|ἔδραμεν|chạy nhanh
+brennen|brennt|brannte|hat gebrannt|8|ἐκαίετο (Impf.)|cháy
+senden|sendet|sandte|hat gesandt|8|ἔπεμψεν|gửi, phái đi
+sich wenden|wendet sich|wandte sich|hat sich gewandt|8|ἐτράπετο|quay về phía
+wissen|weiß|wusste|hat gewusst|8*|ᾔδει|biết
+sein|ist|war|ist gewesen|9*|ἦν (Impf.)|là, ở
+haben|hat|hatte|hat gehabt|9*|εἶχεν (Impf.)|có
+werden|wird|wurde|ist geworden|9*|ἐγένετο|trở thành
+tun|tut|tat|hat getan|9*|ἐποίησεν|làm
+stehen|steht|stand|hat gestanden|9*|εἱστήκει|đứng
+können|kann|konnte|hat gekonnt|9*|ἐδύνατο (Impf.)|có thể
+müssen|muss|musste|hat gemusst|9*|ἔδει (Impf.)|phải
+dürfen|darf|durfte|hat gedurft|9|ἐξῆν (Impf.)|được phép
+wollen|will|wollte|hat gewollt|9*|ἐβούλετο (Impf.)|muốn
+sollen|soll|sollte|hat gesollt|9|ἔμελλεν (Impf.)|nên, sẽ phải
+mögen|mag|mochte|hat gemocht|9||thích
+herrschen|herrscht|herrschte|hat geherrscht|10|ἦρξεν|cai trị
+legen|legt|legte|hat gelegt|10|ἀνέκλινεν|đặt nằm
+wickeln|wickelt|wickelte|hat gewickelt|10|ἐσπαργάνωσεν|quấn tã
+sich nähern|nähert sich|näherte sich|hat sich genähert|10|ἐπλήσθησαν (3. Pl.)|đến gần
+antworten|antwortet|antwortete|hat geantwortet|10|ἀπεκρίνατο|trả lời
+öffnen|öffnet|öffnete|hat geöffnet|10|ἀνέῳξεν|mở`.split('\n').map(l=>{const a=l.split('|');return{inf:a[0],pr:a[1],pt:a[2],pf:a[3],g:parseInt(a[4]),core:a[4].includes('*'),gr:a[5],vi:a[6]}});
+const strip=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ς/g,'σ').replace(/đ/gi,'d').toLowerCase();
+let vg=0,hide=false;
+const drawV=()=>{const q=strip($('vs').value.trim()),r=D.filter(d=>q?strip([d.inf,d.pr,d.pt,d.pf,d.gr,d.vi].join(' ')).includes(q):vg?d.g===vg:d.core);
+$('vn').textContent=q?`${r.length} kết quả trong toàn bảng`:`${r.length} động từ`;
+$('vt').tBodies[0].innerHTML=r.map(d=>`<tr><td data-l="Infinitiv">${d.inf} <span class="vi">(${d.pr})</span></td><td data-l="Präteritum">${hide?`<button class="hid" aria-label="Hiện Präteritum của ${d.inf}">${d.pt}</button>`:`<span class="ao">${d.pt}</span>`}</td><td data-l="Perfekt">${d.pf}</td><td data-l="Hy Lạp">${d.gr?G(d.gr):''}</td><td data-l="Nghĩa">${d.vi}</td></tr>`).join('')};
+$('vg').innerHTML=GR.map(g=>`<button class="chip">${g}</button>`).join('');press($('vg'),0);
+$('vg').onclick=e=>{const b=e.target.closest('button');if(b){vg=[...$('vg').children].indexOf(b);$('vs').value='';press($('vg'),vg);drawV()}};
+$('vs').oninput=drawV;$('vh').onclick=()=>{hide=!hide;$('vh').setAttribute('aria-pressed',hide);drawV()};
+$('vt').onclick=e=>{const b=e.target.closest('.hid');if(b)b.classList.remove('hid')};drawV();
+
+/* ---------- Chia động từ ---------- */
+const conj=pt=>{const refl=/ sich$/.test(pt),m=pt.match(/^(\S+)(?: (\S+))?$/),p=m[1],x=refl?'':m[2]?' '+m[2]:'',e=p.endsWith('e');
+let f;if(e)f=[p,p+'st',p,p+'n',p+'t',p+'n'];else{const t=/[dt]$/.test(p),s=/[sßz]$/.test(p);f=[p,p+(t||s?'est':'st'),p,p+'en',p+(t?'et':'t'),p+'en']}
+const R=['mich','dich','sich','uns','euch','sich'];return f.map((w,i)=>w+(refl?' '+R[i]:x))};
+const sel=$('cv');sel.innerHTML=GR.slice(1).map((g,i)=>`<optgroup label="${g}">${D.map((d,k)=>d.g===i+1?`<option value="${k}">${d.inf} · ${d.vi}</option>`:'').join('')}</optgroup>`).join('');
+const typ=d=>d.g<8?'stark':d.g===8?'gemischt':d.g===10?'schwach':'đặc biệt';
+const drawC=()=>{const d=D[sel.value];$('co').innerHTML=conj(d.pt).map((w,i)=>`<div><dt>${per[i]}</dt><dd>${i===0||i===2?`<mark>${w}</mark>`:w}</dd></div>`).join('');$('cn').innerHTML=`Loại <b>${typ(d)}</b>. Perfekt: ${d.pf}.${d.gr?` Hy Lạp gần nghĩa: ${G(d.gr)}.`:''}`};
+sel.value=D.findIndex(d=>d.inf==='gebären');sel.onchange=drawC;drawC();
+
+/* ---------- Khuôn ---------- */
+const K=[
+['lk','Ἐγένετο δέ + động từ chia','Es geschah aber, dass … + Präteritum (động từ cuối câu)','Ἐγένετο δὲ … ἐξῆλθεν δόγμα (Lk 2)','Es geschah aber, dass ein Beschluss ausging …','Có việc là một chiếu chỉ được ban ra…','Hai động từ chia đứng cạnh nhau mà không có liên từ: công thức mô phỏng tiếng Do Thái. Tiếng Đức phải thêm “dass”. Văn phong Kinh Thánh: “Es begab sich aber …”.'],
+['lk','Sở hữu cách tuyệt đối, phân từ hiện tại','als / während + Präteritum','ἡγεμονεύοντος τῆς Συρίας Κυρηνίου (Lk 2)','als Quirinius über Syrien herrschte','khi Quirinius cai trị Syria','Tìm danh từ sở hữu cách làm chủ ngữ (Κυρηνίου). Τῆς Συρίας là bổ ngữ của động từ, đừng lấy nhầm làm chủ ngữ.'],
+['pt','Sở hữu cách tuyệt đối, phân từ aorist','nachdem + Plusquamperfekt','τοῦ βασιλέως ἀποθανόντος οἱ πολῖται ἔφυγον.','Nachdem der König gestorben war, flohen die Bürger.','Sau khi nhà vua chết, dân chúng bỏ trốn.','Gọn hơn: “Nach dem Tod des Königs flohen die Bürger.”'],
+['pt','Phân từ liên kết (Participium coniunctum)','Chuỗi: … und … / câu phụ: nachdem, als, weil, obwohl','ἀναστὰς ἀπῆλθεν.','Er stand auf und ging weg.','Ông đứng dậy rồi đi.','Chủ ngữ hai vế trùng nhau. Nếu chuỗi dài, đừng lặp “nachdem”, hãy đổi sang “dann, darauf”.'],
+['lk','Phân từ định ngữ hoàn thành','Mệnh đề quan hệ: …, die … + Partizip II + war','σὺν Μαριὰμ τῇ ἐμνηστευμένῃ αὐτῷ (Lk 2)','mit Maria, die mit ihm verlobt war','cùng Maria, người đã đính hôn với ông','Hoặc danh từ hóa: “mit Maria, seiner Verlobten”.'],
+['inf','διὰ τό + AcI','weil + Präteritum','διὰ τὸ εἶναι αὐτὸν ἐξ οἴκου … Δαυείδ (Lk 2)','weil er aus dem Haus Davids war','vì ông thuộc dòng dõi Đavít','Nguyên mẫu hiện tại, câu chính quá khứ: đồng thời, nên Präteritum. Αὐτόν là chủ ngữ ở đối cách.'],
+['inf','ἐν τῷ + AcI','während / als + Präteritum','ἐν τῷ εἶναι αὐτοὺς ἐκεῖ (Lk 2)','während sie dort waren','trong khi họ ở đó','Αὐτούς là chủ ngữ của εἶναι; chuyển sang chủ cách “sie”.'],
+['inf','μετὰ τό + nguyên mẫu aorist','nachdem + Plusquamperfekt','μετὰ τὸ ἐλθεῖν αὐτόν','nachdem er gekommen war','sau khi ông đến','Cặp đối xứng: πρὸ τοῦ + nguyên mẫu, “bevor er kam”.'],
+['inf','Nguyên mẫu chỉ mục đích','um … zu + Infinitiv','ἀνέβη … ἀπογράψασθαι (Lk 2)','er ging hinauf, um sich aufschreiben zu lassen','ông đi lên để khai tên','Thể trung “để người ta ghi tên mình”: sich … lassen. Attic cổ điển hay dùng phân từ tương lai hoặc ἵνα cho ý này.'],
+['lk','Nguyên mẫu sau danh từ ra lệnh','dass … sollte / solle + Infinitiv','δόγμα … ἀπογράφεσθαι πᾶσαν τὴν οἰκουμένην (Lk 2)','ein Beschluss, dass sich die ganze Welt aufschreiben lassen solle','chiếu chỉ rằng cả thiên hạ phải khai tên','Tiếng Hy Lạp không viết chữ “phải”; ý ấy nằm trong δόγμα. Đức cần “sollen”.'],
+['lk','Chuỗi καί + aorist','Một chủ ngữ, các động từ ở vị trí 2, nối bằng dấu phẩy và und','καὶ ἔτεκεν … καὶ ἐσπαργάνωσεν … καὶ ἀνέκλινεν (Lk 2)','und sie gebar …, wickelte … und legte …','và bà sinh…, quấn tã… và đặt…','Nhịp ngắn, đều là chủ ý kể chuyện. Giữ được nhịp, nhưng không cần lặp “und sie” ba lần.'],
+['lk','Tặng cách sở hữu + εἶναι','jemand hatte (keinen) … / es war (kein) … für','οὐκ ἦν αὐτοῖς τόπος (Lk 2)','sie hatten keinen Platz / es war kein Platz für sie','họ không có chỗ','Cả hai đều đúng. “Es gab keinen Platz für sie” cũng tự nhiên.'],
+['lk','ἐν + tặng cách sau động từ đặt để','in + Akkusativ (wohin?)','ἀνέκλινεν αὐτὸν ἐν φάτνῃ (Lk 2)','sie legte ihn in eine Krippe','bà đặt con vào máng cỏ','Hy Lạp nhìn nơi con nằm (tặng cách), Đức nhìn hướng đặt xuống (Akkusativ): không viết “in einer Krippe”.'],
+['ns','ἐπεί / ὅτε + aorist','als + Präteritum, hoặc nachdem + Plusquamperfekt','ὅτε ἦλθεν ὁ στρατηγός, οἱ στρατιῶται ἐσίγησαν.','Als der Feldherr kam, schwiegen die Soldaten.','Khi tướng quân đến, binh lính im bặt.','Ingressiv hơn: “verstummten”. Việc nối tiếp sát nhau thì “als” là đủ.'],
+['ns','Câu phụ lặp lại trong quá khứ (εἰ, ὅτε + thức cầu mong)','(immer) wenn / sooft + Präteritum','ὅτε ἔλθοι, ἐδεχόμεθα αὐτόν.','Immer wenn er kam, nahmen wir ihn auf.','Mỗi lần ông đến, chúng tôi đều đón tiếp.','Dịch “als” ở đây là sai nghĩa, vì “als” chỉ một lần.'],
+['ns','Lời gián tiếp ὅτι / ὡς + thức cầu mong','dass + Konjunktiv I (hoặc II khi trùng Indikativ)','ἔλεγεν ὅτι ὁ φίλος νοσοίη.','Er sagte, dass der Freund krank sei.','Anh nói rằng bạn mình đang ốm.','Câu gốc “Der Freund ist krank”, nên là “sei”, không phải “gewesen sei”.']];
+const KF=[['','Tất cả'],['lk','Câu và cụm trong Lukas 2'],['pt','Phân từ'],['inf','Nguyên mẫu'],['ns','Mệnh đề phụ']];
+const drawK=i=>{press($('pf'),i);const k=KF[i][0];$('pl').innerHTML=K.filter(x=>!k||x[0]===k||(k==='lk'&&x[3].includes('Lk 2'))).map(x=>`<article><h3>${x[1]}</h3><p class="f">${x[2]}</p><p class="gr" lang="grc">${x[3]}</p><p class="de">${x[4]}</p><p class="vi">${x[5]}</p><p class="n">${x[6]}</p></article>`).join('')};
+$('pf').innerHTML=KF.map(k=>`<button class="chip">${k[1]}</button>`).join('');$('pf').onclick=e=>{const b=e.target.closest('button');if(b)drawK([...$('pf').children].indexOf(b))};drawK(0);
+
+/* ---------- Xưởng dịch ---------- */
+const A=s=>`<span class="ao">${s}</span>`,I=s=>`<span class="im">${s}</span>`,N=s=>`<span class="prs">${s}</span>`;
+const S=[
+[`${A('Ἐγένετο')} δὲ ἐν ταῖς ἡμέραις ἐκείναις ${A('ἐξῆλθεν')} δόγμα παρὰ Καίσαρος Αὐγούστου ἀπογράφεσθαι πᾶσαν τὴν οἰκουμένην.`,['Hai động từ chia: cái nào là khung “Es geschah, dass”, cái nào là nội dung?','Chủ ngữ của ἐξῆλθεν ở chủ cách là từ nào? (giống trung!)','πᾶσαν τὴν οἰκουμένην là đối cách: nó làm chủ ngữ cho từ nào?'],'Es geschah aber in jenen Tagen, dass ein Beschluss von Kaiser Augustus ausging, die ganze Welt solle sich aufschreiben lassen.','Trong những ngày ấy, có chiếu chỉ từ hoàng đế Augustus ban ra, truyền cho cả thiên hạ phải khai tên.'],
+[`αὕτη ἀπογραφὴ πρώτη ${A('ἐγένετο')} ἡγεμονεύοντος τῆς Συρίας Κυρηνίου·`,['ἐγένετο ở đây có cần “dass” không?','Phân từ hiện tại trong sở hữu cách tuyệt đối: đồng thời hay xảy ra trước?'],'Diese Aufzeichnung geschah als erste, als Quirinius über Syrien herrschte.','Cuộc kê khai này là cuộc đầu tiên, diễn ra khi Quirinius cai trị Syria.'],
+[`καὶ ${I('ἐπορεύοντο')} πάντες ἀπογράφεσθαι, ἕκαστος εἰς τὴν ἑαυτοῦ πόλιν.`,['Vì sao Lukas bỗng đổi sang Imperfekt? Có bao nhiêu người đi, về bao nhiêu nơi?','ἑαυτοῦ đứng kẹp giữa mạo từ và danh từ: “của chính mình”.'],'Und alle gingen hin, um sich aufschreiben zu lassen, jeder in seine eigene Stadt.','Và mọi người đều lên đường đi khai tên, ai về thành nấy.'],
+[`${A('Ἀνέβη')} δὲ καὶ Ἰωσὴφ ἀπὸ τῆς Γαλιλαίας ἐκ πόλεως Ναζαρὲτ εἰς τὴν Ἰουδαίαν εἰς πόλιν Δαυεὶδ ἥτις ${N('καλεῖται')} Βηθλέεμ,`,['ging … hinauf: tiền tố “hinauf” phải đứng ở đâu trong câu chính dài?','Giữ Präsens ở mệnh đề quan hệ.'],'Auch Josef ging von Galiläa, aus der Stadt Nazaret, nach Judäa hinauf in die Stadt Davids, die Betlehem heißt,','Giuse cũng từ Galilê, từ thành Nadarét, đi lên Giuđê, đến thành của Đavít tên là Bêlem,'],
+['διὰ τὸ εἶναι αὐτὸν ἐξ οἴκου καὶ πατριᾶς Δαυείδ, ἀπογράψασθαι σὺν Μαριὰμ τῇ ἐμνηστευμένῃ αὐτῷ, οὔσῃ ἐγκύῳ.',['αὐτόν: đối cách, nhưng sang tiếng Đức là er hay ihn?','ἀπογράψασθαι là mục đích của ἀνέβη, đứng cách rất xa.','οὔσῃ và τῇ ἐμνηστευμένῃ cùng cách nào, vậy cùng nói về ai?'],'weil er aus dem Haus und dem Volk Davids war, um sich mit Maria aufschreiben zu lassen, die mit ihm verlobt und schwanger war.','vì ông thuộc nhà và dòng tộc Đavít, để khai tên cùng với Maria, người đã đính hôn với ông và đang mang thai.'],
+[`${A('Ἐγένετο')} δὲ ἐν τῷ εἶναι αὐτοὺς ἐκεῖ ${A('ἐπλήσθησαν')} αἱ ἡμέραι τοῦ τεκεῖν αὐτήν,`,['Cùng khuôn với câu 1, nhưng chen thêm ἐν τῷ + AcI.','τοῦ τεκεῖν αὐτήν bổ nghĩa cho ἡμέραι: “những ngày nào?”'],'Es geschah aber, während sie dort waren, dass sich die Tage näherten, an denen sie gebären sollte,','Trong khi họ ở đó, đã đến ngày bà sinh nở,'],
+[`καὶ ${A('ἔτεκεν')} τὸν υἱὸν αὐτῆς τὸν πρωτότοκον, καὶ ${A('ἐσπαργάνωσεν')} αὐτὸν καὶ ${A('ἀνέκλινεν')} αὐτὸν ἐν φάτνῃ,`,['Ba aorist, một chủ ngữ: nối thế nào cho mượt?','legte hay lag? in eine hay in einer?'],'und sie gebar ihren erstgeborenen Sohn, wickelte ihn in Windeln und legte ihn in eine Krippe,','và bà sinh con trai đầu lòng, quấn tã cho con và đặt con vào máng cỏ,'],
+[`διότι οὐκ ${I('ἦν')} αὐτοῖς τόπος ἐν τῷ καταλύματι.`,['Chuỗi sự kiện dừng lại, lời giải thích bắt đầu: vì thế là Imperfekt.','αὐτοῖς là tặng cách gì?'],'weil für sie in der Herberge kein Platz war.','vì trong quán trọ không có chỗ cho họ.']];
+$('ws').innerHTML=S.map((s,i)=>`<div class="seg"><div><p class="gr" lang="grc">${s[0]}</p><details><summary>Gợi ý của cô</summary><ul>${s[1].map(h=>`<li>${h}</li>`).join('')}</ul></details></div><div><label for="t${i}">Bản dịch của em, khúc ${i+1}</label><textarea id="t${i}" lang="de"></textarea><details><summary>Bản tham khảo</summary><p class="de" lang="de">${s[2]}</p><p class="vi">${s[3]}</p></details></div></div>`).join('');
+S.forEach((s,i)=>{const t=$('t'+i);t.value=mem.get('t'+i)||'';t.oninput=()=>mem.set('t'+i,t.value)});
+
+/* ---------- Luyện ---------- */
+const pool=D.filter(d=>!/sich/.test(d.inf));let last=-1,ok=0,n=0;
+const norm=s=>s.toLowerCase().trim().replace(/^(er|sie|es)\s+/,'').replace(/ß/g,'ss').replace(/ae/g,'ä').replace(/oe/g,'ö').replace(/\s+/g,' ');
+const ask=()=>{let k;do k=Math.floor(Math.random()*pool.length);while(k===last);last=k;const d=pool[k];
+$('q1').innerHTML=`<p class="big">${d.inf}</p><p>${d.vi}${d.gr?` · ${G(d.gr)}`:''}</p><form id="qf" class="row"><input id="qa" aria-label="Dạng Präteritum" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de" placeholder="er …"><button class="chip" style="flex:none">Kiểm tra</button></form><p id="qr" aria-live="polite"></p><p class="vi">Đúng ${ok} trên ${n} câu</p>`;
+let done=false;$('qf').onsubmit=e=>{e.preventDefault();if(done){ask();$('qa').focus();return}const a=norm($('qa').value);if(!a)return;done=true;n++;const alt={senden:['sendete'],schwören:['schwur']}[d.inf]||[],good=[d.pt,...alt].map(norm).includes(a);if(good)ok++;
+$('qr').innerHTML=`<b>${good?'Đúng rồi!':'Chưa đúng, nhưng không sao.'}</b> ${d.inf}, <span class="ao">${d.pt}</span>, ${d.pf}. Nhóm: ${GR[d.g]}.`;$('q1').lastElementChild.textContent=`Đúng ${ok} trên ${n} câu`;e.target.querySelector('button').textContent='Câu tiếp'}};ask();
+const Q=[
+['ταῦτα ἀκούσας ἀπῆλθεν.',['Während er das hörte, ging er weg.','Nachdem er das gehört hatte, ging er weg.','Nachdem er das hörte, ging er weg.'],1,'Phân từ aorist: xảy ra trước. “Nachdem” đi với câu chính Präteritum thì cần Plusquamperfekt, nên câu ba sai ngữ pháp Đức.'],
+['ὁ παῖς ἐνόσησεν.',['Der Junge wurde krank.','Der Junge ist krank.','Der Junge war gerade krank.'],0,'Aorist của động từ trạng thái thường nhìn vào điểm bắt đầu.'],
+['πόλις ἥτις καλεῖται Βηθλέεμ',['eine Stadt, die Betlehem hieß','eine Stadt, die Betlehem geheißen hatte','eine Stadt, die Betlehem heißt'],2,'Hiện tại vẫn đúng: giữ Präsens.'],
+['ἔπειθεν αὐτόν, ἀλλ’ οὐκ ἔπεισεν.',['Er überredete ihn, aber er überredete ihn nicht.','Er versuchte ihn zu überreden, aber es gelang ihm nicht.','Er hat ihn überredet, aber nicht ganz.'],1,'Imperfekt toan thử đứng cạnh aorist kết quả.'],
+['ἀνέκλινεν αὐτὸν ἐν φάτνῃ.',['Sie legte ihn in eine Krippe.','Sie lag ihn in einer Krippe.','Sie legte ihn in einer Krippe.'],0,'Có tân ngữ: legte. Hướng đặt xuống: Akkusativ.'],
+['τοῦ στρατηγοῦ λέγοντος οἱ στρατιῶται ἐσίγων.',['Nachdem der Feldherr gesprochen hatte, schwiegen die Soldaten.','Während der Feldherr sprach, schwiegen die Soldaten.','Der Feldherr sagte, dass die Soldaten schwiegen.'],1,'Sở hữu cách tuyệt đối với phân từ hiện tại: đồng thời.'],
+['ἔφη αὐτὸν ἐλθεῖν.',['Er sagte, er komme.','Er sagte, er werde kommen.','Er sagte, er sei gekommen.'],2,'Nguyên mẫu aorist trong AcI sau động từ nói: xảy ra trước.'],
+['διὰ τὸ εἶναι αὐτὸν ἐξ οἴκου Δαυείδ',['weil er aus dem Haus Davids war','durch sein Haus Davids','damit er aus dem Haus Davids sei'],0,'διὰ τό + AcI chỉ nguyên nhân: weil + Präteritum.'],
+['ὁ βασιλεὺς ἐτεθνήκει.',['Der König starb.','Der König war tot.','Der König stirbt.'],1,'Plusquamperfekt: trạng thái đã có trong quá khứ. “Starb” sẽ là ἀπέθανεν.'],
+['ὅτε ἔλθοι, ἐδεχόμεθα αὐτόν.',['Als er kam, nahmen wir ihn auf.','Wenn er kommt, nehmen wir ihn auf.','Immer wenn er kam, nahmen wir ihn auf.'],2,'Thức cầu mong lặp lại + Imperfekt: nhiều lần trong quá khứ.']];
+let qi=0,qs=0;
+const askQ=()=>{if(qi===Q.length){$('q2').innerHTML=`<p class="big">${qs} trên ${Q.length} câu đúng</p><p>${qs>=8?'Em nắm rất chắc mối liên hệ giữa khía cạnh và thì rồi.':'Cứ từ từ. Em xem lại máy chọn thì ở những câu vừa sai, rồi làm thêm một lượt nhé.'}</p><button class="chip" id="qz">Làm lại</button>`;$('qz').onclick=()=>{qi=qs=0;askQ()};return}
+const q=Q[qi];$('q2').innerHTML=`<p class="big gr" lang="grc">${q[0]}</p><div class="opt" lang="de">${q[1].map(o=>`<button>${o}</button>`).join('')}</div><div id="qe" aria-live="polite"></div><p class="vi">Câu ${qi+1} trên ${Q.length}</p>`;
+const bs=[...$('q2').querySelectorAll('.opt button')];bs.forEach((b,j)=>b.onclick=()=>{bs.forEach(x=>x.disabled=true);bs[q[2]].className='ok';if(j!==q[2])b.className='no';else qs++;$('qe').innerHTML=`<p><b>${j===q[2]?'Đúng rồi!':'Xem lại nhé.'}</b> ${q[3]}</p><button class="chip" id="qx">${qi+1<Q.length?'Câu tiếp':'Xem kết quả'}</button>`;$('qx').onclick=()=>{qi++;askQ()}})};askQ();
+
+$('tg').innerHTML=`khía cạnh|Aspekt|aspect
+thì aorist|Aorist|aorist
+aorist biến tố -σ-|sigmatischer Aorist (1. Aorist)|first (sigmatic) aorist
+aorist thân chủ đề|starker Aorist (2. Aorist)|second (thematic) aorist
+aorist thân lưu âm|liquidischer Aorist|liquid aorist
+aorist căn tố|Wurzelaorist|root aorist
+aorist bị động|Aorist Passiv|passive aorist
+thì quá khứ chưa hoàn thành|Imperfekt|imperfect
+thì hiện tại kịch tính (lịch sử)|historisches Präsens|historic present
+thì hoàn thành / quá khứ hoàn thành|Perfekt / Plusquamperfekt|perfect / pluperfect
+âm tăng đầu|Augment|augment
+luân phiên nguyên âm|Ablaut|vowel gradation
+đồng thời / xảy ra trước|gleichzeitig / vorzeitig|simultaneous / anterior
+phân từ liên kết|Participium coniunctum|conjunct participle
+sở hữu cách tuyệt đối|Genitivus absolutus|genitive absolute
+nguyên mẫu có mạo từ|substantivierter Infinitiv|articular infinitive
+tặng cách sở hữu|Dativus possessivus|dative of possession
+đối cách chỉ thời lượng|Akkusativ der Zeitdauer|accusative of extent of time
+thức cầu mong lặp lại|iterativer Optativ|iterative optative
+động từ yếu / mạnh / hỗn hợp (chưa có trong glossary)|schwaches / starkes / gemischtes Verb|weak / strong / mixed verb
+aorist khởi đầu / trọn khối / châm ngôn (chưa có trong glossary)|ingressiver / komplexiver / gnomischer Aorist|ingressive / complexive / gnomic aorist
+Imperfekt toan thử (chưa có trong glossary)|konatives Imperfekt|conative imperfect`.split('\n').map(l=>`<tr>${l.split('|').map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+}
+</script>
+<script>for(const t of document.querySelectorAll('.stack')){const h=[...t.rows[0].cells].map(c=>c.textContent);for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>c.dataset.l??=h[i])}</script>
+</body>
+</html>

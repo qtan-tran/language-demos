@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Dấu câu lời thoại 13a</title>
+<meta name="claude:search" content="Bài giảng tương tác tiếng Việt về cách tiếng Hy Lạp cổ chèn ἔφη vào giữa lời nói trực tiếp, dựa trên câu 4 đến 6 của text 13a. Người học bóc dần dấu câu, đổi vị trí lời dẫn, so sánh với tiếng Đức, Anh, Latin, rồi tự gắn nhãn giọng kể và giọng nhân vật. Trang nền trắng và đỏ rượu vang, lời nhân vật tô vàng. Direct speech, dialogue tag, direkte Rede.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Gentium+Plus:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b0c14);--ink:light-dark(#24121b,#f6eaf0);--mut:light-dark(#6b5460,#c3a9b6);--wine:light-dark(#6a1539,#4d0f2a);--rose:light-dark(#fbeaf1,#2c1521);--line:light-dark(#dfc6d2,#573044);--say:#ffd84d;--head:light-dark(#6a1539,#ffb3cf);--ok:light-dark(#0b6b57,#6fe0c3);--no:light-dark(#b3261e,#ff9d94)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.gr{font-family:"Gentium Plus","New Athena Unicode","Palatino Linotype","Noto Serif",serif;font-size:1.12em}
+.band{padding:clamp(32px,5vw,64px) max(16px,calc((100vw - 1080px)/2))}.tint{background:var(--rose)}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance}h2{font-size:clamp(25px,3.4vw,34px);color:var(--head);margin-bottom:12px}h3{font-size:19px;line-height:1.3}
+p{max-width:68ch;margin:0 0 14px}a{color:inherit}
+button{font:600 15px/1.3 "Be Vietnam Pro","Segoe UI",system-ui,sans-serif;min-height:44px;padding:9px 15px;border-radius:6px;border:1.5px solid var(--head);background:transparent;color:var(--head);cursor:pointer}
+button[aria-pressed=true],.main{background:var(--head);color:var(--bg)}
+:focus-visible{outline:3px solid #2a9df4;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.s{background:var(--say);color:#24121b;padding:.06em .3em;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.n{border-bottom:2px dashed currentColor;padding-bottom:.04em}
+.de::before,.vi::before,.en::before{display:inline-block;font-weight:700;font-size:13px;width:2.2em;color:var(--head)}
+.de::before{content:"DE"}.vi::before{content:"VI"}.en::before{content:"EN"}
+.de,.vi,.en{margin:0 0 6px;padding-left:2.2em;text-indent:-2.2em}.de::before,.vi::before,.en::before{text-indent:0}
+details{margin-top:14px}summary{cursor:pointer;font-weight:600;color:var(--head);min-height:44px;display:flex;align-items:center}summary::before{content:"+";font-size:22px;width:1em}details[open] summary::before{content:"–"}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{.row,button{display:none}.band{padding:14px 0}}
+</style></head><body>
+
+<style>
+#top{background:var(--wine);color:#fff}#top h1{font-size:clamp(32px,5vw,50px);margin-bottom:14px}#top p{color:#fbe3ed}
+#top button{border-color:#fff;color:#fff}#top button[aria-pressed=true]{background:#fff;color:#6a1539}
+#stage{font-size:clamp(25px,4.1vw,42px);line-height:1.75;min-height:3.6em;margin:22px 0 10px}
+#stage.caps{overflow-wrap:anywhere;word-break:break-all;letter-spacing:.04em;line-height:1.6}#stage.caps .s{padding-inline:0;border-radius:0}
+#stage.plain .s{background:none;color:inherit;padding-inline:0}#stage.plain .n{border:0}
+#top #note{min-height:5em}.key{font-size:15px}
+</style>
+<header id="top" class="band">
+<h1>Một câu, hai giọng</h1>
+<p>Text 13a, câu (4). Em thấy <span class="gr" lang="grc">ἔφη</span> “nằm sau dấu phẩy” vì người kể chen vào giữa lời của nhân vật. Hãy bóc dần dấu câu hiện đại để xem thật ra trong câu có gì.</p>
+<div id="stage" class="gr" lang="grc" aria-live="polite"></div>
+<p class="key"><span class="s">nền vàng</span> = lời nhân vật &nbsp; <span class="n">gạch đứt</span> = lời người kể</p>
+<div class="row" id="steps"></div>
+<p id="note" aria-live="polite"></p>
+</header>
+
+<section class="band">
+<h2>Trả lời ngắn cho câu hỏi của em</h2>
+<p><b>Đây là lời nói trực tiếp</b> (<i>direkte Rede</i>), không phải tường thuật gián tiếp (<i>indirekte Rede</i>, oratio obliqua). Nhân vật nói nguyên văn; người kể chỉ chen vào một từ để báo ai đang nói. Từ chen ấy gọi là <b>công thức thoại</b> (<i>Redeeinleitung</i>).</p>
+<p><b>Chen vào giữa thì không riêng gì Hy Lạp.</b> Tiếng Đức cũng viết: „Warum“, sagte jemand, „gibt es …?“ Cái thật sự lạ là chỗ khác: chủ ngữ <span class="gr" lang="grc">τις</span> đứng <b>ngoài</b> lời trích, còn động từ <span class="gr" lang="grc">ἔφη</span> của nó lại nằm <b>giữa</b> lời trích. Tiếng Đức và tiếng Anh thông thường không tách đôi như vậy.</p>
+</section>
+
+<style>
+.score{border-block:2px solid var(--line);padding:14px 0;margin:16px 0}.lane{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;align-items:center;padding:8px 0;font-size:15px;font-weight:600}.lane .gr{font-size:23px;font-weight:400;line-height:1.6}
+</style>
+<section class="band tint">
+<h2>Thử nhấc lời người kể ra</h2>
+<p>Em đoán trước nhé: nếu bỏ <span class="gr" lang="grc">Καί τις … ἔφη</span>, phần còn lại có thành một câu hoàn chỉnh không?</p>
+<div class="row" id="moves"></div>
+<div class="score" id="score" aria-live="polite"></div>
+<div id="moveTr"></div>
+<p id="moveNote" style="margin-top:12px"></p>
+</section>
+
+<style>
+#cmp{margin-top:8px}.lang{display:grid;grid-template-columns:104px minmax(0,1fr) 108px;gap:6px 16px;align-items:baseline;border-top:1px solid var(--line);padding:13px 0}.lang b{color:var(--head)}.lang .v{font-weight:700;text-align:right}.yes{color:var(--ok)}.nope{color:var(--no)}.lang .bad{text-decoration:line-through;text-decoration-color:var(--no);text-decoration-thickness:1.5px}
+@media(max-width:600px){.lang{grid-template-columns:minmax(0,1fr) auto}.lang .t{grid-column:1/-1;grid-row:2}}
+</style>
+<section class="band">
+<h2>Chỗ nào giống, chỗ nào khác tiếng Đức và tiếng Anh</h2>
+<p>Chọn vị trí của lời dẫn. Câu ví dụ được rút gọn còn “Tại sao không có nhiều đền thờ?”.</p>
+<div class="row" id="pos"></div>
+<div id="cmp" aria-live="polite"></div>
+<p id="cmpNote" style="margin-top:14px"></p>
+</section>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:10px 8px;margin:18px 0}.chips button{font:400 21px/1.4 "Gentium Plus","Palatino Linotype","Noto Serif",serif;color:var(--ink);border:1.5px solid var(--line);background:var(--bg);text-align:left}
+.chips button[data-v=s]{background:var(--say);color:#24121b;border-color:#c79d00}.chips button[data-v=n]{border:2px dashed var(--head)}
+.chips button.ok::after{content:" ✓";color:var(--ok);font-weight:700}.chips button[data-v=s].ok::after{color:#0b5a48}.chips button.no::after{content:" ✗";color:var(--no);font-weight:700}.chips button[data-v=s].no::after{color:#a0150e}
+.fb{min-height:1.6em}.fb ul{margin:6px 0;padding-left:20px}
+</style>
+<section class="band tint">
+<h2>Đến lượt em: câu (5) và (6)</h2>
+<p>Chạm vào từng cụm: một lần là <span class="s">nhân vật nói</span>, hai lần là <span class="n">người kể</span>. Có một cái bẫy. Dấu câu đã được bỏ bớt, số chú thích của sách cũng bỏ.</p>
+<div id="ex1"></div>
+<details><summary>Xem bản dịch tham khảo</summary>
+<p class="de">Und ich sagte: „Aber die Götter, glaube ich, soll man mit Standbildern verehren, die Männer dagegen, die durch bedeutende Schriften berühmt sind, durch das Aufstellen ihrer Bücher. Denn die Standbilder sind Andenken an die Körper, die Bücher aber Andenken an die Worte.“</p>
+<p class="vi">Và tôi nói: “Nhưng các vị thần, tôi nghĩ, thì nên được tôn thờ bằng tượng; còn những người nổi tiếng nhờ các trước tác lớn thì bằng việc dâng đặt sách của họ. Vì tượng là vật gợi nhớ thân thể, còn sách là vật gợi nhớ lời nói.”</p>
+<p>Mấu chốt: <span class="gr" lang="grc">πρέπει</span> “nên, hợp lẽ” + nguyên mẫu <span class="gr" lang="grc">θεραπεύειν</span>. <span class="gr" lang="grc">τοὺς μὲν θεούς</span> và <span class="gr" lang="grc">τοὺς δὲ ἄνδρας</span> là tân ngữ đối cách của <span class="gr" lang="grc">θεραπεύειν</span>; <span class="gr" lang="grc">ἀγάλμασι</span> và <span class="gr" lang="grc">τῇ ἀναθέσει</span> là tặng cách công cụ (<i>Dativ des Mittels</i>).</p></details>
+</section>
+
+<style>
+.pats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 44px;margin:22px 0 40px}.pats h3{margin-bottom:8px}.pats .q{font-size:22px;line-height:1.7;margin:0 0 4px}.pats small{display:block;font-size:13px;color:var(--mut);margin-bottom:10px}.pats p{font-size:15px}
+.lead{font-weight:700;font-size:20px;border-bottom:3px solid var(--head);padding-bottom:6px}
+@media(max-width:700px){.pats{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band">
+<h2>Bảy khuôn cần lưu ý</h2>
+<p>Các câu Platon dưới đây in theo lối nhiều bản biên tập: không có ngoặc kép, chỉ có dấu phẩy và chữ hoa. Màu là cô tô thêm.</p>
+<div class="lead">Cần thuộc</div><div class="pats" id="p1"></div>
+<div class="lead">Chỉ cần nhận ra khi đọc</div><div class="pats" id="p2" style="margin-bottom:0"></div>
+</section>
+
+<style>#conv{border-block:2px solid var(--line);padding:18px 0;margin-top:8px}#conv .q{font-size:clamp(21px,2.8vw,27px);line-height:1.6;margin-bottom:10px}#conv mark{background:none;color:var(--head);font-weight:700;text-decoration:underline;text-underline-offset:4px}</style>
+<section class="band tint">
+<h2>Còn tường thuật gián tiếp thật sự thì trông thế nào?</h2>
+<p>Cùng ý của câu (6), cô tự đổi sang các dạng khác để em so. Nhìn xem <b>động từ</b> đổi ra sao; chỗ đổi được gạch chân. (Trước <span class="gr" lang="grc">ἐστιν</span> cô viết <span class="gr" lang="grc">ὑπομνήματά</span> với hai dấu sắc theo quy tắc từ tựa sau; bản em gửi chỉ có một dấu, em so lại với sách nhé.)</p>
+<div class="row" id="forms"></div><div id="conv" aria-live="polite"></div>
+<p style="margin-top:16px">Vì thế đừng tìm dấu ngoặc. Hãy hỏi: <b>nếu bỏ động từ “nói” đi, phần còn lại có tự đứng thành câu nguyên văn của nhân vật không?</b> Có thì là trực tiếp.</p>
+</section>
+
+<style>.clues{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:20px 0 0}.clues .gr{font-size:24px;display:block;color:var(--head)}.clues p{font-size:15px;margin:4px 0 0}@media(max-width:760px){.clues{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
+<section class="band">
+<h2>Không có ngoặc, người xưa dựa vào đâu?</h2>
+<p>Ngoặc kép, khoảng cách giữa từ và dấu phẩy kiểu này là của người biên tập sau này. Nhưng sách cổ không hẳn trống trơn: nhiều papyrus chép đối thoại dùng dấu hai chấm và một vạch ngang ở lề (paragraphos) để báo đổi người nói. Phần còn lại, tín hiệu nằm ngay trong từ:</p>
+<div class="clues">
+<div><span class="gr" lang="grc">ἔφη, ἔφην</span><p>Động từ “nói” đứng chen, không gắn cú pháp với các từ quanh nó.</p></div>
+<div><span class="gr" lang="grc">ὦ Κῦρε</span><p>Hô cách (<i>Vokativ</i>): có người đang được gọi trực tiếp.</p></div>
+<div><span class="gr" lang="grc">οἶμαι, ἐσμεν</span><p>Ngôi 1 hoặc 2 không khớp với người kể.</p></div>
+<div><span class="gr" lang="grc">Ἀλλά, Οὐκοῦν</span><p>Từ mở lời hay đứng đầu một lượt nói, nhất là trong đối thoại.</p></div>
+</div></section>
+
+<section class="band tint">
+<h2>Bài tập: một đoạn Platon không ngoặc</h2>
+<p>Mở đầu <i>Politeia</i> (327c). Sokrates là người kể, xưng “tôi”. Em gắn nhãn từng cụm như trên, rồi tự hỏi: câu cuối cùng là lời của ai?</p>
+<div id="ex2"></div>
+<details><summary>Xem bản dịch và lời giải</summary>
+<p class="de">Da sagte Polemarchos: „Sokrates, ihr scheint mir zur Stadt aufgebrochen zu sein, um wegzugehen.“ – „Da vermutest du nicht falsch“, sagte ich. – „Siehst du nun“, sagte er, „wie viele wir sind?“ – „Natürlich.“</p>
+<p class="vi">Thế là Polemarchos nói: “Sokrates này, hình như các anh đang lên đường vào thành để về.” “Anh đoán không sai,” tôi nói. “Thế anh có thấy,” anh ta nói, “chúng tôi đông thế nào không?” “Sao lại không.”</p>
+<p>Câu cuối <span class="gr" lang="grc">Πῶς γὰρ οὔ;</span> không có công thức thoại nào. Ta biết Sokrates nói chỉ nhờ lượt hỏi và đáp. Trong bốn lượt, lời dẫn lần lượt đứng trước, đứng sau, đứng giữa và vắng mặt.</p></details>
+</section>
+
+<style>.fix{display:grid;gap:18px;padding:0;margin:18px 0 0;list-style:none}.fix li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:6px 28px;border-top:1px solid var(--line);padding-top:14px}.fix b{color:var(--head)}@media(max-width:700px){.fix li{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="band">
+<h2>Mấy chỗ cần chỉnh trong câu trả lời em gửi kèm</h2>
+<p>Ý chính của nó đúng: <span class="gr" lang="grc">ἔφη</span> chen giữa lời trực tiếp, dấu câu là của người biên tập. Bốn điểm sau thì nên sửa lại.</p>
+<ul class="fix">
+<li><b>“Tiếng Anh, tiếng Đức thường đặt lời dẫn ở đầu hoặc cuối.”</b><span>Vị trí giữa cũng rất thường gặp: „…“, sagte er, „…“. Khác biệt thật là khuôn tách đôi chủ ngữ và động từ.</span></li>
+<li><b>“ἔφη là quá khứ chưa hoàn thành hoặc aorist.”</b><span>Về hình thức nó là quá khứ chưa hoàn thành (<i>Imperfekt</i>) của <span class="gr" lang="grc">φημί</span>; trong truyện kể nó thường mang nghĩa như aorist, và từ điển LSJ xếp nó là aorist thứ hai. Dịch “nói”, <i>sagte</i>, là đủ.</span></li>
+<li><b>Ví dụ «ἀγνοεῖτ», ἔφη, «ποῖόν τιν’ ἡγείσθαι δεῖ;»</b><span>Không ghi nguồn và có lỗi dấu: dạng đúng là <span class="gr" lang="grc">ἡγεῖσθαι</span>. Em đừng học theo câu này; dùng các câu có nguồn ở trên.</span></li>
+<li><b>“ὅτι dẫn lời trực tiếp là khác biệt lớn nhất.”</b><span>Hiện tượng có thật, nhưng ở trình độ này chỉ cần nhận ra. Khuôn <span class="gr" lang="grc">Καί τις … ἔφη</span> em sẽ gặp nhiều hơn hẳn trong các bài đối thoại.</span></li>
+</ul></section>
+
+<style>table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--head)}.src{font-size:14px;color:var(--mut);margin-top:26px}@media(max-width:600px){table{font-size:13px}}</style>
+<section class="band tint">
+<h2>Ba điều mang về</h2>
+<ol style="max-width:68ch;padding-left:22px;margin:0 0 30px"><li>Gặp <span class="gr" lang="grc">ἔφη</span> giữa hai dấu phẩy: nhấc nó ra, đọc liền phần còn lại.</li><li>Trước lời trích có một chủ cách “treo” (<span class="gr" lang="grc">τις, ὁ Γλαύκων</span>): tìm <span class="gr" lang="grc">ἔφη</span> sau vài từ.</li><li>Khi dịch sang tiếng Đức, đưa chủ ngữ và động từ về cạnh nhau: <i>Und jemand sagte: „…“</i></li></ol>
+<table><thead><tr><th>Tiếng Việt</th><th>Deutsch</th><th>English</th></tr></thead><tbody id="terms"></tbody></table>
+<p class="src">Nguồn: Platon, <i>Phaidon</i> 62b–c và <i>Politeia</i> 327c–328b; Xenophon, <i>Anabasis</i> 1.3.20; 5.4.10; <i>Kyrupaideia</i> 7.3.13 (dạng rút gọn theo Smyth). Ngữ pháp: <a href="https://grammars.alpheios.net/smyth/xhtml/body.1_div1.4_div2.31.html">Smyth §§2589–2591, 2634</a>; <a href="https://dcc.dickinson.edu/node/28417">Goodell về việc đổi từ gián tiếp sang trực tiếp</a>; <a href="https://philarchive.org/archive/MAIRSI">Maier về lời thuật trong tiếng Hy Lạp cổ</a>; <a href="https://www.cambridge.org/core/journals/journal-of-hellenic-studies/article/indications-of-speakers-in-ancient-dialogue-a-reappraisal/F0EC5A2A687014DF6BD18272169A95C9">Jażdżewska về dấu hiệu người nói trong đối thoại cổ</a>. Các bản dịch Đức và Việt do cô soạn.</p>
+</section>
+
+<script>{
+const $=i=>document.getElementById(i), g=t=>`<span class="gr" lang="grc">${t}</span>`, S=t=>`<span class="s">${t}</span>`, N=t=>`<span class="n">${t}</span>`;
+function tabs(id,labels,fn,start=0){const b=$(id);b.innerHTML=labels.map((l,i)=>`<button id="${id}-${i}">${l}</button>`).join('');const go=i=>{[...b.children].forEach((x,k)=>x.setAttribute('aria-pressed',k===i));fn(i)};[...b.children].forEach((x,i)=>x.onclick=()=>go(i));go(start)}
+const rest='οὐ πολλοὶ ναοὶ Πλάτωνος τοῦ μεγάλου φιλοσόφου ὑπάρχουσιν';
+const lay=[
+ [['Καί τις','‚Διὰ τί,‘','ἔφη,','‚'+rest+';‘'],'<b>Sách của em.</b> Hai cặp ngoặc, nhưng chỉ có <b>một</b> lời nói. Ngoặc phải đóng rồi mở lại vì <span class="gr">ἔφη</span> chen vào. Đọc liền phần nền vàng là ra nguyên câu hỏi.'],
+ [['Καί τις,','Διὰ τί,','ἔφη,',rest+';'],'<b>Bỏ ngoặc.</b> Nhiều bản Platon in đúng như vậy: chữ hoa báo lời nói bắt đầu, hai dấu phẩy ôm lấy <span class="gr">ἔφη</span>. Dấu phẩy ở đây chỉ là “hàng rào” quanh từ chen, không phải ranh giới cú pháp của câu hỏi.'],
+ [['καί τις','διὰ τί','ἔφη',rest],'<b>Bỏ hết dấu câu.</b> Vẫn đọc được chứ? Nhìn hai từ giống nhau: <span class="gr">τις</span> không dấu là “có người” (từ tựa sau, <i>Enklitikon</i>); <span class="gr">τί</span> có dấu sắc là từ để hỏi. Dấu trọng âm giúp em đoán chỗ lời nói bắt đầu, dù chính nó cũng là thứ được thêm vào sau.'],
+ [['ΚΑΙΤΙΣ','ΔΙΑΤΙ','ΕΦΗ','ΟΥΠΟΛΛΟΙΝΑΟΙΠΛΑΤΩΝΟΣΤΟΥΜΕΓΑΛΟΥΦΙΛΟΣΟΦΟΥΥΠΑΡΧΟΥΣΙΝ'],'<b>Mô phỏng trang sách cổ:</b> chữ hoa viết liền, không khoảng cách, không ngoặc. Thử tắt màu xem em có tự tìm được <span class="gr">ΕΦΗ</span> không. Với người đọc xưa, <span class="gr">ἔφη</span> làm luôn việc của dấu ngoặc.']];
+let cur=0,col=true;
+const draw=()=>{const[w,n]=lay[cur],caps=cur===3;$('stage').className='gr'+(caps?' caps':'')+(col?'':' plain');$('stage').innerHTML=w.map((t,i)=>(i%2?S:N)(t)).join(caps?'':' ');$('note').innerHTML=n};
+tabs('steps',['Sách của em','Bỏ ngoặc','Bỏ dấu câu','Chữ viết liền'],i=>{cur=i;draw()});
+{const b=document.createElement('button');b.id='color';const set=()=>{b.textContent=col?'Tắt màu':'Bật màu';draw()};b.onclick=()=>{col=!col;set()};b.style.borderStyle='dashed';$('steps').append(b);set()}
+
+const mv=[
+ ['Καί τις … ἔφη','Διὰ τί … '+rest+';','Und jemand sagte: „Warum gibt es nicht viele Tempel Platons, des großen Philosophen?“','Và có người nói: “Tại sao không có nhiều đền thờ Platon, nhà triết học vĩ đại?”','Hai giọng đan vào nhau. Dấu ba chấm là chỗ giọng kia chen vào.'],
+ ['(im lặng)','Διὰ τί '+rest+';','Warum gibt es nicht viele Tempel Platons, des großen Philosophen?','Tại sao không có nhiều đền thờ Platon, nhà triết học vĩ đại?','Một câu hỏi hoàn chỉnh, động từ chính <span class="gr">ὑπάρχουσιν</span> ở thức chỉ định. <span class="gr">Διὰ τί</span> và <span class="gr">οὐ</span> vốn đứng liền nhau. Đó là bằng chứng <span class="gr">ἔφη</span> chỉ là khách ghé vào.'],
+ ['Καί τις ἔφη·','Διὰ τί '+rest+';','Und jemand sagte: „Warum gibt es nicht viele Tempel …?“','Và có người nói: “Tại sao không có nhiều đền thờ …?”','Câu này cô tự đổi, vẫn đúng ngữ pháp. Chính text 13a cũng dùng khuôn này ngay sau đó: <span class="gr">Κἀγὼ ἔφην· ‚Ἀλλὰ …‘</span>. Nghĩa không đổi; cách chen giữa chỉ khiến lời thoại vào nhanh hơn.']];
+tabs('moves',['Nguyên câu','Nhấc lời kể ra','Đưa lời kể lên trước'],i=>{const m=mv[i];$('score').innerHTML=`<div class="lane"><span>Người kể</span><span>${i===1?'<i style="font-weight:400">im lặng</i>':g(N(m[0]))}</span></div><div class="lane"><span>Nhân vật</span>${g(S(m[1]))}</div>`;$('moveTr').innerHTML=`<p class="de">${m[2]}</p><p class="vi">${m[3]}</p>`;$('moveNote').innerHTML=m[4]});
+
+const L=['Hy Lạp','Latin','Deutsch','English','Tiếng Việt'];
+const gq='οὐ πολλοὶ ναοί εἰσιν;';
+const C=[
+ [[N('Καί τις ἔφη·')+' '+S('Διὰ τί '+gq),1],[N('Et quidam dixit:')+' '+S('Cur non multa templa sunt?'),1],[N('Und jemand sagte:')+' '+S('„Warum gibt es nicht viele Tempel?“'),1],[N('And someone said,')+' '+S('“Why are there not many temples?”'),1],[N('Và có người nói:')+' '+S('“Tại sao không có nhiều đền thờ?”'),1],'Đứng trước: giống nhau cả. Latin ở đây chuộng <i>dixit</i> hơn, vì <i>inquit</i> thường chen vào trong.'],
+ [[S('Διὰ τί,')+' '+N('ἔφη τις,')+' '+S(gq),1],[S('Cur,')+' '+N('inquit quidam,')+' '+S('non multa templa sunt?'),1],[S('„Warum“,')+' '+N('sagte jemand,')+' '+S('„gibt es nicht viele Tempel?“'),1],[S('“Why,”')+' '+N('said someone,')+' '+S('“are there not many temples?”'),1],[S('“Tại sao,”')+' '+N('có người nói,')+' '+S('“không có nhiều đền thờ?”'),1],'Đứng giữa: cũng giống nhau. Vậy riêng việc động từ “nói” nằm sau dấu phẩy chưa phải là nét riêng của tiếng Hy Lạp.'],
+ [[S('Διὰ τί '+gq)+' '+N('ἔφη τις.'),1],[S('Cur non multa templa sunt?')+' '+N('inquit quidam.'),1],[S('„Warum gibt es nicht viele Tempel?“,')+' '+N('sagte jemand.'),1],[S('“Why are there not many temples?”')+' '+N('said someone.'),1],[S('“Tại sao không có nhiều đền thờ?”')+' '+N('có người nói.'),1],'Đứng sau: được cả. Tiếng Hy Lạp hay dùng kiểu này với câu đáp ngắn, ví dụ <span class="gr">Πάνυ γ᾽, ἔφη</span> “Dĩ nhiên, anh ta nói”. Câu dài thì lời dẫn thường chen vào sớm.'],
+ [[N('Καί τις')+' '+S('Διὰ τί,')+' '+N('ἔφη,')+' '+S(gq),1],[N('Et quidam')+' '+S('Cur,')+' '+N('inquit,')+' '+S('non multa templa sunt?'),1],['Und jemand „Warum“, sagte, „gibt es nicht viele Tempel?“',0],['And someone “Why,” said, “are there not many temples?”',0],['Và có người “Tại sao,” nói, “không có nhiều đền thờ?”',0],'<b>Đây mới là chỗ khác.</b> Chủ ngữ đứng ngoài, động từ đứng trong. Em biết Latin thì cứ nhớ <span class="gr">ἔφη</span> ở đây hoạt động như <i>inquit</i>. Khi dịch, phải gom hai mảnh lại.']];
+tabs('pos',['Trước','Giữa','Sau','Tách đôi (như câu 4)'],i=>{$('cmp').innerHTML=L.map((l,k)=>{const[t,ok]=C[i][k];return`<div class="lang"><b>${l}</b><span class="t ${ok?'':'bad'} ${k<1?'gr':''}" ${k<1?'lang="grc"':''}>${t}</span><span class="v ${ok?'yes':'nope'}">${ok?'✓ được':'✗ không'}</span></div>`}).join('');$('cmpNote').innerHTML=C[i][5]},3);
+
+function tap(id,ch,done){const el=$(id);el.innerHTML=`<div class="chips" lang="grc">${ch.map((c,i)=>`<button id="${id}-c${i}">${c[0]}</button>`).join('')}</div><div class="row"><button class="main" id="${id}-k">Kiểm tra</button><button id="${id}-a">Hiện đáp án</button><button id="${id}-r">Làm lại</button></div><div class="fb" id="${id}-f" aria-live="polite"></div>`;
+ const b=[...el.querySelectorAll('.chips button')],f=$(id+'-f'),say={s:'nhân vật nói',n:'người kể'};
+ const set=(x,v)=>{x.className='';if(v)x.dataset.v=v;else delete x.dataset.v;x.setAttribute('aria-label',x.textContent+(v?', '+say[v]:', chưa chọn'))};
+ b.forEach(x=>{set(x);x.onclick=()=>{set(x,x.dataset.v==='s'?'n':'s');f.innerHTML=''}});
+ $(id+'-k').onclick=()=>{const miss=b.filter(x=>!x.dataset.v).length;if(miss){f.textContent=`Còn ${miss} cụm chưa chọn. Cứ từ từ.`;return}
+  const bad=[];b.forEach((x,i)=>{const ok=x.dataset.v===ch[i][1];x.className=ok?'ok':'no';if(!ok)bad.push(ch[i])});
+  f.innerHTML=bad.length?`Đúng ${ch.length-bad.length}/${ch.length}. Em xem lại nhé:<ul>${bad.map(c=>`<li>${g(c[0])}: ${c[2]}</li>`).join('')}</ul>`:done};
+ $(id+'-a').onclick=()=>{b.forEach((x,i)=>set(x,ch[i][1]));f.innerHTML=done};
+ $(id+'-r').onclick=()=>{b.forEach(x=>set(x));f.innerHTML=''}}
+const still='có từ nào cho thấy giọng nói đã đổi chưa? Nếu chưa thì vẫn là người đang nói.';
+tap('ex1',[['Κἀγὼ ἔφην','n','hợp lưu nguyên âm (<i>Krasis</i>) của καὶ ἐγώ; “và tôi nói” là việc kể lại.'],['Ἀλλὰ','s','“Nhưng…”: từ mở đầu lượt đáp, thuộc về lời nói.'],['τοὺς μὲν θεούς','s','nó ở đối cách. Động từ nào cần tân ngữ này?'],['οἶμαι','s','cũng chen giữa hai dấu phẩy như ἔφη, nhưng đây là “tôi nghĩ” trong chính lời đang nói, không báo ai nói.'],['ἀγάλμασι πρέπει θεραπεύειν','s','đây là động từ chính của lời nói.'],['τοὺς δὲ ἄνδρας','s','δέ nối với μέν ở trước: vẫn cùng một lời.'],['οἳ μεγάλοις τισὶ γράμμασιν ἔνδοξοί εἰσιν','s','mệnh đề quan hệ bổ nghĩa cho ἄνδρας.'],['τῇ τῶν βιβλίων ἀναθέσει','s','song song với ἀγάλμασι, cùng tặng cách công cụ.'],['Τὰ μὲν γὰρ ἀγάλματα τῶν σωμάτων','s','γάρ “vì” giải thích điều vừa nói: '+still],['τὰ δὲ βιβλία τῶν λόγων ὑπομνήματα ἐστιν','s',still]],
+ 'Đúng rồi. Chỉ <b>một</b> cụm là lời kể: '+g('Κἀγὼ ἔφην')+', rồi lời nói chạy một mạch qua hai câu. Cái bẫy là '+g('οἶμαι')+': nó cũng chen giữa hai dấu phẩy, nhưng là “tôi nghĩ” của chính người đang nói. Cùng hình thức chen, khác chức năng.');
+tap('ex2',[['ὁ οὖν Πολέμαρχος ἔφη','n','chủ cách + ἔφη: người kể giới thiệu ai nói.'],['Ὦ Σώκρατες','s','hô cách thì phải có người đang gọi.'],['δοκεῖτέ μοι πρὸς ἄστυ ὡρμῆσθαι ὡς ἀπιόντες','s','δοκεῖτε ngôi 2 số nhiều: nói với “các anh”.'],['Οὐ γὰρ κακῶς δοξάζεις','s','δοξάζεις ngôi 2: đang đáp lời ai đó.'],['ἦν δ᾽ ἐγώ','n','công thức “tôi nói”. ἦν ở đây không phải “đã là” mà là của ἠμί “nói”.'],['Ὁρᾷς οὖν ἡμᾶς','s','ὁρᾷς ngôi 2, ἡμᾶς ngôi 1 số nhiều.'],['ἔφη','n','chen vào giữa câu hỏi.'],['ὅσοι ἐσμέν','s','nối tiếp ὁρᾷς: “thấy chúng tôi đông thế nào”.'],['Πῶς γὰρ οὔ','s','một câu đáp, dù không ai báo người nói.']],
+ 'Chính xác. Ba cụm lời kể: '+g('ὁ οὖν Πολέμαρχος ἔφη')+' (trước), '+g('ἦν δ᾽ ἐγώ')+' (sau), '+g('ἔφη')+' (giữa).');
+
+const P=a=>a.map(p=>`<article><h3>${p[0]}</h3><div class="q gr" lang="grc">${p[1]}</div><small>${p[2]}</small><p class="de">${p[3]}</p><p class="vi">${p[4]}</p><p>${p[5]}</p></article>`).join('');
+$('p1').innerHTML=P([
+ ['ἔφη chen sau vài từ đầu',S('Καὶ γὰρ ἂν δόξειεν,')+' '+N('ἔφη ὁ Σωκράτης,')+' '+S('οὕτω γ᾽ εἶναι ἄλογον.'),'Platon, Phaidon 62b','„Es könnte ja auch“, sagte Sokrates, „so betrachtet unvernünftig scheinen.“','“Đúng là nhìn như thế,” Sokrates nói, “thì có vẻ vô lý.”','Giống tiếng Đức: động từ rồi đến chủ ngữ, cả hai cùng chen vào.'],
+ ['Tách đôi: chủ ngữ ngoài, ἔφη trong',N('Καὶ ὁ Γλαύκων,')+' '+S('Ἔοικεν,')+' '+N('ἔφη,')+' '+S('μενετέον εἶναι.'),'Platon, Politeia 328b','Und Glaukon sagte: „Wir müssen wohl bleiben.“','Và Glaukon nói: “Có vẻ là phải ở lại thôi.”','Đúng khuôn câu (4) của em: chủ cách, một từ lời nói, ἔφη, rồi lời nói tiếp. μενετέον là tính động từ -τέος “cần phải ở lại”.'],
+ ['Động từ “nói” xuất hiện hai lần',N('Πάνθεια εἶπεν,')+' '+S('ἀλλὰ θάρρει,')+' '+N('ἔφη,')+' '+S('ὦ Κῦρε.'),'Xenophon, Kyrupaideia 7.3.13, theo Smyth §2589a','Pantheia sagte: „Sei nur getrost, Kyros!“','Pantheia nói: “Cứ yên lòng, Kyros!”','εἶπεν giới thiệu, ἔφη nhắc lại. Chỉ dịch một lần.'],
+ ['Lời dẫn đứng trước, có dấu chấm cao',N('Κἀγὼ ἔφην·')+' '+S('‚Ἀλλὰ τοὺς μὲν θεούς …‘'),'Text 13a, câu (5)','Und ich sagte: „Aber die Götter …“','Và tôi nói: “Nhưng các vị thần …”','Dấu · ở đây tương đương dấu hai chấm. Dấu ; trong tiếng Hy Lạp là dấu hỏi.']]);
+$('p2').innerHTML=P([
+ ['ἦ δ᾽ ὅς, ἦν δ᾽ ἐγώ',S('Οὐκοῦν,')+' '+N('ἦ δ᾽ ὅς,')+' '+S('καὶ σὺ ἂν …'),'Platon, Phaidon 62c','„Also würdest auch du“, sagte er, „…“','“Vậy thì cả anh nữa,” ông nói, “cũng sẽ …”','Công thức ưa dùng của Platon: “ông ấy nói”, “tôi nói”. Đừng nhầm ἦν này với ἦν “đã là” của εἰμί.'],
+ ['ὅτι đứng trước lời trực tiếp',N('οἱ δὲ εἶπον ὅτι')+' '+S('ἱκανοί ἐσμεν.'),'Xenophon, Anabasis 5.4.10','Sie aber sagten: „Wir sind dazu imstande.“','Họ nói: “Chúng tôi đủ sức.”','ἐσμεν là ngôi 1 mà “họ” là ngôi 3: vậy ὅτι chỉ làm việc của dấu ngoặc, không dịch thành <i>dass</i>.'],
+ ['Trượt từ gián tiếp sang trực tiếp',N('τὴν δίκην ἔφη χρῄζειν ἐπιθεῖναι αὐτῷ,')+' '+S('ἢν δὲ φύγῃ, ἡμεῖς ἐκεῖ πρὸς ταῦτα βουλευσόμεθα.'),'Xenophon, Anabasis 1.3.20','Er sagte, er wolle ihn bestrafen; „wenn er aber flieht, werden wir dort darüber beraten.“','Ông nói muốn trừng phạt hắn; “còn nếu hắn chạy, chúng ta sẽ bàn việc ấy tại đó.”','Nửa đầu là gián tiếp với nguyên mẫu χρῄζειν. Nửa sau bỗng có ἡμεῖς: người nói cất tiếng thẳng, không báo trước.']]);
+
+const F=[
+ ['Κἀγὼ ἔφην· ‚Τὰ βιβλία τῶν λόγων ὑπομνήματά <mark>ἐστιν</mark>.‘','Ich sagte: „Die Bücher sind Andenken an die Worte.“','I said, “Books are reminders of the words.”','Tôi nói: “Sách là vật gợi nhớ lời nói.”','Lời nguyên văn. Ba ngôn ngữ đều giữ hiện tại.'],
+ ['Κἀγὼ εἶπον <mark>ὅτι</mark> τὰ βιβλία τῶν λόγων ὑπομνήματά <mark>ἐστιν</mark>.','Ich sagte, dass die Bücher Andenken an die Worte seien.','I said that books were reminders of the words.','Tôi nói rằng sách là vật gợi nhớ lời nói.','Tiếng Hy Lạp <b>giữ nguyên thì</b> của lời gốc. Tiếng Anh lùi về quá khứ (<i>were</i>), tiếng Đức chuyển sang <i>Konjunktiv</i> (<i>seien</i>).'],
+ ['Κἀγὼ εἶπον ὅτι τὰ βιβλία τῶν λόγων ὑπομνήματα <mark>εἴη</mark>.','Ich sagte, dass die Bücher Andenken an die Worte seien.','I said that books were reminders of the words.','Tôi nói rằng sách là vật gợi nhớ lời nói.','Sau động từ dẫn ở quá khứ, tiếng Hy Lạp <b>có thể</b> đổi thức chỉ định sang thức cầu mong (<i>Optativ</i>). Nghĩa thời gian không đổi.'],
+ ['Κἀγὼ ἔφην τὰ βιβλία τῶν λόγων ὑπομνήματα <mark>εἶναι</mark>.','Ich sagte, die Bücher seien Andenken an die Worte.','I said that books were reminders of the words.','Tôi nói rằng sách là vật gợi nhớ lời nói.','Cấu trúc đối cách + nguyên mẫu (<i>AcI</i>). Đây là dạng gián tiếp quen nhất của chính <span class="gr">φημί</span>. Vậy <span class="gr">ἔφη</span> + nguyên mẫu là gián tiếp; <span class="gr">ἔφη</span> chen giữa một câu đã có động từ chia là trực tiếp.'],
+ ['Καί τις <mark>ἤρετο</mark> διὰ τί οὐ πολλοὶ ναοὶ Πλάτωνος <mark>ὑπάρχουσιν</mark>.','Und jemand fragte, warum es nicht viele Tempel Platons gebe.','And someone asked why there were not many temples of Plato.','Và có người hỏi tại sao không có nhiều đền thờ Platon.','Câu (4) đổi thành câu hỏi gián tiếp (<i>indirekte Frage</i>). Không còn dấu hỏi. Cũng có thể dùng thức cầu mong <span class="gr">ὑπάρχοιεν</span>.']];
+tabs('forms',['Trực tiếp','ὅτι + chỉ định','ὅτι + cầu mong','AcI','Câu hỏi gián tiếp'],i=>{const f=F[i];$('conv').innerHTML=`<div class="q gr" lang="grc">${f[0]}</div><p class="de">${f[1]}</p><p class="en">${f[2]}</p><p class="vi">${f[3]}</p><p style="margin:14px 0 0">${f[4]}</p>`},3);
+
+$('terms').innerHTML=[['lời nói trực tiếp (chưa có trong glossary)','direkte Rede','direct speech'],['tường thuật gián tiếp','indirekte Rede','indirect speech'],['công thức thoại','Sprecherbezeichnung (Redeeinleitung)','dialogue tag'],['động từ dẫn','Verba dicendi et sentiendi','reporting verb'],['cấu trúc đối cách + nguyên mẫu (AcI)','Accusativus cum Infinitivo','accusative + infinitive'],['câu hỏi gián tiếp','indirekte Frage','indirect question'],['thức cầu mong','Optativ','optative'],['quá khứ chưa hoàn thành','Imperfekt','imperfect'],['từ tựa sau','Enklitikon','enclitic'],['hợp lưu nguyên âm','Krasis','crasis'],['tặng cách công cụ','Dativ des Mittels','instrumental dative'],['hô cách','Vokativ','vocative']].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+}</script>
+</body></html>
